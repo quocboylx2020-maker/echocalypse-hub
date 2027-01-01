@@ -1,0 +1,41 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.emerald {
+  background: var(--accent-emerald-soft);
+  color: var(--accent-emerald);
+  border: 1px solid rgba(46, 168, 119, 0.28);
+}
+
+.amber {
+  background: var(--accent-amber-soft);
+  color: var(--accent-gold-bright);
+  border: 1px solid rgba(220, 164, 70, 0.3);
+}
+
+.sky {
+  background: var(--accent-sky-soft);
+  color: #7cc0f2;
+  border: 1px solid rgba(74, 150, 207, 0.3);
+}
+
+.sample {
+  background: var(--accent-crimson-soft);
+  color: #ff989c;
+  border: 1px solid rgba(204, 41, 54, 0.34);
+}
+
+.muted {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+}

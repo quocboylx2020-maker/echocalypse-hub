@@ -1,0 +1,75 @@
+.rarityBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.rarityMR {
+  background: linear-gradient(135deg, rgba(204, 41, 54, 0.34), rgba(220, 164, 70, 0.25));
+  color: #ff9fa4;
+  border: 1px solid rgba(226, 67, 78, 0.42);
+}
+
+.rarityUR {
+  background: linear-gradient(135deg, rgba(232, 181, 82, 0.24), rgba(168, 114, 30, 0.16));
+  color: #f6cf7f;
+  border: 1px solid rgba(232, 181, 82, 0.38);
+}
+
+.raritySSR {
+  background: rgba(217, 130, 59, 0.18);
+  color: #f2aa6b;
+  border: 1px solid rgba(217, 130, 59, 0.32);
+}
+
+.raritySR {
+  background: rgba(92, 148, 200, 0.18);
+  color: #8bc0f0;
+  border: 1px solid rgba(92, 148, 200, 0.3);
+}
+
+.factionBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.factionDot {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.starBar {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.starFilled {
+  color: var(--accent-gold-bright);
+}
+
+.starEmpty {
+  color: rgba(255, 255, 255, 0.16);
+}

@@ -1,0 +1,229 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(
+      ellipse 70% 42% at 92% 0%,
+      rgba(180, 32, 44, 0.14),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 45% 35% at 12% 100%,
+      rgba(220, 164, 70, 0.06),
+      transparent 75%
+    );
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+}
+
+p {
+  margin: 0;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  color: var(--accent-gold-bright);
+  background: rgba(220, 164, 70, 0.1);
+  padding: 1px 5px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--accent-gold-bright);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Shared Tactical Echocalypse Button Primitives */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: linear-gradient(180deg, #212737 0%, #171c28 100%);
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: linear-gradient(180deg, #2a3246 0%, #1f2535 100%);
+  border-color: rgba(220, 164, 70, 0.35);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #d8313e 0%, #a81e2a 100%);
+  border-color: rgba(242, 201, 119, 0.28);
+  color: #ffffff;
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 8px) 0,
+    100% 8px,
+    100% 100%,
+    8px 100%,
+    0 calc(100% - 8px)
+  );
+  border-radius: 0;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(180deg, #e53c4a 0%, #bc2330 100%);
+}
+
+.btn-amber {
+  background: linear-gradient(180deg, rgba(220, 164, 70, 0.2) 0%, rgba(168, 117, 36, 0.14) 100%);
+  border-color: rgba(220, 164, 70, 0.38);
+  color: var(--accent-gold-bright);
+}
+
+.btn-amber:hover {
+  background: linear-gradient(180deg, rgba(220, 164, 70, 0.3) 0%, rgba(168, 117, 36, 0.22) 100%);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.02);
+  border-color: var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.btn-sm {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+
+.input-field,
+.select-field,
+.textarea-field {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 0.89rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.input-field:focus,
+.select-field:focus,
+.textarea-field:focus {
+  outline: none;
+  border-color: var(--accent-amber);
+  background: #10131d;
+}
+
+.textarea-field {
+  min-height: 112px;
+  resize: vertical;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+/* Layered Brushed-Steel Tactical Panel */
+.surface-card {
+  position: relative;
+  background: linear-gradient(180deg, #161a25 0%, #11141c 100%);
+  border: 1px solid var(--border-subtle);
+  border-top: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+
+.surface-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 2px;
+  background: var(--accent-crimson);
+  border-top-left-radius: var(--radius-md);
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .surface-card {
+    padding: 14px;
+    border-radius: var(--radius-md);
+  }
+}

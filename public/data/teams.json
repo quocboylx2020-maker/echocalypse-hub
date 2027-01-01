@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0.0",
+  "last_updated": "2026-12-31T14:30:00Z",
+  "data_origin": "sample_placeholder",
+  "modes": [
+    {
+      "mode": "pve",
+      "mode_label": "PvE Đẩy Ải (Expedition)",
+      "description": "Cân bằng sinh tồn Hàng trước (Slot 1–2) và dồn sát thương diện rộng + vòng hồi Rage liên tục để vượt ải chênh lệch lực chiến.",
+      "active_relics": ["Relic Khiên Hộ Vệ Đầu Trận", "Relic Hồi Phục / Giảm Giáp", "Relic Dồn Sát Thương Kết Liễu"],
+      "current_lineup": [
+        { "slot": 1, "row": "front", "action_order": 1, "character_name": "Vika", "recommended_stars": 1, "slot_duty": "Đỡ đòn mở giao tranh & tạo khiên chắn hàng trước" },
+        { "slot": 2, "row": "front", "action_order": 2, "character_name": "Morai", "recommended_stars": 3, "slot_duty": "Gắn khống chế / giảm thủ lên cụm quái trước khi DPS xả chiêu" },
+        { "slot": 3, "row": "front", "action_order": 3, "character_name": "Alina", "recommended_stars": 2, "slot_duty": "Kích Rage & buff sát thương trước lượt hành động của Carry" },
+        { "slot": 4, "row": "back", "action_order": 4, "character_name": "Anna", "recommended_stars": 3, "slot_duty": "Carry DPS chủ lực hưởng trọn buff/debuff để quét ải" },
+        { "slot": 5, "row": "back", "action_order": 5, "character_name": "Kiki", "recommended_stars": 4, "slot_duty": "DPS phụ vét máu mục tiêu còn sót" },
+        { "slot": 6, "row": "back", "action_order": 6, "character_name": "Audrey", "recommended_stars": 5, "slot_duty": "Hồi máu & nạp lại Rage cuối vòng cho hiệp 2" }
+      ],
+      "target_lineup": [
+        { "slot": 1, "row": "front", "action_order": 1, "character_name": "Vika", "recommended_stars": 3, "slot_duty": "Tank UR 3★ kèm trấn Unyielding Soul giữ vững tiền tuyến" },
+        { "slot": 2, "row": "front", "action_order": 2, "character_name": "Alina", "recommended_stars": 3, "slot_duty": "Bơm Rage tức thì ngay đầu hiệp 1" },
+        { "slot": 3, "row": "front", "action_order": 3, "character_name": "Morai", "recommended_stars": 3, "slot_duty": "Khóa mục tiêu nguy hiểm & khuếch đại sát thương nhận vào" },
+        { "slot": 4, "row": "back", "action_order": 4, "character_name": "Anna", "recommended_stars": 5, "slot_duty": "Hyper-carry UR 5★ có Vibration Arm riêng" },
+        { "slot": 5, "row": "back", "action_order": 5, "character_name": "Lucienne", "recommended_stars": 3, "slot_duty": "Thay Kiki bằng UR Sub-DPS/DoT xuyên giáp cao ở map sâu" },
+        { "slot": 6, "row": "back", "action_order": 6, "character_name": "Audrey", "recommended_stars": 7, "slot_duty": "Trụ hồi Rage/HP bền bỉ không tốn vé banner giới hạn" }
+      ],
+      "synergy_mechanics": "Chuỗi hành động chuẩn: Tank nhận đòn -> Hỗ trợ bơm Rage + Debuff giảm thủ (Slot 2-3) -> Carry UR ở Slot 4 nổ Active/Luminize Skill ngay hiệp đầu -> Slot 6 nạp lại Rage cho chu kỳ tiếp theo.",
+      "weaknesses": [
+        "Slot 5 (Kiki SSR) bắt đầu hụt hệ số sát thương từ chương 55+ so với dàn UR/MR thế hệ mới.",
+        "Anna chưa có Vibration Arm riêng nên thiếu sát thương dứt điểm quái tinh anh hàng sau."
+      ],
+      "substitutions": [
+        {
+          "missing_character": "Lucienne",
+          "substitute_options": ["Kiki", "Fenriru", "Bất kỳ UR DPS mới nào đang mở banner"],
+          "tradeoff_note": "Giữ Kiki dùng tạm, tuyệt đối không dồn thêm đá đột phá hiếm vào SSR cũ."
+        }
+      ],
+      "upgrade_steps": [
+        "Bước 1: Lấy Vibration Arm riêng cho Carry chính (Anna) ở đợt rerun hoặc hòm chọn trấn.",
+        "Bước 2: Cân bằng lại cấp trang bị 6 vị trí về cùng mốc cộng hưởng (+40 đều) trước khi đẩy riêng Slot 4 lên +60.",
+        "Bước 3: Tích Iridimorphite thay Kiki (Slot 5) bằng 1 UR/MR DPS thế hệ mới để hoàn thiện khung 5 UR."
+      ]
+    },
+    {
+      "mode": "boss",
+      "mode_label": "Boss Đơn Mục Tiêu / Syndicate Raid",
+      "description": "Giảm chống chịu dư thừa, dồn toàn bộ buff sát thương & phá giáp vào 1–2 DPS đơn mục tiêu để tối đa điểm thưởng hằng ngày.",
+      "active_relics": ["Relic Phá Giáp Đơn Mục Tiêu", "Relic Tăng Bạo Kích / ATK", "Relic Hồi Fusion Points"],
+      "current_lineup": [
+        { "slot": 1, "row": "front", "action_order": 1, "character_name": "Alina", "recommended_stars": 2, "slot_duty": "Đứng đầu kích Rage sớm nhất cho DPS" },
+        { "slot": 2, "row": "front", "action_order": 2, "character_name": "Morai", "recommended_stars": 1, "slot_duty": "Gắn debuff khuếch đại sát thương lên Boss" },
+        { "slot": 3, "row": "front", "action_order": 3, "character_name": "Vika", "recommended_stars": 1, "slot_duty": "Hấp thụ đòn đánh lan của Boss" },
+        { "slot": 4, "row": "back", "action_order": 4, "character_name": "Anna", "recommended_stars": 3, "slot_duty": "Nguồn sát thương chủ lực số 1" },
+        { "slot": 5, "row": "back", "action_order": 5, "character_name": "Kiki", "recommended_stars": 4, "slot_duty": "Dồn sát thương đơn mục tiêu khi HP dưới ngưỡng kích nội tại" },
+        { "slot": 6, "row": "back", "action_order": 6, "character_name": "Audrey", "recommended_stars": 5, "slot_duty": "Bơm Rage giữ chuỗi tuyệt kỹ không đứt quãng" }
+      ],
+      "target_lineup": [
+        { "slot": 1, "row": "front", "action_order": 1, "character_name": "Alina", "recommended_stars": 3, "slot_duty": "Mở buff tốc độ nộ toàn đội" },
+        { "slot": 2, "row": "front", "action_order": 2, "character_name": "Morai", "recommended_stars": 3, "slot_duty": "Phá giáp sâu 100% thời gian trận đấu" },
+        { "slot": 3, "row": "front", "action_order": 3, "character_name": "Lucienne", "recommended_stars": 3, "slot_duty": "Chồng sát thương đốt / ấn ký theo phần trăm máu Boss" },
+        { "slot": 4, "row": "back", "action_order": 4, "character_name": "Anna", "recommended_stars": 5, "slot_duty": "Carry nổ sát thương bạo kích kèm trấn" },
+        { "slot": 5, "row": "back", "action_order": 5, "character_name": "Kiki", "recommended_stars": 5, "slot_duty": "Phụ dame đơn mục tiêu cho tới khi có UR Burst thứ 2" },
+        { "slot": 6, "row": "back", "action_order": 6, "character_name": "Audrey", "recommended_stars": 7, "slot_duty": "Duy trì máu vừa đủ sống & bơm Rage liên tục" }
+      ],
+      "synergy_mechanics": "Đảo Alina và Morai lên Slot 1–2 để toàn bộ Buff ATK/Rage và Debuff Phá giáp kích hoạt TRƯỚC khi Anna (Slot 4) tung kỹ năng đầu tiên.",
+      "weaknesses": [
+        "Nếu Boss có chiêu quét hàng trước cực mạnh ở hiệp 3+, cần đảo lại Vika về Slot 1."
+      ],
+      "substitutions": [
+        {
+          "missing_character": "Lucienne",
+          "substitute_options": ["Vika (nếu thiếu chống chịu)", "Bất kỳ SSR/UR chuyên giảm thủ đơn mục tiêu"],
+          "tradeoff_note": "An toàn hơn nhưng tổng sát thương cuối trận thấp hơn khoảng 15–20%."
+        }
+      ],
+      "upgrade_steps": [
+        "Đảo thứ tự Slot 1–2 cho Support/Debuff trước khi vào đánh Boss Syndicate mỗi ngày.",
+        "Nâng cấp nhánh sát thương trong High-energy Reactor của Syndicate."
+      ]
+    },
+    {
+      "mode": "pvp",
+      "mode_label": "PvP Arena / Cage Fight",
+      "description": "Ưu tiên khống chế cứng mở màn, khiên chống sốc sát thương hiệp 1 và hạ gục nhanh chủ lực hàng sau của đối thủ.",
+      "active_relics": ["Relic Miễn Khống / Giải Hiệu Ứng", "Relic Khống Chế Diện Rộng", "Relic Kết Liễu Hàng Sau"],
+      "current_lineup": [
+        { "slot": 1, "row": "front", "action_order": 1, "character_name": "Morai", "recommended_stars": 3, "slot_duty": "Ra tay đầu tiên khống chế/làm chậm nhịp nộ phe địch" },
+        { "slot": 2, "row": "front", "action_order": 2, "character_name": "Vika", "recommended_stars": 1, "slot_duty": "Dựng khiên chịu đợt dồn dame đầu trận" },
+        { "slot": 3, "row": "front", "action_order": 3, "character_name": "Alina", "recommended_stars": 2, "slot_duty": "Đẩy Rage cho Anna phản công ngay trong hiệp 1" },
+        { "slot": 4, "row": "back", "action_order": 4, "character_name": "Audrey", "recommended_stars": 5, "slot_duty": "Giữ máu chống bốc hơi hàng sau" },
+        { "slot": 5, "row": "back", "action_order": 5, "character_name": "Anna", "recommended_stars": 3, "slot_duty": "Tránh đứng Slot 4 dễ bị sát thủ đối phương nhắm thẳng" },
+        { "slot": 6, "row": "back", "action_order": 6, "character_name": "Kiki", "recommended_stars": 4, "slot_duty": "Vét mục tiêu yếu máu cuối hiệp" }
+      ],
+      "target_lineup": [
+        { "slot": 1, "row": "front", "action_order": 1, "character_name": "Morai", "recommended_stars": 3, "slot_duty": "Khóa cứng hàng trước địch ngay lượt 1" },
+        { "slot": 2, "row": "front", "action_order": 2, "character_name": "Vika", "recommended_stars": 3, "slot_duty": "Chống sốc sát thương toàn đội" },
+        { "slot": 3, "row": "front", "action_order": 3, "character_name": "Alina", "recommended_stars": 3, "slot_duty": "Nạp Rage vượt tốc đối phương" },
+        { "slot": 4, "row": "back", "action_order": 4, "character_name": "Lucienne", "recommended_stars": 3, "slot_duty": "Bào mòn khiên & gây áp lực diện rộng" },
+        { "slot": 5, "row": "back", "action_order": 5, "character_name": "Anna", "recommended_stars": 5, "slot_duty": "Carry giấu ở Slot 5 né đòn chỉ định Slot 1/4" },
+        { "slot": 6, "row": "back", "action_order": 6, "character_name": "Audrey", "recommended_stars": 7, "slot_duty": "Hồi phục kéo dài sang hiệp 2–3" }
+      ],
+      "synergy_mechanics": "Giấu Carry chính sang Slot 5 để tránh bị Case đối phương nhắm thẳng trục dọc Slot 1–4; ưu tiên Morai hành động số 1.",
+      "weaknesses": [
+        "Gặp đội hình Whale full MR/Witch 7★ không nên cố đua vé nạp PvP — chỉ đánh lấy đủ mốc thưởng tuần."
+      ],
+      "substitutions": [],
+      "upgrade_steps": [
+        "Với mục tiêu Cân bằng + ngân sách Dolphin nhẹ: KHÔNG đầu tư gói nạp chỉ để leo rank PvP; tận dụng chung dàn UR từ PvE/Boss."
+      ]
+    },
+    {
+      "mode": "tower_event",
+      "mode_label": "Tháp / Abyss & Sự Kiện Giới Hạn",
+      "description": "Đòi hỏi duy trì máu/nộ qua nhiều tầng liên tiếp và linh hoạt đổi vị trí khắc chế cơ chế từng tầng.",
+      "active_relics": ["Relic Hồi Máu Bền Bỉ", "Relic Khiên Chắn", "Relic Sát Thương Chuẩn"],
+      "current_lineup": [
+        { "slot": 1, "row": "front", "action_order": 1, "character_name": "Vika", "recommended_stars": 1, "slot_duty": "Chịu đòn chính qua nhiều tầng" },
+        { "slot": 2, "row": "front", "action_order": 2, "character_name": "Audrey", "recommended_stars": 5, "slot_duty": "Hồi máu sớm giữ đầy HP toàn đội" },
+        { "slot": 3, "row": "front", "action_order": 3, "character_name": "Morai", "recommended_stars": 1, "slot_duty": "Ngắt chiêu quái tinh anh trong Abyss" },
+        { "slot": 4, "row": "back", "action_order": 4, "character_name": "Alina", "recommended_stars": 2, "slot_duty": "Giữ nhịp Rage ổn định" },
+        { "slot": 5, "row": "back", "action_order": 5, "character_name": "Anna", "recommended_stars": 3, "slot_duty": "Dọn quái chủ lực" },
+        { "slot": 6, "row": "back", "action_order": 6, "character_name": "Kiki", "recommended_stars": 4, "slot_duty": "Bổ sung sát thương đơn mục tiêu tầng Boss" }
+      ],
+      "target_lineup": [
+        { "slot": 1, "row": "front", "action_order": 1, "character_name": "Vika", "recommended_stars": 3, "slot_duty": "Chắn hàng trước bền bỉ" },
+        { "slot": 2, "row": "front", "action_order": 2, "character_name": "Morai", "recommended_stars": 3, "slot_duty": "Khống chế tầng quái đông" },
+        { "slot": 3, "row": "front", "action_order": 3, "character_name": "Alina", "recommended_stars": 3, "slot_duty": "Bơm Rage xoay vòng nhanh" },
+        { "slot": 4, "row": "back", "action_order": 4, "character_name": "Anna", "recommended_stars": 5, "slot_duty": "Sát thương chủ lực xuyên suốt Abyss" },
+        { "slot": 5, "row": "back", "action_order": 5, "character_name": "Lucienne", "recommended_stars": 3, "slot_duty": "Bào máu tầng quái giáp dày" },
+        { "slot": 6, "row": "back", "action_order": 6, "character_name": "Audrey", "recommended_stars": 7, "slot_duty": "Bảo hiểm sinh tồn hàng sau" }
+      ],
+      "synergy_mechanics": "Ưu tiên bảo toàn không mất người ở các tầng giữa; có thể đưa Audrey lên kích hồi máu sớm khi gặp tầng sát thương độc/đốt.",
+      "weaknesses": [
+        "Thiếu đội hình thứ 2 nếu gặp chế độ yêu cầu nhiều team — cần giữ lại dàn SSR 5★ làm đội 2 thay vì phân rã hết."
+      ],
+      "substitutions": [],
+      "upgrade_steps": [
+        "Giữ lại bộ trang bị cũ của Kiki chuyển sang đội hình phụ khi nâng cấp lên UR mới."
+      ]
+    }
+  ]
+}

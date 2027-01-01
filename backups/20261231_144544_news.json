@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0.0",
+  "last_updated": "2026-12-31T14:30:00Z",
+  "data_origin": "verified_global",
+  "sources_matrix": [
+    {
+      "source_name": "Trang chủ Global Chính thức (echocalypseglobal.gtarcade.com)",
+      "url": "https://echocalypseglobal.gtarcade.com/en/main/news",
+      "access_state": "accessible",
+      "note": "Đọc công khai (SPA). Lưu ý các bài thông báo bảo trì mới (v5.1.0–v5.3.0) đăng chi tiết bằng ảnh PNG trong bài viết.",
+      "last_checked": "2026-12-31T14:24:00Z"
+    },
+    {
+      "source_name": "GTarcade Web Top-Up & Web Shop (game_id=2013002)",
+      "url": "https://shop.gtarcade.com/en/game?game_id=2013002",
+      "access_state": "accessible",
+      "note": "Xem công khai bảng mốc +10% Joint Bills và danh mục gói Free/Paid; chỉ yêu cầu đăng nhập ở bước chọn nhân vật thanh toán.",
+      "last_checked": "2026-12-31T14:24:00Z"
+    },
+    {
+      "source_name": "Steam Store & News Hub (App ID 2917030)",
+      "url": "https://store.steampowered.com/news/app/2917030",
+      "access_state": "accessible",
+      "note": "Đọc công khai không cần đăng nhập, nhưng nhà phát hành ít đăng tin sự kiện tuần trên Steam (chủ yếu thông báo kỹ thuật client).",
+      "last_checked": "2026-12-31T14:24:00Z"
+    },
+    {
+      "source_name": "PocketGamer — Kho Gift Code Echocalypse",
+      "url": "https://www.pocketgamer.com/echocalypse/codes/",
+      "access_state": "accessible",
+      "note": "Đọc công khai, cập nhật 27/12/2026. Cần lọc bỏ các mã có hậu tố '(SEA server)' (ví dụ VIKA2024).",
+      "last_checked": "2026-12-31T14:24:00Z"
+    },
+    {
+      "source_name": "X / Twitter Chính thức (@Echocalypse_EN)",
+      "url": "https://x.com/Echocalypse_EN",
+      "access_state": "login_walled",
+      "note": "Tài khoản bị X gắn giới hạn độ tuổi nên trình duyệt không đăng nhập không đọc tự động được. Có thể copy bài/code lẻ gửi vào chat nếu cần.",
+      "last_checked": "2026-12-31T14:24:00Z"
+    },
+    {
+      "source_name": "Reddit r/Echocalypse, Gacha.gg & Fandom Wiki",
+      "url": "https://www.reddit.com/r/Echocalypse/",
+      "access_state": "bot_blocked",
+      "note": "Bị chặn bởi Reddit Network Security / Cloudflare 403 trên máy chủ đám mây. Hệ thống tuân thủ nguyên tắc không vượt CAPTCHA/Cloudflare.",
+      "last_checked": "2026-12-31T14:24:00Z"
+    },
+    {
+      "source_name": "Discord Global (discord.gg/V6sbeEctTR) & Facebook (@EchocalypseTSC)",
+      "url": "https://discord.gg/V6sbeEctTR",
+      "access_state": "login_walled",
+      "note": "Yêu cầu tài khoản đăng nhập cá nhân; kênh #redeem-code trên Discord là nơi bạn có thể chụp ảnh/copy nhanh bổ sung khi có code livestream.",
+      "last_checked": "2026-12-31T14:24:00Z"
+    }
+  ],
+  "items": [
+    {
+      "id": "news-v530-maint",
+      "title": "<v5.3.0> Update Announcement — Cập nhật Phiên bản Global v5.3.0",
+      "category": "Bảo trì",
+      "platform_source": "GTarcade Global Official",
+      "source_url": "https://echocalypseglobal.gtarcade.com/en/main/news?id=7025606",
+      "published_at": "2026-12-25T10:28:00Z",
+      "starts_at": "2026-12-25T16:40:00Z",
+      "ends_at": "2026-12-25T18:40:00Z",
+      "account_impact": "Phiên bản lớn v5.3.0 đã hoàn tất bảo trì; nhớ kiểm tra hộp thư in-game nhận Iridimorphite đền bù bảo trì trước khi thư hết hạn.",
+      "server_scope": "Global",
+      "verified_status": "verified",
+      "checked_at": "2026-12-31T14:24:00Z"
+    },
+    {
+      "id": "code-xmas2026",
+      "title": "Gift Code Giáng Sinh & Cuối Năm 2026: XMAS2026",
+      "category": "Gift Code",
+      "platform_source": "PocketGamer (Global Active List)",
+      "source_url": "https://www.pocketgamer.com/echocalypse/codes/",
+      "published_at": "2026-12-27T00:00:00Z",
+      "ends_at": "2027-01-15T23:59:59Z",
+      "account_impact": "Mã sự kiện mùa lễ hội mới nhất — ưu tiên nhập ngay trên Android/Steam (Avatar -> Basic Data -> Redeem Code) vì code lễ hội thường hết hạn nhanh.",
+      "gift_code": "XMAS2026",
+      "rewards_summary": "Phần thưởng sự kiện Giáng sinh 2026 (Kiểm tra thư in-game sau khi nhập)",
+      "server_scope": "Global",
+      "verified_status": "verified",
+      "checked_at": "2026-12-31T14:24:00Z"
+    },
+    {
+      "id": "code-7kag92koz0",
+      "title": "Gift Code Tài Nguyên Mới: 7kag92koz0",
+      "category": "Gift Code",
+      "platform_source": "PocketGamer (Global Active List)",
+      "source_url": "https://www.pocketgamer.com/echocalypse/codes/",
+      "published_at": "2026-12-27T00:00:00Z",
+      "account_impact": "Tặng nguyên liệu nâng Case & hộp chọn quà Affinity SSR giúp mở mốc Relationship Network tăng % chỉ số miễn phí.",
+      "gift_code": "7kag92koz0",
+      "rewards_summary": "Generic Bio-Chip III x3, SSR Affinity Gift Selection Chest x5",
+      "server_scope": "Global",
+      "verified_status": "verified",
+      "checked_at": "2026-12-31T14:24:00Z"
+    },
+    {
+      "id": "code-6sd52thj",
+      "title": "Gift Code Linh Kiện Trang Bị & Thích Ứng: 6SD52THJ",
+      "category": "Gift Code",
+      "platform_source": "PocketGamer (Global Active List)",
+      "source_url": "https://www.pocketgamer.com/echocalypse/codes/",
+      "published_at": "2026-12-27T00:00:00Z",
+      "account_impact": "Bổ sung 10 hộp chọn linh kiện trang bị đặc biệt (Special Equipment Component) hỗ trợ gỡ nút thắt Gear.",
+      "gift_code": "6SD52THJ",
+      "rewards_summary": "Adaptability Material x4, Special Equipment Component Selection Chest x10",
+      "server_scope": "Global",
+      "verified_status": "verified",
+      "checked_at": "2026-12-31T14:24:00Z"
+    },
+    {
+      "id": "code-s6bbc85g",
+      "title": "Gift Code Chimera & Artifact Matrix: S6BBC85G",
+      "category": "Gift Code",
+      "platform_source": "PocketGamer (Global Active List)",
+      "source_url": "https://www.pocketgamer.com/echocalypse/codes/",
+      "published_at": "2026-12-27T00:00:00Z",
+      "account_impact": "Hỗ trợ trực tiếp 2 hệ thống tăng CP quan trọng: Chimera đặc biệt và Multicore Artifact Matrix.",
+      "gift_code": "S6BBC85G",
+      "rewards_summary": "Random Special Chimera Chest x1, Multicore Artifact Matrix x5",
+      "server_scope": "Global",
+      "verified_status": "verified",
+      "checked_at": "2026-12-31T14:24:00Z"
+    },
+    {
+      "id": "code-youraide",
+      "title": "Gift Code Thường Trực Global: YOURAIDE",
+      "category": "Gift Code",
+      "platform_source": "PocketGamer (Global Active List)",
+      "source_url": "https://www.pocketgamer.com/echocalypse/codes/",
+      "published_at": "2026-12-27T00:00:00Z",
+      "account_impact": "Mã thưởng hỗ trợ tài khoản còn nằm trong danh sách hoạt động tháng 12/2026.",
+      "gift_code": "YOURAIDE",
+      "rewards_summary": "Quà hỗ trợ Awakener (kiểm tra thư sau khi nhập)",
+      "server_scope": "Global",
+      "verified_status": "verified",
+      "checked_at": "2026-12-31T14:24:00Z"
+    },
+    {
+      "id": "code-echolove314",
+      "title": "Gift Code Cộng Đồng Global: ECHOLOVE314",
+      "category": "Gift Code",
+      "platform_source": "PocketGamer (Global Active List)",
+      "source_url": "https://www.pocketgamer.com/echocalypse/codes/",
+      "published_at": "2026-12-27T00:00:00Z",
+      "account_impact": "Nhập thử nếu tài khoản chưa từng kích hoạt mã này trước đây.",
+      "gift_code": "ECHOLOVE314",
+      "rewards_summary": "Quà cộng đồng Global",
+      "server_scope": "Global",
+      "verified_status": "verified",
+      "checked_at": "2026-12-31T14:24:00Z"
+    },
+    {
+      "id": "news-joint-bills-rule",
+      "title": "Quy tắc Chính thức về Joint Bills & Tích Nạp trên GTarcade Web",
+      "category": "Cập nhật meta",
+      "platform_source": "GTarcade Official Notice",
+      "source_url": "https://echocalypse.gtarcade.com/en/main/news?id=7017412",
+      "published_at": "2026-04-25T08:00:00Z",
+      "account_impact": "Nạp trên Web nhận +10% Joint Bills cộng dồn, nhưng CHỈ tính điểm sự kiện Tích Nạp tại thời điểm đem tiêu Joint Bills mua gói trong game.",
+      "server_scope": "Global",
+      "verified_status": "verified",
+      "checked_at": "2026-12-31T14:24:00Z"
+    },
+    {
+      "id": "news-v5150-maint",
+      "title": "<v5.1.50> & <v5.1.0> Chuỗi Cập Nhật Hệ Thống Global",
+      "category": "Bảo trì",
+      "platform_source": "GTarcade Global Official",
+      "source_url": "https://echocalypseglobal.gtarcade.com/en/main/news?id=7025404",
+      "published_at": "2026-11-12T16:00:00Z",
+      "account_impact": "Nền tảng dẫn lên bản v5.3.0 hiện tại trên Global.",
+      "server_scope": "Global",
+      "verified_status": "verified",
+      "checked_at": "2026-12-31T14:24:00Z"
+    },
+    {
+      "id": "news-banner-ingame-check",
+      "title": "Banner Giới Hạn Hiện Hành Trong Game (v5.3.0 Cuối Tháng 12/2026)",
+      "category": "Banner",
+      "platform_source": "Cần đối chiếu In-Game / PNG Notice v5.3.0",
+      "source_url": "https://echocalypseglobal.gtarcade.com/en/main/news?id=7025606",
+      "published_at": "2026-12-25T10:28:00Z",
+      "starts_at": "2026-12-25T18:40:00Z",
+      "ends_at": "2027-01-08T03:59:59Z",
+      "account_impact": "Mục NEWS trên web Global không tách bài HTML riêng cho từng banner tháng 12 mà gộp trong ảnh thông báo v5.3.0 / trong game. Gửi 1 ảnh chụp màn hình Draw Banner hiện tại hoặc gọi lệnh `news` để đọc chi tiết ảnh patch note trước khi xả Iridimorphite!",
+      "server_scope": "Global",
+      "verified_status": "manual_check_needed",
+      "checked_at": "2026-12-31T14:24:00Z"
+    },
+    {
+      "id": "news-portal-guides-sea-warning",
+      "title": "[Lưu ý Chống Trộn Server] Loạt Character Guide tháng 12/2026 (Marian, Grace, Nüba, Catherine)",
+      "category": "Cập nhật meta",
+      "platform_source": "echocalypse.gtarcade.com (GUIDES Tab)",
+      "source_url": "https://echocalypse.gtarcade.com/en/main/news",
+      "published_at": "2026-12-31T00:00:00Z",
+      "account_impact": "Các bài hướng dẫn nhân vật mới ngày 21–31/12/2026 đăng trên cổng `echocalypse.gtarcade.com` (có chân trang trỏ về SEA). Chỉ dùng để tham khảo bộ kỹ năng dự kiến, kiểm tra trực tiếp banner trong game Global trước khi lên lịch nạp.",
+      "server_scope": "SEA_Warning",
+      "verified_status": "manual_check_needed",
+      "checked_at": "2026-12-31T14:24:00Z"
+    }
+  ]
+}

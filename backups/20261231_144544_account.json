@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0.0",
+  "last_updated": "2026-12-31T14:30:00Z",
+  "data_origin": "sample_placeholder",
+  "server_region": "Global",
+  "platform_list": ["Android", "Steam"],
+  "gtarcade_linked": true,
+  "player_level": 68,
+  "permission_level": 12,
+  "story_progress": "Expedition Chapter 54 (Dữ liệu mẫu — gửi ảnh chụp màn hình qua lệnh parse-img để cập nhật thật)",
+  "current_cp": 4850000,
+  "spending_mode": "light_dolphin",
+  "exchange_rate_usd_vnd": 25500,
+  "budget_vnd_monthly": 500000,
+  "budget_vnd_event": 250000,
+  "spent_vnd_current_month": 0,
+  "owned_joint_bills": 0,
+  "priority_focus": "balanced",
+  "redeemed_codes": [],
+  "action_checklists": {
+    "daily": [
+      {
+        "id": "d-free-gtshop",
+        "text": "Nhận gói Free (Nutrient Solution / Điểm GT Points) trên shop.gtarcade.com Global",
+        "done": false,
+        "tag": "Free ROI"
+      },
+      {
+        "id": "d-patrol-expedition",
+        "text": "Đẩy ải Expedition tối đa + chạy đủ Patrols để lấy mảnh trang bị & EXP tài khoản",
+        "done": false,
+        "tag": "PvE"
+      },
+      {
+        "id": "d-affinity-assistant",
+        "text": "Tặng quà Affinity kích mốc Relationship Network + chạy lịch Assistant Schedule/Work",
+        "done": false,
+        "tag": "CP Miễn phí"
+      },
+      {
+        "id": "d-syndicate-boss",
+        "text": "Đánh Boss Bang hội (Syndicate) & nâng cấp High-energy Reactor",
+        "done": false,
+        "tag": "Boss"
+      }
+    ],
+    "next_7_days": [
+      {
+        "id": "w-screenshots",
+        "text": "Chụp 5 màn hình tài khoản gửi Antigravity lệnh `parse-img` để thay toàn bộ dữ liệu mẫu bằng số liệu thật",
+        "done": false,
+        "tag": "Khởi tạo"
+      },
+      {
+        "id": "w-vibration-carry",
+        "text": "Ưu tiên mở/nâng Vibration Arm (Vũ khí riêng) cho DPS chủ lực trước khi dàn trải sang tướng phụ",
+        "done": false,
+        "tag": "Nút thắt CP"
+      },
+      {
+        "id": "w-redeem-codes",
+        "text": "Nhập toàn bộ Gift Code Global mới nhất (XMAS2026, 7kag92koz0...) và tick Đã nhập trên Dashboard",
+        "done": false,
+        "tag": "Tài nguyên"
+      }
+    ],
+    "next_30_days": [
+      {
+        "id": "m-joint-bills-timing",
+        "text": "Nếu nạp, nạp qua GTarcade Web nhận +10% Joint Bills nhưng GIỮ trong túi, chỉ tiêu khi game mở sự kiện Tích Nạp",
+        "done": false,
+        "tag": "Tối ưu Nạp"
+      },
+      {
+        "id": "m-banner-discipline",
+        "text": "Tích trữ Iridimorphite đủ mốc bảo hiểm (pity) cho 1 Carry UR/MR chủ lực thay vì roll lẻ nhiều banner",
+        "done": false,
+        "tag": "Meta Global"
+      },
+      {
+        "id": "m-skip-neolith-gacha",
+        "text": "Không dùng tiền thật/Iridimorphite đua gacha SSR/UR Neolith — chỉ ghép từ mảnh miễn phí hằng ngày",
+        "done": false,
+        "tag": "Chống FOMO"
+      }
+    ]
+  },
+  "schedule_config": {
+    "enabled": true,
+    "frequency_label": "Mỗi 3 ngày lúc 09:00 (Giờ Việt Nam)",
+    "cron_expression": "0 9 */3 * *",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "tasks": ["news", "code", "budget_check"],
+    "news_lookback_days": 7
+  }
+}

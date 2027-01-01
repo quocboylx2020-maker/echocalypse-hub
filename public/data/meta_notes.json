@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "last_updated": "2026-12-31T14:30:00Z",
+  "data_origin": "verified_global",
+  "principles": [
+    {
+      "id": "note-joint-bills-double-dip",
+      "title": "Chiến thuật 'Ăn kép' với Joint Bills (+10%) cho Dolphin nhẹ",
+      "tag": "Quy tắc Chi tiêu",
+      "content": "Mỗi khi dự định mua Thẻ tháng ($4.99) hoặc Raven Pact ($9.99), tuyệt đối không bấm thanh toán trực tiếp qua Google Play/Steam. Hãy lên new-topup.gtarcade.com (game_id=2013002) nạp Joint Bills để lấy +10% miễn phí, sau đó CHỜ đúng ngày trong game mở sự kiện Tích Nạp (Cumulative Top-Up) mới dùng Joint Bills mua gói để nhận thêm mốc thưởng tích nạp.",
+      "updated_at": "2026-12-31T14:30:00Z"
+    },
+    {
+      "id": "note-carry-first",
+      "title": "Nguyên tắc 1 Hyper-Carry + Cộng hưởng Đồng cấp",
+      "tag": "Meta Global",
+      "content": "Ở mức ngân sách 200k–500k VNĐ/tháng, dàn trải vé quay cho mọi banner mới sẽ khiến đội hình kẹt ở loạt tướng 0★ không trấn. Tốt hơn hẳn là dồn tài nguyên đưa 1 Carry UR/MR chủ lực lên mốc 3★ kèm Vibration Arm riêng, trong khi 5 vị trí còn lại nâng đều trang bị theo đúng mốc cộng hưởng (Set Resonance).",
+      "updated_at": "2026-12-31T14:30:00Z"
+    },
+    {
+      "id": "note-free-cp-mines",
+      "title": "3 Mỏ Lực Chiến Miễn Phí Thường Bị Bỏ Quên",
+      "tag": "Meta Global",
+      "content": "1) Relationship Network / Organizational Chart: Tặng quà Affinity cho các nhóm Case kích duyên giúp cộng thẳng % chỉ số và cường hóa nội tại. 2) Đổi điểm GT Points hằng ngày trên shop.gtarcade.com lấy Heterostructure Crystal Cell & Multicore Artifact Matrix. 3) Elemenos ở Lv.60+: Sở hữu SSR/UR Elemeno kéo CP toàn đội nhảy vọt hàng triệu điểm.",
+      "updated_at": "2026-12-31T14:30:00Z"
+    },
+    {
+      "id": "note-personal-goal",
+      "title": "Ghi chú Mục tiêu Tài khoản Tháng 01/2027",
+      "tag": "Ghi chú Cá nhân",
+      "content": "Giữ kỷ luật ngân sách dưới 500.000 VNĐ/tháng. Chụp 5 màn hình tài khoản gửi Antigravity lệnh `parse-img` ngay lần mở game tới để đồng bộ số liệu thật 100%.",
+      "updated_at": "2026-12-31T14:30:00Z"
+    }
+  ]
+}
