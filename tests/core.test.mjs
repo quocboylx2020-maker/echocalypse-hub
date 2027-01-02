@@ -163,3 +163,67 @@ test('buildAntigravityPrompt generates parse-video prompt with video metadata an
   assert.ok(prompt.includes('Chưa xác minh'));
   assert.ok(prompt.includes('Ưu điểm'));
 });
+
+test('catalog.json contains all 177 Cases with verified Exclusive Vibration Arms, MR elements, and Leisure Center org groups', () => {
+  const catalog = loadData('catalog');
+  assert.equal(catalog.total_cases, 177);
+  assert.equal(catalog.cases.length, 177);
+  assert.deepEqual(catalog.rarity_counts, { MR: 39, UR: 40, SSR: 65, SR: 20, R: 13 });
+
+  const validElements = new Set(['Fire', 'Thunder', 'Wind', 'Water', 'Earth']);
+  let mrWithElement = 0;
+  for (const c of catalog.cases) {
+    assert.ok(c.id && c.name && c.rarity && c.faction && c.role, `Incomplete case entry: ${JSON.stringify(c)}`);
+    assert.ok(c.exclusive_arm?.name, `Missing exclusive arm for ${c.name}`);
+    if (c.rarity === 'MR / Witch') {
+      assert.ok(validElements.has(c.element), `MR ${c.name} missing valid element`);
+      mrWithElement += 1;
+    }
+  }
+  assert.equal(mrWithElement, 39);
+  assert.ok(catalog.leisure_groups.length >= 40, `Expected >= 40 Leisure Center groups, got ${catalog.leisure_groups.length}`);
+  for (const g of catalog.leisure_groups) {
+    assert.ok(g.id && g.name && Array.isArray(g.member_ids) && g.member_ids.length >= 1);
+  }
+});
+
+test('analyzeCpBottlenecks uses catalog exclusive arm names and detects Leisure Center Bio-Chip opportunities', () => {
+  const account = loadData('account');
+  const roster = structuredClone(loadData('roster'));
+  const catalog = loadData('catalog');
+
+  const recs = analyzeCpBottlenecks(account, roster, catalog);
+  assert.ok(
+    recs.some((r) => r.title.includes('[Truth Serum]') && r.title.includes('Anna')),
+    'Should include exact Exclusive Vibration Arm name [Truth Serum] for Anna'
+  );
+
+  // Add Lindell as benched so Alina + Lindell completes Bifrost Defense Department with low affinity
+  const lindell = catalog.cases.find((c) => c.id === 'case-lindell');
+  assert.ok(lindell);
+  roster.characters.push({
+    id: lindell.id,
+    name: lindell.name,
+    faction: lindell.faction,
+    role: lindell.role,
+    rarity: lindell.rarity,
+    stars: 0,
+    level: 1,
+    augment_tier: 0,
+    ownership_status: 'benched',
+    vibration_arm_name: lindell.exclusive_arm.name,
+    vibration_arm_owned: false,
+    vibration_arm_stars: 0,
+    affinity_level: 1,
+    gear_summary: '',
+    skill_tags: [],
+    skill_notes: '',
+    is_sample: false,
+  });
+
+  const recs2 = analyzeCpBottlenecks(account, roster, catalog);
+  assert.ok(
+    recs2.some((r) => r.id.startsWith('rec-leisure-')),
+    'Should recommend Leisure Center Bio-Chip affinity upgrade or unlock'
+  );
+});

@@ -8,6 +8,7 @@ import {
   Edit3,
   Flame,
   Gift,
+  Heart,
   Plus,
   RotateCcw,
   Trash2,
@@ -35,11 +36,13 @@ const FOCUS_LABELS: Record<PriorityFocus, string> = {
 export function DashboardPage({
   onNavigate,
   onOpenVideoAudit,
+  onOpenLeisureCenter,
 }: {
   onNavigate: (tab: TabKey) => void;
   onOpenVideoAudit?: () => void;
+  onOpenLeisureCenter?: () => void;
 }) {
-  const { data, updateFile, toggleRedeemedCode } = useHubData();
+  const { data, catalog, updateFile, toggleRedeemedCode } = useHubData();
   const [checklistTab, setChecklistTab] = useState<ChecklistWindow>('daily');
   const [newTaskText, setNewTaskText] = useState('');
   const [editingProfile, setEditingProfile] = useState(false);
@@ -51,8 +54,10 @@ export function DashboardPage({
 
   const bottlenecks = useMemo(() => {
     if (!account || !roster) return [];
-    return analyzeCpBottlenecks(account, roster).filter((b) => !b.is_warning);
-  }, [account, roster]);
+    return analyzeCpBottlenecks(account, roster, catalog).filter(
+      (b) => !b.is_warning
+    );
+  }, [account, roster, catalog]);
 
   const activeEvents = useMemo(() => {
     if (!news) return [];
@@ -222,6 +227,18 @@ export function DashboardPage({
             >
               <Video size={14} />
               Quét Video Acc
+            </button>
+            <button
+              type="button"
+              id="btn-hero-open-leisure-center"
+              className="btn"
+              onClick={() => {
+                if (onOpenLeisureCenter) onOpenLeisureCenter();
+                else onNavigate('roster');
+              }}
+            >
+              <Heart size={14} />
+              Leisure Center
             </button>
             <button
               type="button"

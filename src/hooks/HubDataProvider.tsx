@@ -7,12 +7,14 @@ import {
 } from 'react';
 import type {
   AllHubData,
+  CatalogData,
   DataFileName,
   NewsEntry,
 } from '../types/schemas';
 import {
   clearAllLocalOverrides,
   clearSingleLocalOverride,
+  fetchCatalogData,
   fetchRemoteBaseline,
   fetchSingleRemoteFile,
   loadLocalOverrides,
@@ -30,6 +32,7 @@ import { HubDataContext, type HubDataContextValue } from './useHubData';
 
 export function HubDataProvider({ children }: { children: ReactNode }) {
   const [remoteBaseline, setRemoteBaseline] = useState<AllHubData | null>(null);
+  const [catalog, setCatalog] = useState<CatalogData | null>(null);
   const [data, setData] = useState<AllHubData | null>(null);
   const [overriddenFiles, setOverriddenFiles] = useState<DataFileName[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -41,12 +44,13 @@ export function HubDataProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
-    fetchRemoteBaseline()
-      .then((remote) => {
+    Promise.all([fetchRemoteBaseline(), fetchCatalogData()])
+      .then(([remote, catalogRes]) => {
         if (!active) return;
         const local = loadLocalOverrides();
         const activeOverrides = DATA_FILES.filter((k) => Boolean(local[k]));
         setRemoteBaseline(remote);
+        setCatalog(catalogRes);
         setData({
           ...remote,
           ...local,
@@ -317,6 +321,7 @@ export function HubDataProvider({ children }: { children: ReactNode }) {
   const value = useMemo<HubDataContextValue>(
     () => ({
       data,
+      catalog,
       remoteBaseline,
       loading,
       error,
@@ -336,6 +341,7 @@ export function HubDataProvider({ children }: { children: ReactNode }) {
     }),
     [
       data,
+      catalog,
       remoteBaseline,
       loading,
       error,

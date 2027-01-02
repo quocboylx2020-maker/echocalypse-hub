@@ -4,14 +4,17 @@ import {
   CheckCircle2,
   Edit3,
   Layers,
+  Link2,
   ShieldAlert,
   Sparkles,
   Swords,
 } from 'lucide-react';
 import { useHubData } from '../hooks/useHubData';
-import { CaseAvatar, StarBar } from '../components/GameBadges';
+import { shortRarityLabel } from '../utils/catalogHelpers';
+import { CaseAvatar, ElementBadge, StarBar } from '../components/GameBadges';
 import { Modal } from '../components/Modal';
 import type {
+  CaseElement,
   CaseRarity,
   CaseRole,
   GlobalFaction,
@@ -26,12 +29,15 @@ interface RosterMeta {
   status: 'in_use' | 'benched' | 'unowned';
   stars: number;
   rarity: CaseRarity;
+  element?: CaseElement;
   faction: GlobalFaction;
   role: CaseRole;
+  armName: string;
+  bondPartners: string[];
 }
 
 export function TeamBuilderPage() {
-  const { data, updateFile } = useHubData();
+  const { data, catalog, updateFile } = useHubData();
   const [selectedMode, setSelectedMode] = useState<TeamModeKey>('pve');
   const [viewFilter, setViewFilter] = useState<LineupViewFilter>('both');
   const [editingModalLineup, setEditingModalLineup] = useState<
@@ -48,18 +54,63 @@ export function TeamBuilderPage() {
 
   const rosterLookup = useMemo(() => {
     const map = new Map<string, RosterMeta>();
-    if (!roster) return map;
-    for (const c of roster.characters) {
-      map.set(c.name.trim().toLowerCase(), {
-        status: c.ownership_status,
-        stars: c.stars,
-        rarity: c.rarity,
-        faction: c.faction,
-        role: c.role,
-      });
+    // Seed with all 177 catalog Cases first so target/unowned characters show true metadata
+    if (catalog) {
+      for (const cat of catalog.cases) {
+        map.set(cat.name.trim().toLowerCase(), {
+          status: 'unowned',
+          stars: 0,
+          rarity: cat.rarity,
+          element: cat.element,
+          faction: cat.faction,
+          role: cat.role,
+          armName: cat.exclusive_arm.name,
+          bondPartners: cat.bond_partners,
+        });
+      }
+    }
+    if (roster) {
+      for (const c of roster.characters) {
+        const key = c.name.trim().toLowerCase();
+        const catMeta = map.get(key);
+        map.set(key, {
+          status: c.ownership_status,
+          stars: c.stars,
+          rarity: c.rarity,
+          element: c.element ?? catMeta?.element,
+          faction: c.faction,
+          role: c.role,
+          armName: c.vibration_arm_name || catMeta?.armName || '',
+          bondPartners: catMeta?.bondPartners || [],
+        });
+      }
     }
     return map;
-  }, [roster]);
+  }, [roster, catalog]);
+
+  const allSelectableNames = useMemo(() => {
+    const seen = new Set<string>();
+    const names: string[] = [];
+    if (roster) {
+      for (const c of roster.characters) {
+        const k = c.name.trim().toLowerCase();
+        if (!seen.has(k)) {
+          seen.add(k);
+          names.push(c.name);
+        }
+      }
+    }
+    if (catalog) {
+      for (const c of catalog.cases) {
+        const k = c.name.trim().toLowerCase();
+        if (!seen.has(k)) {
+          seen.add(k);
+          names.push(c.name);
+        }
+      }
+    }
+    return names;
+  }, [roster, catalog]);
 
   const targetReadiness = useMemo(() => {
     if (!activePlan) {
@@ -88,6 +139,12 @@ export function TeamBuilderPage() {
   }, [activePlan, rosterLookup]);
 
   if (!data || !roster || !teams || !activePlan) return null;
+
+  const ownedNamesSet = new Set(
+    roster.characters
+      .filter((c) => c.ownership_status !== 'unowned')
+      .map((c) => c.name.trim().toLowerCase())
+  );
 
   const handleUpdateSlot = (
     lineupKey: 'current_lineup' | 'target_lineup',
@@ -136,9 +193,16 @@ export function TeamBuilderPage() {
     );
   };
 
-  const renderSlotTile = (s: LineupSlot, isFront: boolean) => {
+  const renderSlotTile = (
+    s: LineupSlot,
+    isFront: boolean,
+    teamNamesLower: Set<string>
+  ) => {
     const match = rosterLookup.get(s.character_name.trim().toLowerCase());
     const unowned = !match || match.status === 'unowned';
+    const activeLinks = match
+      ? match.bondPartners.filter((p) => teamNamesLower.has(p.trim().toLowerCase())).length
+      : 0;
 
     return (
       <div
@@ -149,12 +213,23 @@ export function TeamBuilderPage() {
           <span className={styles.pill} style={{ fontSize: '0.67rem' }}>
             Ô #{s.slot}
           </span>
-          <span
-            className={styles.orderBadge}
-            title={`Ra chiêu lượt ${s.action_order}`}
-          >
-            Lượt {s.action_order}
-          </span>
+          <div className={styles.tagRow} style={{ gap: '4px' }}>
+            {activeLinks > 0 && (
+              <span
+                className={`${styles.pill} ${styles.pillSky}`}
+                style={{ fontSize: '0.63rem', padding: '1px 5px' }}
+                title={`Có ${activeLinks} tướng duyên phận cùng đội hình`}
+              >
+                <Link2 size={9} /> ×{activeLinks}
+              </span>
+            )}
+            <span
+              className={styles.orderBadge}
+              title={`Ra chiêu lượt ${s.action_order}`}
+            >
+              Lượt {s.action_order}
+            </span>
+          </div>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '9px', minWidth: 0 }}>
@@ -181,7 +256,10 @@ export function TeamBuilderPage() {
             >
               {s.character_name}
             </div>
-            <StarBar stars={match ? match.stars : 0} />
+            <div className={styles.tagRow} style={{ gap: '4px' }}>
+              <StarBar stars={match ? match.stars : 0} />
+              <ElementBadge element={match?.element} />
+            </div>
           </div>
         </div>
 
@@ -206,6 +284,9 @@ export function TeamBuilderPage() {
     lineupKey: 'current_lineup' | 'target_lineup',
     slots: LineupSlot[]
   ) => {
+    const teamNamesLower = new Set(
+      slots.map((x) => x.character_name.trim().toLowerCase())
+    );
     const frontRow = slots.filter((s) => s.slot <= 3);
     const backRow = slots.filter((s) => s.slot >= 4);
 
@@ -238,7 +319,7 @@ export function TeamBuilderPage() {
           <span>Đỡ đòn & Mở giao tranh</span>
         </div>
         <div className={styles.formationGrid} style={{ marginBottom: '12px' }}>
-          {frontRow.map((s) => renderSlotTile(s, true))}
+          {frontRow.map((s) => renderSlotTile(s, true, teamNamesLower))}
         </div>
 
         <div className={styles.battlefieldHeader}>
@@ -246,7 +327,7 @@ export function TeamBuilderPage() {
           <span>Chủ lực & Hồi nộ</span>
         </div>
         <div className={styles.formationGrid}>
-          {backRow.map((s) => renderSlotTile(s, false))}
+          {backRow.map((s) => renderSlotTile(s, false, teamNamesLower))}
         </div>
       </section>
     );
@@ -262,8 +343,8 @@ export function TeamBuilderPage() {
   return (
     <div className={styles.pageStack}>
       <datalist id="roster-case-names">
-        {roster.characters.map((c) => (
-          <option key={c.id} value={c.name} />
+        {allSelectableNames.map((name) => (
+          <option key={name} value={name} />
         ))}
       </datalist>
 
@@ -272,7 +353,7 @@ export function TeamBuilderPage() {
         <div>
           <h1 className={styles.pageTitle}>Đội hình Chiến thuật 6 Vị trí</h1>
           <p className={styles.pageSubtitle}>
-            Đối chiếu trực tiếp kho tướng, thứ tự ra chiêu và lộ trình nâng cấp từng chế độ Global.
+            Chọn từ toàn bộ {catalog?.total_cases ?? roster.characters.length} Case Global, tự kiểm tra Link duyên phận và lộ trình nâng cấp.
           </p>
         </div>
 
@@ -459,7 +540,7 @@ export function TeamBuilderPage() {
         </section>
       </div>
 
-      {/* Clean Modal Editor for 6 Formation Slots */}
+      {/* Modal Editor with Grouped 177-Case Quick Picker */}
       <Modal
         open={editingModalLineup !== null}
         title={
@@ -492,13 +573,56 @@ export function TeamBuilderPage() {
                     Ô #{s.slot} · {s.slot <= 3 ? 'Hàng trước' : 'Hàng sau'}
                   </span>
                   <span className="mono-num" style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                    Gợi ý tự động từ kho tướng
+                    Chọn từ {allSelectableNames.length} Case Global
                   </span>
                 </div>
 
                 <div className={styles.formGrid} style={{ width: '100%' }}>
                   <label className={styles.fieldLabel}>
-                    <span>Tên tướng (Case)</span>
+                    <span>Chọn nhanh Case (Global)</span>
+                    <select
+                      className="select-field"
+                      aria-label={`Chọn nhanh Case ô ${s.slot}`}
+                      value={s.character_name}
+                      onChange={(e) => {
+                        if (e.target.value) {
+                          handleUpdateSlot(editingModalLineup, s.slot, {
+                            character_name: e.target.value,
+                          });
+                        }
+                      }}
+                    >
+                      <option value={s.character_name}>{s.character_name}</option>
+                      <optgroup label="Đang sở hữu (Trong kho)">
+                        {roster.characters
+                          .filter((c) => c.ownership_status !== 'unowned')
+                          .map((c) => (
+                            <option key={`own-${c.id}`} value={c.name}>
+                              {c.name} ({shortRarityLabel(c.rarity)} {c.stars}★)
+                            </option>
+                          ))}
+                      </optgroup>
+                      {catalog &&
+                        (['MR / Witch', 'UR', 'SSR', 'SR', 'R'] as CaseRarity[]).map((rar) => (
+                          <optgroup key={rar} label={`${rar}`}>
+                            {catalog.cases
+                              .filter(
+                                (c) =>
+                                  c.rarity === rar &&
+                                  !ownedNamesSet.has(c.name.trim().toLowerCase())
+                              )
+                              .map((c) => (
+                                <option key={`cat-${c.id}`} value={c.name}>
+                                  {c.name} ({shortRarityLabel(c.rarity)} · {c.exclusive_arm.name})
+                                </option>
+                              ))}
+                          </optgroup>
+                        ))}
+                    </select>
+                  </label>
+
+                  <label className={styles.fieldLabel}>
+                    <span>Hoặc gõ tên Case</span>
                     <input
                       type="text"
                       className="input-field"
@@ -552,22 +676,22 @@ export function TeamBuilderPage() {
                       }
                     />
                   </label>
-
-                  <label className={styles.fieldLabel}>
-                    <span>Nhiệm vụ trong đội</span>
-                    <input
-                      type="text"
-                      className="input-field"
-                      aria-label={`Nhiệm vụ ô ${s.slot}`}
-                      value={s.slot_duty}
-                      onChange={(e) =>
-                        handleUpdateSlot(editingModalLineup, s.slot, {
-                          slot_duty: e.target.value,
-                        })
-                      }
-                    />
-                  </label>
                 </div>
+
+                <label className={styles.fieldLabel} style={{ width: '100%' }}>
+                  <span>Nhiệm vụ trong đội</span>
+                  <input
+                    type="text"
+                    className="input-field"
+                    aria-label={`Nhiệm vụ ô ${s.slot}`}
+                    value={s.slot_duty}
+                    onChange={(e) =>
+                      handleUpdateSlot(editingModalLineup, s.slot, {
+                        slot_duty: e.target.value,
+                      })
+                    }
+                  />
+                </label>
               </div>
             ))}
           </div>

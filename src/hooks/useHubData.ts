@@ -1,10 +1,11 @@
 import { createContext, useContext } from 'react';
-import type { AllHubData, DataFileName } from '../types/schemas';
+import type { AllHubData, CatalogData, DataFileName } from '../types/schemas';
 import type { SafetySnapshot } from '../utils/dataLoader';
 import type { ValidationResult } from '../utils/schemaValidator';
 
 export interface HubDataContextValue {
   data: AllHubData | null;
+  catalog: CatalogData | null;
   remoteBaseline: AllHubData | null;
   loading: boolean;
   error: string | null;

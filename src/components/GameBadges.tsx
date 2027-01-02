@@ -1,12 +1,16 @@
 import {
   Crosshair,
+  Droplets,
   Flame,
   HeartPulse,
+  Mountain,
   Shield,
   Sparkles,
+  Wind,
   Zap,
 } from 'lucide-react';
 import type {
+  CaseElement,
   CaseRarity,
   CaseRole,
   GlobalFaction,
@@ -21,6 +25,17 @@ const FACTION_COLOR: Record<GlobalFaction, string> = {
   'Special / Other': 'var(--text-muted)',
 };
 
+const ELEMENT_META: Record<
+  CaseElement,
+  { label: string; cls: string; icon: typeof Flame }
+> = {
+  Fire: { label: 'Fire · Hỏa', cls: 'elemFire', icon: Flame },
+  Thunder: { label: 'Thunder · Lôi', cls: 'elemThunder', icon: Zap },
+  Wind: { label: 'Wind · Phong', cls: 'elemWind', icon: Wind },
+  Water: { label: 'Water · Thủy', cls: 'elemWater', icon: Droplets },
+  Earth: { label: 'Earth · Địa', cls: 'elemEarth', icon: Mountain },
+};
+
 function shortRarityCode(rarity: CaseRarity): string {
   if (rarity === 'MR / Witch') return 'MR';
   if (rarity === 'Anniversary Edition UR') return 'A-UR';
@@ -32,7 +47,8 @@ function getFrameClass(rarity: CaseRarity): string {
   if (rarity === 'Anniversary Edition UR' || rarity === 'UR')
     return styles.frameUR;
   if (rarity === 'SSR') return styles.frameSSR;
-  return styles.frameSR;
+  if (rarity === 'SR') return styles.frameSR;
+  return styles.frameR;
 }
 
 function RoleWatermark({ role }: { role?: CaseRole }) {
@@ -94,8 +110,21 @@ export function CaseAvatar({
   );
 }
 
+export function ElementBadge({ element }: { element?: CaseElement }) {
+  if (!element) return null;
+  const meta = ELEMENT_META[element];
+  if (!meta) return null;
+  const Icon = meta.icon;
+  return (
+    <span className={`${styles.elementBadge} ${styles[meta.cls]}`}>
+      <Icon size={10} />
+      {meta.label}
+    </span>
+  );
+}
+
 export function RarityBadge({ rarity }: { rarity: CaseRarity }) {
-  let cls = styles.raritySR;
+  let cls = styles.rarityR;
   let shortLabel: string = rarity;
 
   if (rarity === 'MR / Witch') {
@@ -110,6 +139,9 @@ export function RarityBadge({ rarity }: { rarity: CaseRarity }) {
   } else if (rarity === 'SSR') {
     cls = styles.raritySSR;
     shortLabel = 'SSR';
+  } else if (rarity === 'SR') {
+    cls = styles.raritySR;
+    shortLabel = 'SR';
   }
 
   return <span className={`${styles.rarityBadge} ${cls}`}>{shortLabel}</span>;

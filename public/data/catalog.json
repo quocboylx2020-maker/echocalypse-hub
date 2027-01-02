@@ -1,0 +1,6350 @@
+{
+  "schema_version": "1.0.0",
+  "last_updated": "2027-01-02T18:23:43.589Z",
+  "source_url": "https://www.gacha.gg/echocalypse/characters",
+  "total_cases": 177,
+  "rarity_counts": {
+    "MR": 39,
+    "UR": 40,
+    "SSR": 65,
+    "SR": 20,
+    "R": 13
+  },
+  "cases": [
+    {
+      "id": "case-akilia",
+      "slug": "akilia",
+      "name": "Akilia",
+      "rarity": "MR / Witch",
+      "faction": "Nebu Alliance",
+      "role": "Hồi phục / Khiên",
+      "class_en": "Healing",
+      "combat_tag": "Blazing Heal · Forbidden Healing",
+      "exclusive_arm": {
+        "name": "Battle Soul",
+        "rarity": "MR",
+        "skill_name": "Indomitable Will",
+        "skill_effect": "After an enemy dodges, restores HP equal to 20% of Akilia's Max HP to the 2 allies with the lowest HP, and grants front row allies a Shield equal to 20% of Akilia's Max HP.…",
+        "prototype_name": "Prototype Battle Soul"
+      },
+      "bond_partners": [
+        "Osiris",
+        "Anubis",
+        "Sphinx",
+        "Lillian",
+        "Caroline"
+      ],
+      "leisure_group_ids": [
+        "org-everflame-faith"
+      ],
+      "costumes": [
+        "Exclusive Maid"
+      ],
+      "element": "Fire"
+    },
+    {
+      "id": "case-alice",
+      "slug": "alice",
+      "name": "Alice",
+      "rarity": "MR / Witch",
+      "faction": "Augustine Empire",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Investigation DMG Bonus · Priority Target",
+      "exclusive_arm": {
+        "name": "Tactical Restraints",
+        "rarity": "MR",
+        "skill_name": "Tactical Equipment",
+        "skill_effect": "When performing [Case Investigation], Alice converts her own shield into [Thunder Element Shield], and additionally increases the shield DMG absorption by 20%. After [Case…",
+        "prototype_name": "Prototype Tactical Restraints"
+      },
+      "bond_partners": [
+        "Lillian",
+        "Prinny",
+        "Juliette",
+        "Ashiri",
+        "Mel"
+      ],
+      "leisure_group_ids": [
+        "org-holy-guard"
+      ],
+      "costumes": [
+        "Midsummer Stroll"
+      ],
+      "element": "Thunder"
+    },
+    {
+      "id": "case-ashiri",
+      "slug": "ashiri",
+      "name": "Ashiri",
+      "rarity": "MR / Witch",
+      "faction": "Bifrost Industries",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Agile Output · High Hit Rate & Sure Hit",
+      "exclusive_arm": {
+        "name": "Sonata",
+        "rarity": "MR",
+        "skill_name": "Faint Echo",
+        "skill_effect": "After all allies fall below 70% HP, deals Wind Physical DMG equal to 319% Attack to front row enemies and recovers HP equal to 50% of the damage dealt. Triggers up to once per…",
+        "prototype_name": "Prototype Sonata"
+      },
+      "bond_partners": [
+        "Lydia",
+        "Rhaina",
+        "Nott",
+        "Lucienne",
+        "Kala"
+      ],
+      "leisure_group_ids": [
+        "org-two-worlds"
+      ],
+      "costumes": [
+        "Wasteland Goddess"
+      ],
+      "element": "Wind"
+    },
+    {
+      "id": "case-baion",
+      "slug": "baion",
+      "name": "Baion",
+      "rarity": "MR / Witch",
+      "faction": "Eastrise",
+      "role": "Hồi phục / Khiên",
+      "class_en": "Healing",
+      "combat_tag": "Serene Salvation · Heal Prohibiting & Control",
+      "exclusive_arm": {
+        "name": "Sacred Dew",
+        "rarity": "MR",
+        "skill_name": "Sweet Dew",
+        "skill_effect": "After receiving a control effect, grants Shields equal to 30% Max HP to self and allies on the same column. Also self-removes all control effects. Back row allies gain 25% DMG…",
+        "prototype_name": "Prototype Sacred Dew"
+      },
+      "bond_partners": [
+        "Katana",
+        "Serenelle",
+        "Rosabelle",
+        "Ring",
+        "Kyubey"
+      ],
+      "leisure_group_ids": [
+        "org-sage"
+      ],
+      "costumes": [
+        "Vitality Tonic"
+      ],
+      "element": "Water",
+      "tier": "S"
+    },
+    {
+      "id": "case-catherine",
+      "slug": "catherine",
+      "name": "Catherine",
+      "rarity": "MR / Witch",
+      "faction": "Augustine Empire",
+      "role": "Hồi phục / Khiên",
+      "class_en": "Healing",
+      "combat_tag": "Ball Blessing · Priority Target",
+      "exclusive_arm": {
+        "name": "Butterfly Wings",
+        "rarity": "MR",
+        "skill_name": "Dance",
+        "skill_effect": "When accumulated DMG taken exceeds 50% of her Max HP, Catherine heals the 2 allies with the lowest HP percentage for 30% Max HP. Excess Healing is converted into a Shield.…",
+        "prototype_name": "Prototype Butterfly Wings"
+      },
+      "bond_partners": [
+        "Rafaela",
+        "Crimsonfall Caroline",
+        "Prinny",
+        "Mordred",
+        "Jolie"
+      ],
+      "leisure_group_ids": [
+        "org-butterfly-and-fire"
+      ],
+      "costumes": [
+        "Sweet Dreams"
+      ],
+      "element": "Earth"
+    },
+    {
+      "id": "case-clara",
+      "slug": "clara",
+      "name": "Clara",
+      "rarity": "MR / Witch",
+      "faction": "Bifrost Industries",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Hypothermia Outbreak · Debuff Clearing",
+      "exclusive_arm": {
+        "name": "Snow Whispers",
+        "rarity": "MR",
+        "skill_name": "Snow's Coming",
+        "skill_effect": "For each surviving Water Element ally on the battlefield, all allies gain 15% Element DMG Reduction. For each stack of [Control Debuff Resistance] Clara has, her Attack increases…",
+        "prototype_name": "Prototype Snow Whispers"
+      },
+      "bond_partners": [
+        "Windstrider Eriri",
+        "Juliette",
+        "Kokopelli",
+        "Elisa",
+        "Tessica"
+      ],
+      "leisure_group_ids": [
+        "org-snowland-lifeline"
+      ],
+      "costumes": [
+        "Charming Waves"
+      ],
+      "element": "Water"
+    },
+    {
+      "id": "case-crimsonfall-caroline",
+      "slug": "crimsonfall-caroline",
+      "name": "Crimsonfall Caroline",
+      "rarity": "MR / Witch",
+      "faction": "Augustine Empire",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Berserk Assault · Priority Target",
+      "exclusive_arm": {
+        "name": "Tyrant",
+        "rarity": "MR",
+        "skill_name": "Absolute Domination",
+        "skill_effect": "When an ally is controlled, deals Earth Physical DMG equal to 200% of Attack to front row enemies, and increases self DMG by 20% for 2 rounds. Triggers up to once per round.",
+        "prototype_name": "Prototype Tyrant"
+      },
+      "bond_partners": [
+        "Lillian",
+        "Sphinx",
+        "Stheno",
+        "Tessica",
+        "Kala"
+      ],
+      "leisure_group_ids": [
+        "org-dream-maker"
+      ],
+      "costumes": [
+        "Charmed Dance"
+      ],
+      "element": "Earth"
+    },
+    {
+      "id": "case-draconian-raeon",
+      "slug": "draconian-raeon",
+      "name": "Draconian Raeon",
+      "rarity": "MR / Witch",
+      "faction": "Eastrise",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Abnormal Blast · Silent, Control",
+      "exclusive_arm": {
+        "name": "Metal Dragon",
+        "rarity": "MR",
+        "skill_name": "Calamity Bane",
+        "skill_effect": "After the target enemy takes 6 instances of DMG from [Source of Chaos], deals an additional 170% Fire Physical DMG to front row enemies and spreads [Source of Chaos] stacks to…",
+        "prototype_name": "Prototype Metal Dragon"
+      },
+      "bond_partners": [
+        "Honorblade Chiraha",
+        "Juliette",
+        "Kokopelli",
+        "Mirage",
+        "Kleona"
+      ],
+      "leisure_group_ids": [
+        "org-monarch-minister"
+      ],
+      "costumes": [
+        "Floral Grace",
+        "Cloud Shadow Boating"
+      ],
+      "element": "Fire"
+    },
+    {
+      "id": "case-elisa",
+      "slug": "elisa",
+      "name": "Elisa",
+      "rarity": "MR / Witch",
+      "faction": "Bifrost Industries",
+      "role": "Sát thương đốt / DoT",
+      "class_en": "DPS",
+      "combat_tag": "Overload Burn · Priority Target",
+      "exclusive_arm": {
+        "name": "Assistant No.1",
+        "rarity": "MR",
+        "skill_name": "Pro Assistant",
+        "skill_effect": "After an enemy triggers Dodge, deals Fire Physical DMG equal to 200% Attack to front row enemies. Also applies a Shield equal to 20% Max HP to front row allies. Triggers at most…",
+        "prototype_name": "Prototype Assistant No.1"
+      },
+      "bond_partners": [
+        "Kalinca",
+        "Zoya",
+        "Samovila",
+        "Ashiri",
+        "Tessica"
+      ],
+      "leisure_group_ids": [
+        "org-masterpiece"
+      ],
+      "costumes": [
+        "Seaside Sweets"
+      ],
+      "element": "Fire"
+    },
+    {
+      "id": "case-grace",
+      "slug": "grace",
+      "name": "Grace",
+      "rarity": "MR / Witch",
+      "faction": "Bifrost Industries",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "Judicial Rampart · Priority Target",
+      "exclusive_arm": {
+        "name": "Law",
+        "rarity": "MR",
+        "skill_name": "Justice Restored",
+        "skill_effect": "When Grace deducts the enemy's Pneuma, there is a 100% chance to transfer the target's actual Pneuma lost from this instance to the allied Case with the lowest current Pneuma…",
+        "prototype_name": "Prototype Law"
+      },
+      "bond_partners": [
+        "Nana",
+        "Neville",
+        "Samovila",
+        "Masa",
+        "Alice"
+      ],
+      "leisure_group_ids": [
+        "org-reason-above-all"
+      ],
+      "costumes": [
+        "Alluring Whipsers"
+      ],
+      "element": "Thunder"
+    },
+    {
+      "id": "case-honorblade-chiraha",
+      "slug": "honorblade-chiraha",
+      "name": "Honorblade Chiraha",
+      "rarity": "MR / Witch",
+      "faction": "Eastrise",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Latent Power · Priority Target",
+      "exclusive_arm": {
+        "name": "Divine Mirror",
+        "rarity": "MR",
+        "skill_name": "Blade Heritage",
+        "skill_effect": "After an enemy falls, deals Earth Element DMG equal to 200% Attack to all enemies. Deals additional DMG of 400% Attack to front row enemies. Triggers up to once per round.",
+        "prototype_name": "Prototype Divine Mirror"
+      },
+      "bond_partners": [
+        "Jade",
+        "Mirage",
+        "Rhii",
+        "Phoebe",
+        "Shu"
+      ],
+      "leisure_group_ids": [
+        "org-monarch-minister"
+      ],
+      "costumes": [
+        "Gentle Drink",
+        "Kendo Training"
+      ],
+      "element": "Earth"
+    },
+    {
+      "id": "case-jade",
+      "slug": "jade",
+      "name": "Jade",
+      "rarity": "MR / Witch",
+      "faction": "Eastrise",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Narrative Shield · Priority Target",
+      "exclusive_arm": {
+        "name": "Omniform",
+        "rarity": "MR",
+        "skill_name": "Karma Prelude",
+        "skill_effect": "When allies' HP falls below 50% for the first time, restores a Shield equal to 30% Max HP to front row allies and increases their DMG Immunity by 30% for 2 rounds. Triggers at…",
+        "prototype_name": "Prototype Omniform"
+      },
+      "bond_partners": [
+        "Juliette",
+        "Shu",
+        "Katana",
+        "Phoebe",
+        "Rosabelle"
+      ],
+      "leisure_group_ids": [
+        "org-healing-insight"
+      ],
+      "costumes": [
+        "Spring Glow"
+      ],
+      "element": "Wind"
+    },
+    {
+      "id": "case-jane",
+      "slug": "jane",
+      "name": "Jane",
+      "rarity": "MR / Witch",
+      "faction": "Augustine Empire",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Burning Vow · Priority Target",
+      "exclusive_arm": {
+        "name": "Boon",
+        "rarity": "MR",
+        "skill_name": "Flame Grace",
+        "skill_effect": "Before taking action, applies 2 stack(s) of [Burn] to 2 enemy Case(s) with the highest Attack, reducing their Elemental Crit Rate by 20% for 3 rounds.",
+        "prototype_name": "Prototype Boon"
+      },
+      "bond_partners": [
+        "Kleona",
+        "Juliette",
+        "Rorza",
+        "Kala",
+        "Knox"
+      ],
+      "leisure_group_ids": [
+        "org-salvation"
+      ],
+      "costumes": [
+        "Outdoor Leisure"
+      ],
+      "element": "Fire"
+    },
+    {
+      "id": "case-jolie",
+      "slug": "jolie",
+      "name": "Jolie",
+      "rarity": "MR / Witch",
+      "faction": "Augustine Empire",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Shadow Assassin · Heal Prohibiting & Control",
+      "exclusive_arm": {
+        "name": "Net Weaver",
+        "rarity": "MR",
+        "skill_name": "Data Collection",
+        "skill_effect": "After any enemy dies, deals Thunder Physical DMG equal to 400% Attack to enemies in the default column. Additionally deals additional DMG equal to 20% of the targets' Max HP to…",
+        "prototype_name": "Prototype Net Weaver"
+      },
+      "bond_partners": [
+        "Christie",
+        "Kokopelli",
+        "Lillian",
+        "Lyra",
+        "Ashiri"
+      ],
+      "leisure_group_ids": [
+        "org-two-worlds"
+      ],
+      "costumes": [
+        "Drunken Oath"
+      ],
+      "element": "Thunder"
+    },
+    {
+      "id": "case-juliette",
+      "slug": "juliette",
+      "name": "Juliette",
+      "rarity": "MR / Witch",
+      "faction": "Bifrost Industries",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Counter DMG · Silent, Control",
+      "exclusive_arm": {
+        "name": "Curtain Call",
+        "rarity": "MR",
+        "skill_name": "Fan Frenzy",
+        "skill_effect": "After an ally casts a skill, deals Earth Physical DMG equal to 319% Attack to front row enemies. Deals additional Earth Physical DMG equal to 250% Attack to 3 random enemies with…",
+        "prototype_name": "Prototype Curtain Call"
+      },
+      "bond_partners": [
+        "Phoebe",
+        "Masa",
+        "Kalinca",
+        "Kokopelli",
+        "Kleona"
+      ],
+      "leisure_group_ids": [
+        "org-joy-above-all"
+      ],
+      "costumes": [
+        "Ink Fragrance"
+      ],
+      "element": "Earth"
+    },
+    {
+      "id": "case-kala",
+      "slug": "kala",
+      "name": "Kala",
+      "rarity": "MR / Witch",
+      "faction": "Augustine Empire",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Morph Burst · Priority Target",
+      "exclusive_arm": {
+        "name": "Raindrop",
+        "rarity": "MR",
+        "skill_name": "Dew Step",
+        "skill_effect": "When actively attacking, deals additional Physical DMG equal to 600% Attack to the default target, and an additional 225% Attack as DEF-ignoring DMG. Triggers up to 2 times per…",
+        "prototype_name": "Prototype Raindrop"
+      },
+      "bond_partners": [
+        "Suri",
+        "Kleona",
+        "Kira",
+        "Knox",
+        "Caroline"
+      ],
+      "leisure_group_ids": [
+        "org-dancer"
+      ],
+      "costumes": [
+        "Soul Dance"
+      ],
+      "element": "Wind",
+      "tier": "S"
+    },
+    {
+      "id": "case-katana",
+      "slug": "katana",
+      "name": "Katana",
+      "rarity": "MR / Witch",
+      "faction": "Eastrise",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "Protective Taunt · Silent, Control",
+      "exclusive_arm": {
+        "name": "Bloodweep",
+        "rarity": "MR",
+        "skill_name": "Bloodthirst",
+        "skill_effect": "When an ally falls below 30% HP, the carrier and the Case with the lowest HP recover 20% of Katana's Max HP. Also deals DMG equal to 319% Attack to front row enemies. Triggers at…",
+        "prototype_name": "Prototype Bloodweep"
+      },
+      "bond_partners": [
+        "Kala",
+        "Kira",
+        "Roxy",
+        "Nue",
+        "Kyubey"
+      ],
+      "leisure_group_ids": [
+        "org-heart-of-valor"
+      ],
+      "costumes": [
+        "Carnival Eve"
+      ],
+      "element": "Fire"
+    },
+    {
+      "id": "case-kokopelli",
+      "slug": "kokopelli",
+      "name": "Kokopelli",
+      "rarity": "MR / Witch",
+      "faction": "Bifrost Industries",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Single Burst · Silent, Control",
+      "exclusive_arm": {
+        "name": "Afterlight",
+        "rarity": "MR",
+        "skill_name": "Beauty Mode!",
+        "skill_effect": "At the end of the round, Kokopelli inflicts Thunder DMG equal to 600% Attack to the default target. This strike comes with a 30% DMG Bonus. Triggers up to once per round.",
+        "prototype_name": "Prototype Afterlight"
+      },
+      "bond_partners": [
+        "Nana",
+        "Lydia",
+        "Kleona",
+        "Shu",
+        "Baion"
+      ],
+      "leisure_group_ids": [
+        "org-dark-star"
+      ],
+      "costumes": [
+        "Indulgent Baptism"
+      ],
+      "element": "Thunder",
+      "tier": "S"
+    },
+    {
+      "id": "case-lillian",
+      "slug": "lillian",
+      "name": "Lillian",
+      "rarity": "MR / Witch",
+      "faction": "Augustine Empire",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Born in Flames · Silent, Control",
+      "exclusive_arm": {
+        "name": "Phantom Dream",
+        "rarity": "MR",
+        "skill_name": "Blazing Dance",
+        "skill_effect": "At the start of battle, grants front row allies a Shield equal to 30% of Lillian's Max HP. The Shield effect for all allies is permanently increased by 20%. Triggers up to once…",
+        "prototype_name": "Prototype Phantom Dream"
+      },
+      "bond_partners": [
+        "Caroline",
+        "Suri",
+        "Ashiri",
+        "Juliette",
+        "Kala"
+      ],
+      "leisure_group_ids": [
+        "org-dream-maker"
+      ],
+      "costumes": [
+        "Lonely Phantasm"
+      ],
+      "element": "Fire"
+    },
+    {
+      "id": "case-lyora",
+      "slug": "lyora",
+      "name": "Lyora",
+      "rarity": "MR / Witch",
+      "faction": "Augustine Empire",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "Soul Protection · Silent, Control",
+      "exclusive_arm": {
+        "name": "Soulfire",
+        "rarity": "MR",
+        "skill_name": "Eternal Burn",
+        "skill_effect": "At the start of even rounds, front row allies receive healing equal to 20% of Lyora's Max HP. Also removes 3 damage-related debuff(s) from front row allies. Triggers up to 3…",
+        "prototype_name": "Prototype Soulfire"
+      },
+      "bond_partners": [
+        "Baion",
+        "Mel",
+        "Nott",
+        "Nana",
+        "Eton"
+      ],
+      "leisure_group_ids": [
+        "org-fate-thread"
+      ],
+      "costumes": [
+        "Spring Lotus"
+      ],
+      "element": "Water"
+    },
+    {
+      "id": "case-marian",
+      "slug": "marian",
+      "name": "Marian",
+      "rarity": "MR / Witch",
+      "faction": "Augustine Empire",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Greed Guard · Priority Target",
+      "exclusive_arm": {
+        "name": "Heart Thief",
+        "rarity": "MR",
+        "skill_name": "Heart Snare",
+        "skill_effect": "When an enemy is under control, front row allies receive Healing equal to 30% Max HP, and gain a Shield equal to 30% of Marian's Max HP. Triggers up to 2 times per round.",
+        "prototype_name": "Prototype Heart Thief"
+      },
+      "bond_partners": [
+        "Jane",
+        "Christie",
+        "Scarlett",
+        "Kokopelli",
+        "Jolie"
+      ],
+      "leisure_group_ids": [
+        "org-two-worlds"
+      ],
+      "costumes": [
+        "Waking Dreams"
+      ],
+      "element": "Water",
+      "tier": "New"
+    },
+    {
+      "id": "case-masa",
+      "slug": "masa",
+      "name": "Masa",
+      "rarity": "MR / Witch",
+      "faction": "Bifrost Industries",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Snapshot Burst · Silent, Control",
+      "exclusive_arm": {
+        "name": "Ruintracer",
+        "rarity": "MR",
+        "skill_name": "Snapshot",
+        "skill_effect": "When Masa actively attacks, she deals DMG equal to 300% Attack to front row enemies and deals additional DMG equal to 300% Attack to units with [Exposure]. Triggers up to 5 times…",
+        "prototype_name": "Prototype Ruintracer"
+      },
+      "bond_partners": [
+        "Alina",
+        "Kalinca",
+        "Gangleri",
+        "Zineda",
+        "Samovila"
+      ],
+      "leisure_group_ids": [
+        "org-arctic-troops"
+      ],
+      "costumes": [
+        "Secret Whisper"
+      ],
+      "element": "Thunder"
+    },
+    {
+      "id": "case-mirage",
+      "slug": "mirage",
+      "name": "Mirage",
+      "rarity": "MR / Witch",
+      "faction": "Eastrise",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "Ink Defense · Silent, Control",
+      "exclusive_arm": {
+        "name": "Ink Dye",
+        "rarity": "MR",
+        "skill_name": "Sketching",
+        "skill_effect": "When the Scroll levels up, front row allies gain 20% Crit Res, stacking up to 3 times. Lasts for 3 rounds. Also removes 3 debuff(s) from them, triggering up to 3 times per battle.",
+        "prototype_name": "Prototype Ink Dye"
+      },
+      "bond_partners": [
+        "Rhii",
+        "Sphinx",
+        "Brown",
+        "Phoebe",
+        "Baion"
+      ],
+      "leisure_group_ids": [
+        "org-game-studio"
+      ],
+      "costumes": [
+        "Love Bloom"
+      ],
+      "element": "Earth"
+    },
+    {
+      "id": "case-nana",
+      "slug": "nana",
+      "name": "Nana",
+      "rarity": "MR / Witch",
+      "faction": "Augustine Empire",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Chess Artifice · Priority Target",
+      "exclusive_arm": {
+        "name": "Pawn's End",
+        "rarity": "MR",
+        "skill_name": "Forfeit Plan",
+        "skill_effect": "When an ally affected by [Basic Piece] falls, Nana applies Shields equal to 30% Max HP to all back row allies. Also applies [Basic Piece] to 3 random ally(s). Triggers at most…",
+        "prototype_name": "Prototype Pawn's End"
+      },
+      "bond_partners": [
+        "Katana",
+        "Kleona",
+        "Kala",
+        "Holy Lady Vivi",
+        "Suri"
+      ],
+      "leisure_group_ids": [
+        "org-shattered-light"
+      ],
+      "costumes": [
+        "Perfect Clear"
+      ],
+      "element": "Wind",
+      "tier": "S"
+    },
+    {
+      "id": "case-neville",
+      "slug": "neville",
+      "name": "Neville",
+      "rarity": "MR / Witch",
+      "faction": "Bifrost Industries",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Windfall Control · Priority Target",
+      "exclusive_arm": {
+        "name": "Return Journey",
+        "rarity": "MR",
+        "skill_name": "Wind Guidance",
+        "skill_effect": "Each time Neville casts a skill, she additionally grants [Windward Departure] to 3 random ally(s) for 2 round(s).",
+        "prototype_name": "Prototype Return Journey"
+      },
+      "bond_partners": [
+        "Scarlett",
+        "Tessica",
+        "Ashiri",
+        "Sana",
+        "Clara"
+      ],
+      "leisure_group_ids": [
+        "org-snowland-lifeline"
+      ],
+      "costumes": [
+        "Flickering Glow"
+      ],
+      "element": "Wind"
+    },
+    {
+      "id": "case-nuba",
+      "slug": "nuba",
+      "name": "Nüba",
+      "rarity": "MR / Witch",
+      "faction": "Eastrise",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Sever Life · Priority Target",
+      "exclusive_arm": {
+        "name": "Desolation",
+        "rarity": "MR",
+        "skill_name": "Soul Drained",
+        "skill_effect": "At the end of the round, if the number of surviving enemies is greater than or equal to 5, deals Thunder Magic DMG equal to 300% Attack to the enemy with the lowest HP, and…",
+        "prototype_name": "Prototype Desolation"
+      },
+      "bond_partners": [
+        "Winno",
+        "Mel",
+        "Lyora",
+        "Shu",
+        "Katana"
+      ],
+      "leisure_group_ids": [
+        "org-heart-of-valor"
+      ],
+      "costumes": [
+        "Eerie Offering"
+      ],
+      "element": "Thunder"
+    },
+    {
+      "id": "case-phidelia",
+      "slug": "phidelia",
+      "name": "Phidelia",
+      "rarity": "MR / Witch",
+      "faction": "Augustine Empire",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Judgment Hymn · Priority Target",
+      "exclusive_arm": {
+        "name": "Holy Meal",
+        "rarity": "MR",
+        "skill_name": "Devour Flesh",
+        "skill_effect": "When hitting a target, ignores a percentage of the target's Armor and Resistance equal to 50% of the ratio of the target's current Shield to her Max HP.",
+        "prototype_name": "Prototype Holy Meal"
+      },
+      "bond_partners": [
+        "Raiju",
+        "Rafaela",
+        "Stheno",
+        "Suri",
+        "Nana"
+      ],
+      "leisure_group_ids": [
+        "org-shattered-light"
+      ],
+      "costumes": [
+        "Mirrored Veil"
+      ],
+      "element": "Thunder",
+      "tier": "New"
+    },
+    {
+      "id": "case-phoebe",
+      "slug": "phoebe",
+      "name": "Phoebe",
+      "rarity": "MR / Witch",
+      "faction": "Eastrise",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Bursting with Momentum · Heal Prohibiting & Control",
+      "exclusive_arm": {
+        "name": "Spring Splitter",
+        "rarity": "MR",
+        "skill_name": "Water Painting",
+        "skill_effect": "Phoebe's mastery of the scroll is absolute. At the end of each round, deals DMG equal to 200% of Attack to all enemies. Also deals an additional 400% damage to enemies affected…",
+        "prototype_name": "Prototype Spring Splitter"
+      },
+      "bond_partners": [
+        "Lyora",
+        "Shu",
+        "Ahun",
+        "Elixia",
+        "Serenelle"
+      ],
+      "leisure_group_ids": [
+        "org-lion-camel-mountain"
+      ],
+      "costumes": [
+        "Dancing Flames"
+      ],
+      "element": "Water"
+    },
+    {
+      "id": "case-rafaela",
+      "slug": "rafaela",
+      "name": "Rafaela",
+      "rarity": "MR / Witch",
+      "faction": "Augustine Empire",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Twin Stratagem · Priority Target",
+      "exclusive_arm": {
+        "name": "Final Hope",
+        "rarity": "MR",
+        "skill_name": "Spreading Hope",
+        "skill_effect": "When any Case falls, deals Earth Physical DMG equal to 300% Attack to front row enemies, and gains a Shield equal to 30% of her Max HP. Triggers up to once per round.",
+        "prototype_name": "Prototype Final Hope"
+      },
+      "bond_partners": [
+        "Neville",
+        "Jane",
+        "Anna",
+        "Lyora",
+        "Jolie"
+      ],
+      "leisure_group_ids": [
+        "org-salvation"
+      ],
+      "costumes": [
+        "Sanctuary Oath"
+      ],
+      "element": "Earth"
+    },
+    {
+      "id": "case-raiju",
+      "slug": "raiju",
+      "name": "Raiju",
+      "rarity": "MR / Witch",
+      "faction": "Eastrise",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Gale Breach · Priority Target",
+      "exclusive_arm": {
+        "name": "Hush",
+        "rarity": "MR",
+        "skill_name": "Berserker Will",
+        "skill_effect": "After [Unbeaten Glory] is removed, deals Physical DMG equal to 300% Attack to back row enemies. Increases active DMG Bonus by 30% for 2 rounds. Triggers up to 3 times per battle.",
+        "prototype_name": "Prototype Hush"
+      },
+      "bond_partners": [
+        "Mirage",
+        "Rhii",
+        "Jade",
+        "Katana",
+        "Nüba"
+      ],
+      "leisure_group_ids": [
+        "org-heart-of-valor"
+      ],
+      "costumes": [
+        "Verdant Springs"
+      ],
+      "element": "Wind",
+      "tier": "New"
+    },
+    {
+      "id": "case-rhii",
+      "slug": "rhii",
+      "name": "Rhii",
+      "rarity": "MR / Witch",
+      "faction": "Eastrise",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Single Burst · Heal Prohibiting & Control",
+      "exclusive_arm": {
+        "name": "Fatewatch",
+        "rarity": "MR",
+        "skill_name": "Insight",
+        "skill_effect": "After taking damage that exceeds 30% Max HP, deals Water Magic DMG equal to 600% Attack to the default target. Also gains 50% Crit Rate and Crit DMG Bonus. Triggers up to 3 times…",
+        "prototype_name": "Prototype Fatewatch"
+      },
+      "bond_partners": [
+        "Elixia",
+        "Serenelle",
+        "Baion",
+        "Phoebe",
+        "Shu"
+      ],
+      "leisure_group_ids": [
+        "org-fate-thread"
+      ],
+      "costumes": [
+        "Love Surge"
+      ],
+      "element": "Water"
+    },
+    {
+      "id": "case-rorza",
+      "slug": "rorza",
+      "name": "Rorza",
+      "rarity": "MR / Witch",
+      "faction": "Augustine Empire",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Group Support · Silent, Control",
+      "exclusive_arm": {
+        "name": "Confetti Cannon",
+        "rarity": "MR",
+        "skill_name": "Roaring Ovation",
+        "skill_effect": "When Rorza takes action, she grants an extra Shield equal to 300% Attack to all allies and increases the Element Block Strength of all front row allies by 30% for 2 rounds.…",
+        "prototype_name": "Prototype Confetti Cannon"
+      },
+      "bond_partners": [
+        "Baion",
+        "Anna",
+        "Kala",
+        "Nana",
+        "Suri"
+      ],
+      "leisure_group_ids": [
+        "org-victory-cheers"
+      ],
+      "costumes": [
+        "Personal Secretary"
+      ],
+      "element": "Earth",
+      "tier": "S"
+    },
+    {
+      "id": "case-sana",
+      "slug": "sana",
+      "name": "Sana",
+      "rarity": "MR / Witch",
+      "faction": "Bifrost Industries",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Emergency Control · Priority Target",
+      "exclusive_arm": {
+        "name": "Medical Mech Arm",
+        "rarity": "MR",
+        "skill_name": "Medical Machinery",
+        "skill_effect": "When any ally falls, grants all allies a Shield equal to 20% Sana's Max HP. Also removes 3 Debuff(s) from front row Water Element allies. Triggers up to 3 times per battle.",
+        "prototype_name": "Prototype Medical Mech Arm"
+      },
+      "bond_partners": [
+        "Clara",
+        "Ashiri",
+        "Zoya",
+        "Elisa",
+        "Tessica"
+      ],
+      "leisure_group_ids": [
+        "org-snowland-lifeline"
+      ],
+      "costumes": [
+        "Game for Two"
+      ],
+      "element": "Water"
+    },
+    {
+      "id": "case-scarlett",
+      "slug": "scarlett",
+      "name": "Scarlett",
+      "rarity": "MR / Witch",
+      "faction": "Bifrost Industries",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "Disciplined Dominion · Priority Target",
+      "exclusive_arm": {
+        "name": "Joy",
+        "rarity": "MR",
+        "skill_name": "Pleasure Discipline",
+        "skill_effect": "Before an enemy Case affected by [Bondage Discipline] takes an action, if Scarlett's HP is not full, recovers 30% of her lost HP.",
+        "prototype_name": "Prototype Joy"
+      },
+      "bond_partners": [
+        "Caroline",
+        "Elisa",
+        "Lillian",
+        "Zoya",
+        "Kalinca"
+      ],
+      "leisure_group_ids": [
+        "org-game-of-pain"
+      ],
+      "costumes": [
+        "Romantic Departure"
+      ],
+      "element": "Water"
+    },
+    {
+      "id": "case-shu",
+      "slug": "shu",
+      "name": "Shu",
+      "rarity": "MR / Witch",
+      "faction": "Eastrise",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Shield Break · Heal Prohibiting & Control",
+      "exclusive_arm": {
+        "name": "Riftbreaker",
+        "rarity": "MR",
+        "skill_name": "Earthsplit",
+        "skill_effect": "When an ally with [Shared Fate] attacks, deals Physical DMG equal to 354% Attack to front row enemies. Self and allies in the same column gain Shields equal to 25% Max HP, capped…",
+        "prototype_name": "Prototype Riftbreaker"
+      },
+      "bond_partners": [
+        "Katana",
+        "Ahun",
+        "Lorine",
+        "Elixia",
+        "Kira"
+      ],
+      "leisure_group_ids": [
+        "org-lion-camel-mountain"
+      ],
+      "costumes": [
+        "Christmas Gift"
+      ],
+      "element": "Earth",
+      "tier": "S"
+    },
+    {
+      "id": "case-stheno",
+      "slug": "stheno",
+      "name": "Stheno",
+      "rarity": "MR / Witch",
+      "faction": "Augustine Empire",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Wind Coord · High Hit Rate & Sure Hit",
+      "exclusive_arm": {
+        "name": "Stagnation",
+        "rarity": "MR",
+        "skill_name": "Petrifying Corrosion",
+        "skill_effect": "After any ally dodges, deals Wind Physical DMG equal to 600% Attack to the default single enemy. Permanently increases her Elemental Hit by 15%, stacking up to 3 times. Triggers…",
+        "prototype_name": "Prototype Stagnation"
+      },
+      "bond_partners": [
+        "Kala",
+        "Lillian",
+        "Windstrider Eriri",
+        "Prinny",
+        "Cera"
+      ],
+      "leisure_group_ids": [
+        "org-in-churchs-honor"
+      ],
+      "costumes": [
+        "Eternal Love"
+      ],
+      "element": "Wind"
+    },
+    {
+      "id": "case-tessica",
+      "slug": "tessica",
+      "name": "Tessica",
+      "rarity": "MR / Witch",
+      "faction": "Bifrost Industries",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Whirling Combo · Priority Control",
+      "exclusive_arm": {
+        "name": "Iris",
+        "rarity": "MR",
+        "skill_name": "Balanced Stance",
+        "skill_effect": "Whenever entering [Light Concerto], deals Wind Element DMG equal to 300% Attack to front row enemies and restores 20 Pneuma. Triggers at most once per round.",
+        "prototype_name": "Prototype Iris"
+      },
+      "bond_partners": [
+        "Jolie",
+        "Windstrider Eriri",
+        "Zoya",
+        "Kokopelli",
+        "Juliette"
+      ],
+      "leisure_group_ids": [
+        "org-dancer"
+      ],
+      "costumes": [
+        "Summer Crush"
+      ],
+      "element": "Wind"
+    },
+    {
+      "id": "case-windstrider-eriri",
+      "slug": "windstrider-eriri",
+      "name": "Windstrider Eriri",
+      "rarity": "MR / Witch",
+      "faction": "Bifrost Industries",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "Wind Dodge · Early Burst",
+      "exclusive_arm": {
+        "name": "Girly Spiked Hammer Pro",
+        "rarity": "MR",
+        "skill_name": "Bunny Burst!",
+        "skill_effect": "When the Shield value drops to zero, restores a Shield equal to 30% Max HP to the front row allies. Also, reduces back row enemies' Attack by 30% for 3 rounds. Triggers up to 3…",
+        "prototype_name": "Prototype Girly Spiked Hammer Pro"
+      },
+      "bond_partners": [
+        "Kalinca",
+        "Aiken",
+        "Mel",
+        "Nana",
+        "Sphinx"
+      ],
+      "leisure_group_ids": [
+        "org-sand-abyss"
+      ],
+      "costumes": [
+        "Afternoon Leisure",
+        "Golden Glitter"
+      ],
+      "element": "Wind"
+    },
+    {
+      "id": "case-zoya",
+      "slug": "zoya",
+      "name": "Zoya",
+      "rarity": "MR / Witch",
+      "faction": "Bifrost Industries",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Fortified Front · Priority Target",
+      "exclusive_arm": {
+        "name": "Plane Anchor",
+        "rarity": "MR",
+        "skill_name": "Fortified Front",
+        "skill_effect": "When allies' total HP falls below 50%, heals them for 30% of their Max HP and increases their Defense by 30% for 2 rounds. If the target is an Earth Case, the healing is…",
+        "prototype_name": "Prototype Plane Anchor"
+      },
+      "bond_partners": [
+        "Kalinca",
+        "Kira",
+        "Ahun",
+        "Masa",
+        "Alina"
+      ],
+      "leisure_group_ids": [
+        "org-masterpiece"
+      ],
+      "costumes": [
+        "Lingering Warmth"
+      ],
+      "element": "Earth",
+      "tier": "S"
+    },
+    {
+      "id": "case-ahun",
+      "slug": "ahun",
+      "name": "Ahun",
+      "rarity": "UR",
+      "faction": "Eastrise",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Ironclad Battle · Burst DPS, Priority Target",
+      "exclusive_arm": {
+        "name": "Hannya",
+        "rarity": "UR",
+        "skill_name": "Barrier Break",
+        "skill_effect": "When taking damage exceeding 30% of Max HP, restores 50 Potential and deals Physical DMG equal to 400% Attack to the front-row enemies. If [Zen Awakening] has reached 5 stacks,…",
+        "prototype_name": "Prototype Hannya"
+      },
+      "bond_partners": [
+        "Rosabelle",
+        "Roxy",
+        "Zineda",
+        "Cera",
+        "Kyubey"
+      ],
+      "leisure_group_ids": [
+        "org-wandering-merchant"
+      ],
+      "costumes": [],
+      "tier": "B"
+    },
+    {
+      "id": "case-alina",
+      "slug": "alina",
+      "name": "Alina",
+      "rarity": "UR",
+      "faction": "Bifrost Industries",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Disruption · Weakened Control",
+      "exclusive_arm": {
+        "name": "Rita",
+        "rarity": "UR",
+        "skill_name": "Scorch",
+        "skill_effect": "At the start of each round, if there are 6 enemies on the field, deals additional DMG equal to 400% Attack to all enemies. This damage ignores Shields. Additionally, deducts 30…",
+        "prototype_name": "Prototype Rita"
+      },
+      "bond_partners": [
+        "Lindell",
+        "Ludmera",
+        "Toph",
+        "Coretta",
+        "Rhaina"
+      ],
+      "leisure_group_ids": [
+        "org-bifrost-defense-department"
+      ],
+      "costumes": [
+        "Special Duty"
+      ]
+    },
+    {
+      "id": "case-anna",
+      "slug": "anna",
+      "name": "Anna",
+      "rarity": "UR",
+      "faction": "Bifrost Industries",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Armor Breaker · Silent, Control",
+      "exclusive_arm": {
+        "name": "Truth Serum",
+        "rarity": "UR",
+        "skill_name": "Midnight Shackle",
+        "skill_effect": "When Anna takes action, she inflicts DMG equal to 20% Max HP on the 3 enemies with the lowest HP. The damage will not exceed 400% of Anna's Attack and lowers 30 Potential from…",
+        "prototype_name": "Prototype Truth Serum"
+      },
+      "bond_partners": [
+        "Zineda",
+        "Gangleri",
+        "Coretta",
+        "Caroline",
+        "Damonica"
+      ],
+      "leisure_group_ids": [
+        "org-silence"
+      ],
+      "costumes": [
+        "Rasparta's Wedding"
+      ],
+      "tier": "S"
+    },
+    {
+      "id": "case-charlotte",
+      "slug": "charlotte",
+      "name": "Charlotte",
+      "rarity": "UR",
+      "faction": "Augustine Empire",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Fatal Pursuit · Priority Target",
+      "exclusive_arm": {
+        "name": "221B",
+        "rarity": "UR",
+        "skill_name": "A Study in Scarlet",
+        "skill_effect": "Charlotte won't allow herself to be threatened. When she takes DMG exceeding 20% of her Max HP, she heals herself for 24% of Max HP and gains a Shield of the same amount. She…",
+        "prototype_name": "Prototype 221B"
+      },
+      "bond_partners": [
+        "Lorine",
+        "Mira",
+        "Ziz",
+        "Lilith",
+        "Daisy"
+      ],
+      "leisure_group_ids": [
+        "org-old-capital-mystery"
+      ],
+      "costumes": [
+        "Groggy Detective"
+      ],
+      "tier": "S"
+    },
+    {
+      "id": "case-christie",
+      "slug": "christie",
+      "name": "Christie",
+      "rarity": "UR",
+      "faction": "Augustine Empire",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "Defensive Buff · Dispel Buffs, Kill Last",
+      "exclusive_arm": {
+        "name": "Dawn",
+        "rarity": "UR",
+        "skill_name": "Daybreak",
+        "skill_effect": "When Christie launches an active attack, she additionally grants 1 stack of [Private License] to all allies. She also randomly copies one of her Attribute Buffs to surrounding…",
+        "prototype_name": "Prototype Dawn"
+      },
+      "bond_partners": [
+        "Charlotte",
+        "Lyra",
+        "Knox",
+        "Rhaina",
+        "Sphinx"
+      ],
+      "leisure_group_ids": [
+        "org-old-capital-mystery"
+      ],
+      "costumes": [],
+      "tier": "B"
+    },
+    {
+      "id": "case-coretta",
+      "slug": "coretta",
+      "name": "Coretta",
+      "rarity": "UR",
+      "faction": "Bifrost Industries",
+      "role": "Sát thương đốt / DoT",
+      "class_en": "DPS",
+      "combat_tag": "Reignite · Burn removal, Silence, Control",
+      "exclusive_arm": {
+        "name": "Bolt",
+        "rarity": "UR",
+        "skill_name": "UR Ammo",
+        "skill_effect": "Normal attacks have a 100% chance to apply an extra stack of [Haze] for 3 rounds. Skills have a 100% chance to apply an extra stack of [Burn] for 3 rounds. [Haze]: Reduces the…",
+        "prototype_name": "Prototype Bolt"
+      },
+      "bond_partners": [
+        "Sphinx",
+        "Lyra",
+        "Ludmera",
+        "Mori",
+        "Yulia"
+      ],
+      "leisure_group_ids": [
+        "org-starry-sky"
+      ],
+      "costumes": [],
+      "tier": "S"
+    },
+    {
+      "id": "case-damonica",
+      "slug": "damonica",
+      "name": "Damonica",
+      "rarity": "UR",
+      "faction": "Augustine Empire",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "DMG Limitation · Priority Target",
+      "exclusive_arm": {
+        "name": "Darkspawn",
+        "rarity": "UR",
+        "skill_name": "Journey's Call",
+        "skill_effect": "Increases the inherited attributes of [Goatspawn] by 20%. When Damonica releases a normal attack, there is a 50% chance to accumulate one layer of [Indescribable].",
+        "prototype_name": "Prototype Darkspawn"
+      },
+      "bond_partners": [
+        "Mira",
+        "Zineda",
+        "Caroline",
+        "Lilith",
+        "Daisy"
+      ],
+      "leisure_group_ids": [
+        "org-trendy"
+      ],
+      "costumes": [
+        "Queen of Mirror"
+      ],
+      "tier": "S"
+    },
+    {
+      "id": "case-elie-macdowell",
+      "slug": "elie-macdowell",
+      "name": "Elie MacDowell",
+      "rarity": "UR",
+      "faction": "Bifrost Industries",
+      "role": "Hồi phục / Khiên",
+      "class_en": "Healing",
+      "combat_tag": "Group Healing · Heal Prohibiting & Control",
+      "exclusive_arm": {
+        "name": "Lite Orbal Gun",
+        "rarity": "UR",
+        "skill_name": "Saintly Bullet",
+        "skill_effect": "After casting a Rage Skill or Limitbreak Skill, 50% of the skill cost is refunded and shared with another unit in the same column.",
+        "prototype_name": "Prototype Lite Orbal Gun"
+      },
+      "bond_partners": [
+        "Rixia Mao",
+        "Coretta",
+        "Camelia",
+        "Audrey",
+        "Mira"
+      ],
+      "leisure_group_ids": [
+        "org-trails-to-azure"
+      ],
+      "costumes": [],
+      "tier": "B",
+      "collab_tag": "Trails to Azure"
+    },
+    {
+      "id": "case-elixia",
+      "slug": "elixia",
+      "name": "Elixia",
+      "rarity": "UR",
+      "faction": "Eastrise",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Abnormal Outbreak · Silent, Control, Priority Target",
+      "exclusive_arm": {
+        "name": "Drowsy Perfume",
+        "rarity": "UR",
+        "skill_name": "Night of Silence",
+        "skill_effect": "Drowsy Perfume puts the enemy into a deep sleep. At the end of the round, deals 400% Magic DMG to enemies affected by [Snooze] and lowers their Potential by 30, triggering once…",
+        "prototype_name": "Prototype Drowsy Perfume"
+      },
+      "bond_partners": [
+        "Ahun",
+        "Lucienne",
+        "Lorine",
+        "Rosabelle",
+        "Roxy"
+      ],
+      "leisure_group_ids": [
+        "org-mistwoven-dream"
+      ],
+      "costumes": [
+        "Summer Daydream"
+      ],
+      "tier": "S"
+    },
+    {
+      "id": "case-eton",
+      "slug": "eton",
+      "name": "Eton",
+      "rarity": "UR",
+      "faction": "Bifrost Industries",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Frostbite Fury · Silent, Control",
+      "exclusive_arm": {
+        "name": "Voice",
+        "rarity": "UR",
+        "skill_name": "Hard Feelings",
+        "skill_effect": "Before taking action, clears Shields from all enemies equal to 300% Attack. This can be triggered once per round. Also absorbs 10% Base Attack from all enemies for 1 round.",
+        "prototype_name": "Prototype Voice"
+      },
+      "bond_partners": [
+        "Tomie",
+        "Vika",
+        "Lascaux",
+        "Aiken",
+        "Yora"
+      ],
+      "leisure_group_ids": [
+        "org-abyss-echoes"
+      ],
+      "costumes": [
+        "Accident"
+      ],
+      "tier": "S"
+    },
+    {
+      "id": "case-gangleri",
+      "slug": "gangleri",
+      "name": "Gangleri",
+      "rarity": "UR",
+      "faction": "Bifrost Industries",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Absolute Single Defense · Priority Target, Silent, Control",
+      "exclusive_arm": {
+        "name": "Quill",
+        "rarity": "UR",
+        "skill_name": "Dream Enchantment",
+        "skill_effect": "Whenever an ally enters [Soar], restores 30% of Max HP to the 3 allies with the lowest HP and reduces the Potential of 3 random enemies by 30. Triggers only once per round.",
+        "prototype_name": "Prototype Quill"
+      },
+      "bond_partners": [
+        "Zineda",
+        "Mori",
+        "Raeon",
+        "Lindell"
+      ],
+      "leisure_group_ids": [
+        "org-silence"
+      ],
+      "costumes": [
+        "Enchanting Magic"
+      ]
+    },
+    {
+      "id": "case-hathor",
+      "slug": "hathor",
+      "name": "Hathor",
+      "rarity": "UR",
+      "faction": "Nebu Alliance",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Shield Detonation · Silent, Control",
+      "exclusive_arm": {
+        "name": "Omni",
+        "rarity": "UR",
+        "skill_name": "Ode to History",
+        "skill_effect": "When Hathor reaches 3 stacks of [Time Echo], she additionally recovers 30% Max HP and clears 3 Debuff(s) for herself and allies in the same column. Triggers once per round.",
+        "prototype_name": "Prototype Omni"
+      },
+      "bond_partners": [
+        "Mochizuki Mitsuha",
+        "Horus",
+        "Anubis",
+        "Toph",
+        "Ifurito"
+      ],
+      "leisure_group_ids": [
+        "org-shadows-of-the-throne"
+      ],
+      "costumes": [
+        "Holiday Tutoring"
+      ],
+      "tier": "A"
+    },
+    {
+      "id": "case-holy-lady-vivi",
+      "slug": "holy-lady-vivi",
+      "name": "Holy Lady Vivi",
+      "rarity": "UR",
+      "faction": "Augustine Empire",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "All-round Multi-Strike · Burst DPS, Prioritize Eliminations",
+      "exclusive_arm": {
+        "name": "Redemption",
+        "rarity": "UR",
+        "skill_name": "Universal Light",
+        "skill_effect": "Each time Holy Lady Vivi gains [Light Wing], she removes the [Conceal] effect from 2 random enemies, ignoring its unremovable status. Additionally, allies in the same column gain…",
+        "prototype_name": "Prototype Redemption"
+      },
+      "bond_partners": [
+        "Mordred",
+        "Samovila",
+        "Daisy",
+        "Guinevere",
+        "Ziz"
+      ],
+      "leisure_group_ids": [
+        "org-in-churchs-honor"
+      ],
+      "costumes": [
+        "Test of Courage"
+      ],
+      "tier": "S"
+    },
+    {
+      "id": "case-kalinca",
+      "slug": "kalinca",
+      "name": "Kalinca",
+      "rarity": "UR",
+      "faction": "Bifrost Industries",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Overload Induction · Priority Target, Action Prohibited",
+      "exclusive_arm": {
+        "name": "Voltizer",
+        "rarity": "UR",
+        "skill_name": "Alternating Current",
+        "skill_effect": "After an ally falls, deals 400% Physical DMG to all enemies and reduces all DMG taken by all allies by 30% for 1 round. This damage has a 50% Drain. Triggers once per round.",
+        "prototype_name": "Prototype Voltizer"
+      },
+      "bond_partners": [
+        "Mel",
+        "Sphinx",
+        "Lydia",
+        "Lascaux",
+        "Eton"
+      ],
+      "leisure_group_ids": [
+        "org-masterpiece"
+      ],
+      "costumes": [
+        "Soul Rhythm"
+      ]
+    },
+    {
+      "id": "case-kira",
+      "slug": "kira",
+      "name": "Kira",
+      "rarity": "UR",
+      "faction": "Eastrise",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Woven Armor · Silent, Control, Priority Target",
+      "exclusive_arm": {
+        "name": "Shadowrend",
+        "rarity": "UR",
+        "skill_name": "Severing",
+        "skill_effect": "When Kira loses her Shield, she reduces DMG taken by all allies by 30% and increases all allies' Potential by 30. Triggers once per round.",
+        "prototype_name": "Prototype Shadowrend"
+      },
+      "bond_partners": [
+        "Roxy",
+        "Lorine",
+        "Rosabelle",
+        "Elixia",
+        "Ring"
+      ],
+      "leisure_group_ids": [
+        "org-mistwoven-dream"
+      ],
+      "costumes": [],
+      "tier": "S"
+    },
+    {
+      "id": "case-kleona",
+      "slug": "kleona",
+      "name": "Kleona",
+      "rarity": "UR",
+      "faction": "Bifrost Industries",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "Twin Guard · Priority Target",
+      "exclusive_arm": {
+        "name": "Foreshadowing",
+        "rarity": "UR",
+        "skill_name": "Shape",
+        "skill_effect": "When an ally gains [Immersion], restores Shield and HP equal to 40% of their Max HP and increases Potential by 30. Triggers once per round.",
+        "prototype_name": "Prototype Foreshadower"
+      },
+      "bond_partners": [
+        "Samovila",
+        "Knox",
+        "Rosabelle",
+        "Anna",
+        "Damonica"
+      ],
+      "leisure_group_ids": [
+        "org-dark-star"
+      ],
+      "costumes": [
+        "Clinging Love"
+      ]
+    },
+    {
+      "id": "case-kyubey",
+      "slug": "kyubey",
+      "name": "Kyubey",
+      "rarity": "UR",
+      "faction": "Eastrise",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Defensive Counterattack · Silent, Control",
+      "exclusive_arm": {
+        "name": "Morning Dew",
+        "rarity": "UR",
+        "skill_name": "Dew and Frost Gleam",
+        "skill_effect": "Normal attacks have a 100% chance to reduce 2 Rage from enemies carrying 2 stacks of [See Through]. For enemies carrying 3 stacks of [See Through], inflicts True DMG equal to 20%…",
+        "prototype_name": "Prototype Morning Dew"
+      },
+      "bond_partners": [
+        "Ring",
+        "Caroline",
+        "Nue",
+        "Firentia",
+        "Taisei"
+      ],
+      "leisure_group_ids": [
+        "org-cloud-shrine"
+      ],
+      "costumes": [
+        "Prayer for Courage"
+      ],
+      "tier": "S"
+    },
+    {
+      "id": "case-lascaux",
+      "slug": "lascaux",
+      "name": "Lascaux",
+      "rarity": "UR",
+      "faction": "Bifrost Industries",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Buff Duplication · Silent, Control, Priority Target",
+      "exclusive_arm": {
+        "name": "Ice Needle",
+        "rarity": "UR",
+        "skill_name": "Ice Anesthesia",
+        "skill_effect": "When casting a Rage skill, Lascaux restores HP equal to 30% Max HP and 1 Rage to herself and surrounding allies. She also permanently increases DMG Reduction by 15% for herself…",
+        "prototype_name": "Prototype Ice Needle"
+      },
+      "bond_partners": [
+        "Kyubey",
+        "Daisy",
+        "Audrey",
+        "Ludmera",
+        "Rhaina"
+      ],
+      "leisure_group_ids": [
+        "org-arctic-territory"
+      ],
+      "costumes": [
+        "Surging Gust"
+      ],
+      "tier": "S"
+    },
+    {
+      "id": "case-lorine",
+      "slug": "lorine",
+      "name": "Lorine",
+      "rarity": "UR",
+      "faction": "Eastrise",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Peak DPS · Priority Target",
+      "exclusive_arm": {
+        "name": "Ruyi",
+        "rarity": "UR",
+        "skill_name": "Compound Interest",
+        "skill_effect": "When Lorine takes action, she restores 30% Max HP and converts any excess Healing into a Shield. She also gains an additional 25% Final DMG Bonus for 2 rounds. This can be…",
+        "prototype_name": "Prototype Ruyi"
+      },
+      "bond_partners": [
+        "Hathor",
+        "Roxy",
+        "Tomie",
+        "Shiyu",
+        "Brown"
+      ],
+      "leisure_group_ids": [
+        "org-occult-research"
+      ],
+      "costumes": [
+        "Tranquil Soul"
+      ],
+      "tier": "A"
+    },
+    {
+      "id": "case-lucienne",
+      "slug": "lucienne",
+      "name": "Lucienne",
+      "rarity": "UR",
+      "faction": "Bifrost Industries",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Anomaly Nemesis · Burst DPS, Prioritize Eliminations",
+      "exclusive_arm": {
+        "name": "Thawing Spring",
+        "rarity": "UR",
+        "skill_name": "New Day",
+        "skill_effect": "When any ally falls, revives a random fallen ally and restores their HP and Shield equal to 60% of Max HP. Also increases their Attack and Defense by 30% for 2 rounds. Triggers…",
+        "prototype_name": "Prototype Thawing Spring"
+      },
+      "bond_partners": [
+        "Coretta",
+        "Samovila",
+        "Ludmera",
+        "Nile",
+        "Tomie"
+      ],
+      "leisure_group_ids": [
+        "org-starry-sky"
+      ],
+      "costumes": [],
+      "tier": "S"
+    },
+    {
+      "id": "case-lydia",
+      "slug": "lydia",
+      "name": "Lydia",
+      "rarity": "UR",
+      "faction": "Bifrost Industries",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Meteorite Burst · Damage Immunity & Reflection",
+      "exclusive_arm": {
+        "name": "Skyblast",
+        "rarity": "UR",
+        "skill_name": "Sanctions",
+        "skill_effect": "When an enemy with [Target Lock] takes DMG, Lydia deals Physical DMG equal to 400% Attack, reduces their Potential by 50, and silences them for 1 round. Triggers once per round.",
+        "prototype_name": "Prototype Skyblast"
+      },
+      "bond_partners": [
+        "Coretta",
+        "Lucienne",
+        "Rhaina",
+        "Knox",
+        "Roxy"
+      ],
+      "leisure_group_ids": [
+        "org-arctic-troops"
+      ],
+      "costumes": [
+        "Easy Holiday"
+      ]
+    },
+    {
+      "id": "case-mel",
+      "slug": "mel",
+      "name": "Mel",
+      "rarity": "UR",
+      "faction": "Augustine Empire",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Chain Annihilation · Priority Target",
+      "exclusive_arm": {
+        "name": "The Tearer",
+        "rarity": "UR",
+        "skill_name": "Taste of Blood",
+        "skill_effect": "When an enemy with [Quicksand] takes DMG, Mel deals DMG equal to 300% Attack to all enemies and increases the DMG taken by 3 random enemies by 30%, stacking up to 2 times and…",
+        "prototype_name": "Prototype The Tearer"
+      },
+      "bond_partners": [
+        "Anna",
+        "Damonica",
+        "Elixia",
+        "Gangleri",
+        "Ziz"
+      ],
+      "leisure_group_ids": [
+        "org-dark-star"
+      ],
+      "costumes": [
+        "Scent of Summer"
+      ]
+    },
+    {
+      "id": "case-mira",
+      "slug": "mira",
+      "name": "Mira",
+      "rarity": "UR",
+      "faction": "Augustine Empire",
+      "role": "Hồi phục / Khiên",
+      "class_en": "Healing",
+      "combat_tag": "Time Regression · Silent, Control, Priority Target",
+      "exclusive_arm": {
+        "name": "Violet Rain",
+        "rarity": "UR",
+        "skill_name": "Mystery Prelude",
+        "skill_effect": "When an ally gains a [Checkpoint], applies a shield equal to 30% of Max HP to allies in the same column and recovers 20 Potential for 3 random allies. Triggers once per round.",
+        "prototype_name": "Prototype Violet Rain"
+      },
+      "bond_partners": [
+        "Eton",
+        "Prinny",
+        "Nyla",
+        "Nue",
+        "Akira"
+      ],
+      "leisure_group_ids": [
+        "org-old-capital-mystery"
+      ],
+      "costumes": [],
+      "tier": "S"
+    },
+    {
+      "id": "case-morai",
+      "slug": "morai",
+      "name": "Morai",
+      "rarity": "UR",
+      "faction": "Augustine Empire",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "Group Shelter · Control, Debuff",
+      "exclusive_arm": {
+        "name": "Infinite",
+        "rarity": "UR",
+        "skill_name": "Endless Cycle",
+        "skill_effect": "When [Loop Space] collapses, increases DMG Reduction for self and nearby allies by 30% for 2 rounds. Also increases their and self Rage by 4 and Potential by 30. Triggers once…",
+        "prototype_name": "Prototype Infinite"
+      },
+      "bond_partners": [
+        "Daisy",
+        "Levia",
+        "Ziz",
+        "Lilith",
+        "Holy Lady Vivi"
+      ],
+      "leisure_group_ids": [
+        "org-project-wonder"
+      ],
+      "costumes": []
+    },
+    {
+      "id": "case-natalia",
+      "slug": "natalia",
+      "name": "Natalia",
+      "rarity": "UR",
+      "faction": "Bifrost Industries",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "Growing Wound · Control, Debuff",
+      "exclusive_arm": {
+        "name": "Commandus",
+        "rarity": "UR",
+        "skill_name": "Rallying Spirit",
+        "skill_effect": "After receiving 5 attacks, grants 40% Max HP and Shield to allies affected by [Loyalty]. Also increases the damage taken by 3 random enemies by 30% for 3 rounds, stacking up to 2…",
+        "prototype_name": "Prototype Commandus"
+      },
+      "bond_partners": [
+        "Yulia",
+        "Mori",
+        "Alina",
+        "Coretta",
+        "Ludmera"
+      ],
+      "leisure_group_ids": [
+        "org-arctic-troops"
+      ],
+      "costumes": [],
+      "tier": "A"
+    },
+    {
+      "id": "case-osiris",
+      "slug": "osiris",
+      "name": "Osiris",
+      "rarity": "UR",
+      "faction": "Nebu Alliance",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "DMG Limitation · Burst DPS, Priority Target",
+      "exclusive_arm": {
+        "name": "Ritual Staff",
+        "rarity": "UR",
+        "skill_name": "Lost Ritual",
+        "skill_effect": "Osiris initiates the lost ritual. On active attacks, she restores HP equal to 30% of Max HP to the 3 allies with the lowest HP, and recovers 50 Potential for herself and a random…",
+        "prototype_name": "Prototype Ritual Staff"
+      },
+      "bond_partners": [
+        "Vika",
+        "Ifurito",
+        "Vera",
+        "Anubis",
+        "Hathor"
+      ],
+      "leisure_group_ids": [
+        "org-servants-of-the-gods"
+      ],
+      "costumes": [
+        "Drunken Courage"
+      ],
+      "tier": "S"
+    },
+    {
+      "id": "case-prinny",
+      "slug": "prinny",
+      "name": "Prinny",
+      "rarity": "UR",
+      "faction": "Augustine Empire",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Shadow Harvest · Priority Target",
+      "exclusive_arm": {
+        "name": "Mystic Scepter",
+        "rarity": "UR",
+        "skill_name": "Revelation",
+        "skill_effect": "Prinny hears the revelation. When she launches an active attack, she removes 4 Attribute Buff(s) and Shields equal to 300% of her Attack from all enemies.",
+        "prototype_name": "Prototype Mystic Scepter"
+      },
+      "bond_partners": [
+        "Daisy",
+        "Osiris",
+        "Hera",
+        "Cera",
+        "Levia"
+      ],
+      "leisure_group_ids": [
+        "org-in-churchs-honor"
+      ],
+      "costumes": [],
+      "tier": "S"
+    },
+    {
+      "id": "case-renne",
+      "slug": "renne",
+      "name": "Renne",
+      "rarity": "UR",
+      "faction": "Augustine Empire",
+      "role": "Khống chế / Debuff",
+      "class_en": "Control",
+      "combat_tag": "Reflect & Control · Priority Target",
+      "exclusive_arm": {
+        "name": "Essence Breaker",
+        "rarity": "UR",
+        "skill_name": "Scythe of Death",
+        "skill_effect": "After casting a Rage Skill or Limitbreak Skill, there's a 100% chance to transfer an Attribute Debuff from each ally in the same row to self. Upon transferring the debuffs,…",
+        "prototype_name": "Prototype Essence Breaker"
+      },
+      "bond_partners": [
+        "Damonica",
+        "Mochizuki Mitsuha",
+        "Elie MacDowell",
+        "Rixia Mao",
+        "Ziz"
+      ],
+      "leisure_group_ids": [
+        "org-trails-to-azure"
+      ],
+      "costumes": [],
+      "tier": "S",
+      "collab_tag": "Trails to Azure"
+    },
+    {
+      "id": "case-ring",
+      "slug": "ring",
+      "name": "Ring",
+      "rarity": "UR",
+      "faction": "Eastrise",
+      "role": "Hồi phục / Khiên",
+      "class_en": "Healing",
+      "combat_tag": "Support · Kill Last",
+      "exclusive_arm": {
+        "name": "Dark Cloud",
+        "rarity": "UR",
+        "skill_name": "Instrument of Worship",
+        "skill_effect": "Ring communes with the gods. When any ally falls, grants a Shield equal to 20% Max HP to the 2 allies with the lowest HP, capped at 500% of Ring's Attack. Also has a 100% chance…",
+        "prototype_name": "Prototype Dark Cloud"
+      },
+      "bond_partners": [
+        "Kyubey",
+        "Brown",
+        "Nue",
+        "Chiraha",
+        "Kuri"
+      ],
+      "leisure_group_ids": [
+        "org-cloud-shrine"
+      ],
+      "costumes": [
+        "Miko Idol"
+      ],
+      "tier": "A"
+    },
+    {
+      "id": "case-rixia-mao",
+      "slug": "rixia-mao",
+      "name": "Rixia Mao",
+      "rarity": "UR",
+      "faction": "Eastrise",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Fatal Flaw · Priority Target",
+      "exclusive_arm": {
+        "name": "Black Heron",
+        "rarity": "UR",
+        "skill_name": "Moonlight Butterflies",
+        "skill_effect": "When Rixia's HP drops below 50% for the first time, she recovers 50% Max HP. Rixia also removes 3 Status Effect(s) from herself.",
+        "prototype_name": "Prototype Black Heron"
+      },
+      "bond_partners": [
+        "Elie MacDowell",
+        "Cera",
+        "Caroline",
+        "Mochizuki Mitsuha",
+        "Roxy"
+      ],
+      "leisure_group_ids": [
+        "org-trails-to-azure"
+      ],
+      "costumes": [
+        "Rainbow Ripple"
+      ],
+      "tier": "A",
+      "collab_tag": "Trails to Azure"
+    },
+    {
+      "id": "case-rosabelle",
+      "slug": "rosabelle",
+      "name": "Rosabelle",
+      "rarity": "UR",
+      "faction": "Eastrise",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Limitbreak Burst · Burst DPS, Priority Target",
+      "exclusive_arm": {
+        "name": "Nimbus",
+        "rarity": "UR",
+        "skill_name": "Maximizing Utility",
+        "skill_effect": "When any ally dies, immediately absorbs 30% of the Shield from the enemy's Back Row, not exceeding 30% of her Max HP. Additionally, deals 400% Attack DMG to 3 random enemies,…",
+        "prototype_name": "Prototype Nimbus"
+      },
+      "bond_partners": [
+        "Holy Lady Vivi",
+        "Mochizuki Mitsuha",
+        "Roxy",
+        "Lorine",
+        "Brown"
+      ],
+      "leisure_group_ids": [
+        "org-wandering-merchant"
+      ],
+      "costumes": [
+        "Soaring Clouds"
+      ]
+    },
+    {
+      "id": "case-roxy",
+      "slug": "roxy",
+      "name": "Roxy",
+      "rarity": "UR",
+      "faction": "Eastrise",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Limitbreak recovery · Weakened Control",
+      "exclusive_arm": {
+        "name": "Greed",
+        "rarity": "UR",
+        "skill_name": "Insatiable Desire",
+        "skill_effect": "Roxy wants more! After releasing her Limitbreak Skill, there's a 50% chance to extend 1 Status Effect on each enemy for 1 round. Also reduces the Armor and Resistance of targets…",
+        "prototype_name": "Prototype Greed"
+      },
+      "bond_partners": [
+        "Ziz",
+        "Mochizuki Mitsuha",
+        "Ring",
+        "Kyubey",
+        "Tomie"
+      ],
+      "leisure_group_ids": [
+        "org-occult-research"
+      ],
+      "costumes": [
+        "Misty Veil"
+      ],
+      "tier": "A"
+    },
+    {
+      "id": "case-samovila",
+      "slug": "samovila",
+      "name": "Samovila",
+      "rarity": "UR",
+      "faction": "Bifrost Industries",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Buff Control · Burst DPS, Prioritize Eliminations",
+      "exclusive_arm": {
+        "name": "Burning Star",
+        "rarity": "UR",
+        "skill_name": "Stellar Atlas",
+        "skill_effect": "When any ally's HP falls below 60%, Charlotte heals the 3 allies with the lowest HP for 30% of their Max HP and grants them a Shield equal to 30% of their Max HP. This effect can…",
+        "prototype_name": "Prototype Burning Star"
+      },
+      "bond_partners": [
+        "Coretta",
+        "Vedfolnir",
+        "Zineda",
+        "Hera",
+        "Nott"
+      ],
+      "leisure_group_ids": [
+        "org-starry-sky"
+      ],
+      "costumes": [],
+      "tier": "B"
+    },
+    {
+      "id": "case-serenelle",
+      "slug": "serenelle",
+      "name": "Serenelle",
+      "rarity": "UR",
+      "faction": "Eastrise",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Assault Burst · Damage Immunity & Reflection",
+      "exclusive_arm": {
+        "name": "Emerald Tea",
+        "rarity": "UR",
+        "skill_name": "Song of Growth",
+        "skill_effect": "After entering [Tea Gathering], deals DMG equal to 400% self Attack to all enemies and removes 30 Potential from them. Triggers once per round.",
+        "prototype_name": "Prototype Emerald Tea"
+      },
+      "bond_partners": [
+        "Elixia",
+        "Lorine",
+        "Roxy",
+        "Rosabelle",
+        "Ahun"
+      ],
+      "leisure_group_ids": [
+        "org-wandering-merchant"
+      ],
+      "costumes": [
+        "Rippled Jade"
+      ]
+    },
+    {
+      "id": "case-sharon",
+      "slug": "sharon",
+      "name": "Sharon",
+      "rarity": "UR",
+      "faction": "Nebu Alliance",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "Fortified Protection · Kill Last",
+      "exclusive_arm": {
+        "name": "Apocalypse",
+        "rarity": "UR",
+        "skill_name": "Bloodthirsty",
+        "skill_effect": "When Sharon unleashes Shred 'Em All!, it inflicts [Bleed] on all front row enemies for 2 rounds. [Bleed]: Loses 10% Max HP each round (capped at 200% of the caster's Attack),…",
+        "prototype_name": "Prototype Apocalypse"
+      },
+      "bond_partners": [
+        "Rhaina",
+        "Wadjet",
+        "Set",
+        "Vera",
+        "Anubis"
+      ],
+      "leisure_group_ids": [
+        "org-high-risk-game"
+      ],
+      "costumes": [
+        "Girl Behind the Wheel"
+      ]
+    },
+    {
+      "id": "case-sphinx",
+      "slug": "sphinx",
+      "name": "Sphinx",
+      "rarity": "UR",
+      "faction": "Nebu Alliance",
+      "role": "Khống chế / Debuff",
+      "class_en": "Control",
+      "combat_tag": "Attack Seal · Purification Control",
+      "exclusive_arm": {
+        "name": "Sand Whisperer",
+        "rarity": "UR",
+        "skill_name": "Quicksand Lament",
+        "skill_effect": "After releasing the Limitbreak Skill, additionally reduces the Potential of each default column enemy by 25. Also has a 50% chance to apply [Stun] on the opposing enemy for 1…",
+        "prototype_name": "Prototype Sand Whisperer"
+      },
+      "bond_partners": [
+        "Damonica",
+        "Caroline",
+        "Rhaina",
+        "Nile",
+        "Zineda"
+      ],
+      "leisure_group_ids": [
+        "org-game-studio"
+      ],
+      "costumes": [],
+      "tier": "S"
+    },
+    {
+      "id": "case-suri",
+      "slug": "suri",
+      "name": "Suri",
+      "rarity": "UR",
+      "faction": "Augustine Empire",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Venom Surge · Priority Target",
+      "exclusive_arm": {
+        "name": "Chrysalis",
+        "rarity": "UR",
+        "skill_name": "Pain Release",
+        "skill_effect": "Chrysalis causes sufferers to forget their pain. After transforming into [Jelly Body], reduces the HP of the 3 enemies with the highest Attack to 65%. (Each instance of HP…",
+        "prototype_name": "Prototype Chrysalis"
+      },
+      "bond_partners": [
+        "Holy Lady Vivi",
+        "Morai",
+        "Kleona",
+        "Lilith",
+        "Daisy"
+      ],
+      "leisure_group_ids": [
+        "org-shattered-light"
+      ],
+      "costumes": [
+        "Gentle Care"
+      ],
+      "tier": "S"
+    },
+    {
+      "id": "case-tomie",
+      "slug": "tomie",
+      "name": "Tomie",
+      "rarity": "UR",
+      "faction": "Eastrise",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "Undead Devour · Mobility Restriction & Last Strike",
+      "exclusive_arm": {
+        "name": "Fatehook",
+        "rarity": "UR",
+        "skill_name": "People's Feast",
+        "skill_effect": "When Tomie casts a skill, she restores 14% Max HP for heself and allies on the same column. She also grants a Shield equal to 14% Max HP to herself and allies on the same column.",
+        "prototype_name": "Prototype Fatehook"
+      },
+      "bond_partners": [
+        "Yora",
+        "Raeon",
+        "Vika",
+        "Prinny",
+        "Mochizuki Mitsuha"
+      ],
+      "leisure_group_ids": [
+        "org-imperial-claw"
+      ],
+      "costumes": [
+        "Strength of Serenity"
+      ],
+      "tier": "S"
+    },
+    {
+      "id": "case-vika",
+      "slug": "vika",
+      "name": "Vika",
+      "rarity": "UR",
+      "faction": "Bifrost Industries",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Breaking Cover · Damage Immunity & Reflection",
+      "exclusive_arm": {
+        "name": "Heidrun's Horn",
+        "rarity": "UR",
+        "skill_name": "Burial",
+        "skill_effect": "When HP falls below 50%, recovers 60% Max HP, gains 40 Potential, and an extra round. Triggers only once per battle.",
+        "prototype_name": "Prototype Heidrun's Horn"
+      },
+      "bond_partners": [
+        "Lascaux",
+        "Zineda",
+        "Mori",
+        "Baphomet",
+        "Caroline"
+      ],
+      "leisure_group_ids": [
+        "org-demigod-of-science"
+      ],
+      "costumes": [
+        "Waves of Tenderness"
+      ],
+      "tier": "A"
+    },
+    {
+      "id": "case-ziz",
+      "slug": "ziz",
+      "name": "Ziz",
+      "rarity": "UR",
+      "faction": "Augustine Empire",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "DPS · Limit Action, Weaken Debuff",
+      "exclusive_arm": {
+        "name": "The Forgotten",
+        "rarity": "UR",
+        "skill_name": "White Mourn",
+        "skill_effect": "After defeating a Case, absorbs 20% of their Attack for 3 rounds. For the next 3 rounds, 20% of Ziz's damage dealt will heal the carrier.",
+        "prototype_name": "Prototype The Forgotten"
+      },
+      "bond_partners": [
+        "Coretta",
+        "Damonica",
+        "Knox",
+        "Rie",
+        "Guinevere"
+      ],
+      "leisure_group_ids": [
+        "org-heavenly-kingdom"
+      ],
+      "costumes": [
+        "Jolly Temptation"
+      ],
+      "tier": "S"
+    },
+    {
+      "id": "case-aiken",
+      "slug": "aiken",
+      "name": "Aiken",
+      "rarity": "SSR",
+      "faction": "Bifrost Industries",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Burst DPS · Priority Target, Debuff, Weakening",
+      "exclusive_arm": {
+        "name": "Angu Larva",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "Aiken has been studying the self-awareness of living metal. She hopes that Angu will become sentient so that her research will become more interesting.",
+        "prototype_name": "Prototype Angu Larva"
+      },
+      "bond_partners": [
+        "Kiki",
+        "Pan Pan",
+        "Audrey",
+        "Yulia",
+        "Vivi"
+      ],
+      "leisure_group_ids": [
+        "org-teslovik"
+      ],
+      "costumes": [
+        "Mechanical Failure"
+      ],
+      "tier": "S"
+    },
+    {
+      "id": "case-akira",
+      "slug": "akira",
+      "name": "Akira",
+      "rarity": "SSR",
+      "faction": "Eastrise",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Rage Break · Priority Target",
+      "exclusive_arm": {
+        "name": "Hope",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "The core component of the Thunder Spear originates from a forsaken Mars rover. Before the crystal calamity, the people of Eastrise once wished to reach space and see the stars in…",
+        "prototype_name": "Prototype Hope"
+      },
+      "bond_partners": [
+        "Taisei",
+        "Shiyu",
+        "Zawa",
+        "Lumin",
+        "Levia"
+      ],
+      "leisure_group_ids": [
+        "org-imperial-claw"
+      ],
+      "costumes": [
+        "Sudden Downpour",
+        "Grit"
+      ],
+      "tier": "S"
+    },
+    {
+      "id": "case-albedo",
+      "slug": "albedo",
+      "name": "Albedo",
+      "rarity": "SSR",
+      "faction": "Nebu Alliance",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Support · Limit Action, Weaken Debuff",
+      "exclusive_arm": {
+        "name": "Bardiche",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "Albedo's main weapon. As a magic weapon, it is a great match for her Devil Knight class.",
+        "prototype_name": "Prototype Bardiche"
+      },
+      "bond_partners": [
+        "Shalltear",
+        "Mori",
+        "Fenriru",
+        "Aiken",
+        "Wadjet"
+      ],
+      "leisure_group_ids": [],
+      "costumes": [],
+      "tier": "B",
+      "collab_tag": "Overlord"
+    },
+    {
+      "id": "case-anubis",
+      "slug": "anubis",
+      "name": "Anubis",
+      "rarity": "SSR",
+      "faction": "Nebu Alliance",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Burst DPS · Priority Target",
+      "exclusive_arm": {
+        "name": "The Evaluator",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "As the High Priestess of Nebu, Anubis is more traditional than her predecessors. Anubis's scales are only used to fairly weigh the hearts of the deceased, while the scales of…",
+        "prototype_name": "Prototype Evaluator"
+      },
+      "bond_partners": [
+        "Ifurito",
+        "Toph",
+        "Horus",
+        "Bastet",
+        "Set"
+      ],
+      "leisure_group_ids": [
+        "org-servants-of-the-gods"
+      ],
+      "costumes": [
+        "Beachside Repose"
+      ],
+      "tier": "C"
+    },
+    {
+      "id": "case-audrey",
+      "slug": "audrey",
+      "name": "Audrey",
+      "rarity": "SSR",
+      "faction": "Augustine Empire",
+      "role": "Hồi phục / Khiên",
+      "class_en": "Healing",
+      "combat_tag": "Rage Recovery · Silent, Control, Priority Target",
+      "exclusive_arm": {
+        "name": "Perfect Knight",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "Instead of the magnificent decorative sword given by her family, Audrey chose one of the most minimalistic rifles to go into battle. In her mind, the perfect knight does not need…"
+      },
+      "bond_partners": [
+        "Camelia",
+        "Yulia",
+        "Aiken",
+        "Fenriru"
+      ],
+      "leisure_group_ids": [
+        "org-noble-blood"
+      ],
+      "costumes": [
+        "Afternoon Tea",
+        "Gifter of Surprise"
+      ],
+      "tier": "S"
+    },
+    {
+      "id": "case-banshee",
+      "slug": "banshee",
+      "name": "Banshee",
+      "rarity": "SSR",
+      "faction": "Augustine Empire",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Soul Possession · Silent, Control",
+      "exclusive_arm": {
+        "name": "Shoreside Coffin",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "The nameless coffin has been isolated for thousands of years, but the roses blooming on the grave are still telling the story of the sea of flowers on the other shore, for which…",
+        "prototype_name": "Prototype Shoreside Coffin"
+      },
+      "bond_partners": [
+        "Cera",
+        "Anubis",
+        "Nyla",
+        "Camelia",
+        "Audrey"
+      ],
+      "leisure_group_ids": [
+        "org-secrets-of-heaven"
+      ],
+      "costumes": [
+        "Midsummer Nightmare",
+        "Iris Love"
+      ],
+      "tier": "S"
+    },
+    {
+      "id": "case-baphomet",
+      "slug": "baphomet",
+      "name": "Baphomet",
+      "rarity": "SSR",
+      "faction": "Augustine Empire",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "Reflected DMG Shield · Silent, Control",
+      "exclusive_arm": {
+        "name": "Angel of Repose",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "The staff belonging to the current Inquisitor, Baphomet. Its bizarre shape was criticized by followers as akin to demon worshipping. However, Baphomet believes that it is easier…"
+      },
+      "bond_partners": [
+        "Nightingale",
+        "Horus",
+        "Garula",
+        "Audrey"
+      ],
+      "leisure_group_ids": [
+        "org-old-church-leadership"
+      ],
+      "costumes": [
+        "Timid Sidekick"
+      ],
+      "tier": "C"
+    },
+    {
+      "id": "case-bastet",
+      "slug": "bastet",
+      "name": "Bastet",
+      "rarity": "SSR",
+      "faction": "Nebu Alliance",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Support · Silent, Control",
+      "exclusive_arm": {
+        "name": "King's World",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "Horus used her own blood to help Bastet complete the Draw Ritual. The resulting crystal embryo was crafted into Bastet's sword, King's World, which can resonate with Horus'…"
+      },
+      "bond_partners": [
+        "Horus",
+        "Zawa",
+        "Wadjet",
+        "Pan Pan"
+      ],
+      "leisure_group_ids": [
+        "org-royal-supreme"
+      ],
+      "costumes": [
+        "Rare Holiday"
+      ],
+      "tier": "B"
+    },
+    {
+      "id": "case-beam",
+      "slug": "beam",
+      "name": "Beam",
+      "rarity": "SSR",
+      "faction": "Augustine Empire",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Desperate Comeback · Priority Target, Debuff, Weakening",
+      "exclusive_arm": {
+        "name": "Sword of Mercy",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "One of the ceremonial swords used by King Augustus in the past. It was given as a status symbol to several high priests around the Pope after the royal abdication."
+      },
+      "bond_partners": [
+        "Sova",
+        "Vivi",
+        "Senko",
+        "Mori",
+        "Niz"
+      ],
+      "leisure_group_ids": [
+        "org-old-church-leadership"
+      ],
+      "costumes": [
+        "Special Streaming"
+      ],
+      "tier": "A"
+    },
+    {
+      "id": "case-brown",
+      "slug": "brown",
+      "name": "Brown",
+      "rarity": "SSR",
+      "faction": "Eastrise",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "Omnipotent Protection · Burst Attack, Priority Target",
+      "exclusive_arm": {
+        "name": "Shadow Cutter",
+        "rarity": "SSR",
+        "skill_name": "Seamless Fit",
+        "skill_effect": "Brown's planning is flawless. When she casts her skill, each [Divine Triplicate] power that is activated will grant all allies an additional damage reduction for active attack…",
+        "prototype_name": "Prototype Shadow Cutter"
+      },
+      "bond_partners": [
+        "Nue",
+        "Wadjet",
+        "Lumin",
+        "Kuri",
+        "Dorothy"
+      ],
+      "leisure_group_ids": [
+        "org-matchless-grace"
+      ],
+      "costumes": [
+        "Exotic Style"
+      ],
+      "tier": "A"
+    },
+    {
+      "id": "case-camelia",
+      "slug": "camelia",
+      "name": "Camelia",
+      "rarity": "SSR",
+      "faction": "Augustine Empire",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "DPS · Priority Target, Debuff, Weakening",
+      "exclusive_arm": {
+        "name": "Bloodlust Scepter",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "The heirloom of the Campbell family, one of the few Vibration Arms that has been passed down since ancient times. Only those who carry the blood of Campbell can cause it to…"
+      },
+      "bond_partners": [
+        "Audrey",
+        "Parvati",
+        "Kiki",
+        "Regina"
+      ],
+      "leisure_group_ids": [
+        "org-noble-blood",
+        "org-campbell-family"
+      ],
+      "costumes": [
+        "Beach Lord"
+      ],
+      "tier": "C"
+    },
+    {
+      "id": "case-caroline",
+      "slug": "caroline",
+      "name": "Caroline",
+      "rarity": "SSR",
+      "faction": "Augustine Empire",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Support · Continuous DMG, final kill",
+      "exclusive_arm": {
+        "name": "Dominator",
+        "rarity": "SSR",
+        "skill_name": "Tame",
+        "skill_effect": "For each type of [Beastliness] Caroline activates, all effects from her skill affect 1 additional target. Up to 3 additional targets can be affected. At the start of battle,…",
+        "prototype_name": "Prototype Dominator"
+      },
+      "bond_partners": [
+        "Mordred",
+        "Dorothy",
+        "Brown",
+        "Wadjet",
+        "Lilith"
+      ],
+      "leisure_group_ids": [
+        "org-silence"
+      ],
+      "costumes": [
+        "Charmed Dance"
+      ],
+      "tier": "B"
+    },
+    {
+      "id": "case-cera",
+      "slug": "cera",
+      "name": "Cera",
+      "rarity": "SSR",
+      "faction": "Augustine Empire",
+      "role": "Khống chế / Debuff",
+      "class_en": "Control",
+      "combat_tag": "Control, Debuff · Rage Break, Priority Target",
+      "exclusive_arm": {
+        "name": "Angel of Judgment",
+        "rarity": "SSR",
+        "skill_name": "Nether Soul Chaser",
+        "skill_effect": "Cera won't let any targets slip away. For each enemy in the [Disintegration] state, Cera's Attack will increase by 10% for 2 rounds. At the start of battle, increases Cera's DMG…",
+        "prototype_name": "Prototype Angel of Judgment"
+      },
+      "bond_partners": [
+        "Vera",
+        "Dorothy",
+        "Nightingale",
+        "Baphomet",
+        "Levia"
+      ],
+      "leisure_group_ids": [
+        "org-heavenly-kingdom"
+      ],
+      "costumes": [
+        "Lifeguard",
+        "Speed Guardian"
+      ],
+      "tier": "S"
+    },
+    {
+      "id": "case-chiraha",
+      "slug": "chiraha",
+      "name": "Chiraha",
+      "rarity": "SSR",
+      "faction": "Eastrise",
+      "role": "Hồi phục / Khiên",
+      "class_en": "Healing",
+      "combat_tag": "Revive · Silent, Control, Priority Target",
+      "exclusive_arm": {
+        "name": "Sessho-Seki",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "A long blade crafted with stone emitting toxic gas. The moment when it's held, a mighty power gushes out.",
+        "prototype_name": "Prototype Sessho-Seki"
+      },
+      "bond_partners": [
+        "Stara",
+        "Kuri",
+        "Dorothy",
+        "Raeon",
+        "Shiyu"
+      ],
+      "leisure_group_ids": [
+        "org-core-prominence"
+      ],
+      "costumes": [
+        "Kendo Training"
+      ],
+      "tier": "A"
+    },
+    {
+      "id": "case-daisy",
+      "slug": "daisy",
+      "name": "Daisy",
+      "rarity": "SSR",
+      "faction": "Augustine Empire",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Endless Pursuit · Priority Target",
+      "exclusive_arm": {
+        "name": "Future",
+        "rarity": "SSR",
+        "skill_name": "Memory of Reincarnation",
+        "skill_effect": "Daisy retains the memory of the loop. Each time she takes action, she restores 32% Max HP and Shield. Daisy also gains 24% Attack DMG Bonus permanently, stacking up to 3 times.…",
+        "prototype_name": "Prototype Future"
+      },
+      "bond_partners": [
+        "Hathor",
+        "Cera",
+        "Levia",
+        "Lilith",
+        "Vivi"
+      ],
+      "leisure_group_ids": [
+        "org-project-wonder"
+      ],
+      "costumes": [
+        "Heart Waves"
+      ]
+    },
+    {
+      "id": "case-deena",
+      "slug": "deena",
+      "name": "Deena",
+      "rarity": "SSR",
+      "faction": "Bifrost Industries",
+      "role": "Hồi phục / Khiên",
+      "class_en": "Healing",
+      "combat_tag": "Support · Priority Target, Silent, Control",
+      "exclusive_arm": {
+        "name": "Dodo Luggage",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "Vibration Arms created by Teslovik for Deena as per her request. A meteorological instrument with an integrated barometer, refrigeration, compass, thermometer, and many other…"
+      },
+      "bond_partners": [
+        "Taweret",
+        "Kiki",
+        "Mori",
+        "Niz"
+      ],
+      "leisure_group_ids": [
+        "org-teslovik"
+      ],
+      "costumes": [],
+      "tier": "A"
+    },
+    {
+      "id": "case-dorothy",
+      "slug": "dorothy",
+      "name": "Dorothy",
+      "rarity": "SSR",
+      "faction": "Augustine Empire",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Support · Silent, Control, Priority Target",
+      "exclusive_arm": {
+        "name": "Rave",
+        "rarity": "SSR",
+        "skill_name": "Idol Moments",
+        "skill_effect": "The idol's performance never ends! For every 6 Inspiration consumed, restores 4 Rage, triggering at most once per round. At the start of battle, increases Dorothy's DMG Reduction…",
+        "prototype_name": "Prototype Rave"
+      },
+      "bond_partners": [
+        "Beam",
+        "Niz",
+        "Kiki",
+        "Camelia",
+        "Kuri"
+      ],
+      "leisure_group_ids": [
+        "org-trendy"
+      ],
+      "costumes": [
+        "Song of the Year"
+      ],
+      "tier": "B"
+    },
+    {
+      "id": "case-fenriru",
+      "slug": "fenriru",
+      "name": "Fenriru",
+      "rarity": "SSR",
+      "faction": "Bifrost Industries",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "AoE DMG · Priority Target, Debuff, Weakening",
+      "exclusive_arm": {
+        "name": "PPF-41",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "A machine gun designed by Fenriru herself. Fenriru needs to use vibration energy to keep the gun from falling apart each time it fires."
+      },
+      "bond_partners": [
+        "Snezhana",
+        "Sova",
+        "Vivi",
+        "Yulia",
+        "Kiki"
+      ],
+      "leisure_group_ids": [
+        "org-teslovik"
+      ],
+      "costumes": [
+        "Exclusive Sundae",
+        "Dominance"
+      ],
+      "tier": "S"
+    },
+    {
+      "id": "case-firentia",
+      "slug": "firentia",
+      "name": "Firentia",
+      "rarity": "SSR",
+      "faction": "Eastrise",
+      "role": "Sát thương đốt / DoT",
+      "class_en": "DPS",
+      "combat_tag": "Control, Debuff · Priority Target, Debuff, Weakening",
+      "exclusive_arm": {
+        "name": "Benetnasch",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "The famous sword and six flying blades created by Stara for Firentia. Firentia's bloodied flying blades can cut nearby enemies like a dance in battle. They earned her the title…"
+      },
+      "bond_partners": [
+        "Beam",
+        "Raeon",
+        "Gryph",
+        "Niz"
+      ],
+      "leisure_group_ids": [
+        "org-eastrise-royalty"
+      ],
+      "costumes": [
+        "Dancer Aflame"
+      ],
+      "tier": "S"
+    },
+    {
+      "id": "case-garula",
+      "slug": "garula",
+      "name": "Garula",
+      "rarity": "SSR",
+      "faction": "Nebu Alliance",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "Reflect Damage · AoE Shield, Priority Target",
+      "exclusive_arm": {
+        "name": "Liberator",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "Garula refused Nebu's bloody smelting ritual and used new technology from the north to create this symbolic weapon of liberation and freedom."
+      },
+      "bond_partners": [
+        "Horus",
+        "Wadjet",
+        "Baphomet",
+        "Bastet"
+      ],
+      "leisure_group_ids": [
+        "org-new-scepter"
+      ],
+      "costumes": [
+        "Riding the Waves",
+        "Meditation"
+      ],
+      "tier": "B"
+    },
+    {
+      "id": "case-gryph",
+      "slug": "gryph",
+      "name": "Gryph",
+      "rarity": "SSR",
+      "faction": "Augustine Empire",
+      "role": "Sát thương đốt / DoT",
+      "class_en": "DPS",
+      "combat_tag": "Counterattack on Block · Remove Burn, Rage Control",
+      "exclusive_arm": {
+        "name": "Augustus Sharpness",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "Battle ax that is able to transform faith into holy light. The Church created it for the then Grand Commander of the Augustus Knights, Gryph. After Gryph betrayed the Church and…",
+        "prototype_name": "Prototype Augustus Sharpness"
+      },
+      "bond_partners": [
+        "Kurain",
+        "Firentia",
+        "Nephthys",
+        "Raeon"
+      ],
+      "leisure_group_ids": [
+        "org-god-eaters-leadership"
+      ],
+      "costumes": [
+        "Ocean Views"
+      ],
+      "tier": "B"
+    },
+    {
+      "id": "case-guinevere",
+      "slug": "guinevere",
+      "name": "Guinevere",
+      "rarity": "SSR",
+      "faction": "Augustine Empire",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "Unyielding · Long-term Battle, Kill Last",
+      "exclusive_arm": {
+        "name": "Spiritual Silence",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "Guinevere abandoned the Pope's grace and forged her own great sword. A sword that fights for the people never needs a glorious history, nor the protection of Augustus.",
+        "prototype_name": "Prototype Spiritual Silence"
+      },
+      "bond_partners": [
+        "Vedfolnir",
+        "Levia",
+        "Nightingale",
+        "Gryph",
+        "Chiraha"
+      ],
+      "leisure_group_ids": [
+        "org-secrets-of-heaven"
+      ],
+      "costumes": [
+        "Tidal Surge",
+        "Silver Turbine"
+      ],
+      "tier": "A"
+    },
+    {
+      "id": "case-hela",
+      "slug": "hela",
+      "name": "Hera",
+      "rarity": "SSR",
+      "faction": "Bifrost Industries",
+      "role": "Hồi phục / Khiên",
+      "class_en": "Healing",
+      "combat_tag": "Revive · Silent, Control, Priority Target",
+      "exclusive_arm": {
+        "name": "Between Life and Death",
+        "rarity": "SSR",
+        "skill_name": "Cycle of Rebirth",
+        "skill_effect": "Whenever a unit on the field retreats or revives, Hera has a 100% chance to gain 2 Rage. At the start of battle, Hera increases her Attack Bonus by 30% for the entire battle.",
+        "prototype_name": "Prototype Nether"
+      },
+      "bond_partners": [
+        "Lilith",
+        "Vedfolnir",
+        "Mori",
+        "Niz",
+        "Aiken"
+      ],
+      "leisure_group_ids": [
+        "org-dark-road"
+      ],
+      "costumes": [
+        "Rebirth of the Undead"
+      ]
+    },
+    {
+      "id": "case-horus",
+      "slug": "horus",
+      "name": "Horus",
+      "rarity": "SSR",
+      "faction": "Nebu Alliance",
+      "role": "Sát thương đốt / DoT",
+      "class_en": "DPS",
+      "combat_tag": "Aim for Weakness · Priority Target, Debuff, Weakening",
+      "exclusive_arm": {
+        "name": "King of the World",
+        "rarity": "SSR",
+        "skill_name": "Black Moon Tides",
+        "skill_effect": "Whenever any allied Case takes action, Horus' Crit Rate and Crit DMG increase by 10%, stacking up to 5 times. After taking action, all stacks are removed. At the start of the…",
+        "prototype_name": "Prototype King of the World"
+      },
+      "bond_partners": [
+        "Bastet",
+        "Garula",
+        "Wadjet",
+        "Pan Pan",
+        "Baphomet"
+      ],
+      "leisure_group_ids": [
+        "org-royal-supreme"
+      ],
+      "costumes": [
+        "Last Emperor"
+      ],
+      "tier": "S"
+    },
+    {
+      "id": "case-ifurito",
+      "slug": "ifurito",
+      "name": "Ifurito",
+      "rarity": "SSR",
+      "faction": "Nebu Alliance",
+      "role": "Khống chế / Debuff",
+      "class_en": "Control",
+      "combat_tag": "AoE Control · Rage Break, Silent, Control",
+      "exclusive_arm": {
+        "name": "Sand Burner",
+        "rarity": "SSR",
+        "skill_name": "Arena of Heat",
+        "skill_effect": "When Ifurito lands a Crit hit on targets affected by [Spark], she has a 100% chance to prevent them from taking any actions based on their current HP percentage for 1 round. At…",
+        "prototype_name": "Prototype Sand Burner"
+      },
+      "bond_partners": [
+        "Yora",
+        "Garula",
+        "Bastet",
+        "Horus",
+        "Nile"
+      ],
+      "leisure_group_ids": [
+        "org-shadows-of-the-throne"
+      ],
+      "costumes": [
+        "Welcome Bidden"
+      ],
+      "tier": "C"
+    },
+    {
+      "id": "case-kiki",
+      "slug": "kiki",
+      "name": "Kiki",
+      "rarity": "SSR",
+      "faction": "Eastrise",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Burst DPS · Priority Target, Debuff, Weakening",
+      "exclusive_arm": {
+        "name": "Probe",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "Vice minister Kiki is notorious for being lazy in Eastrise's Legal Department. During each lengthy meeting, her long whip is twisted into all sorts of weird shapes."
+      },
+      "bond_partners": [
+        "Aiken",
+        "Fenriru",
+        "Shiyu",
+        "Deena"
+      ],
+      "leisure_group_ids": [
+        "org-eastrise-legal-department"
+      ],
+      "costumes": [
+        "Peachy Escape",
+        "Languid Guest",
+        "Soft As Silk"
+      ],
+      "tier": "B"
+    },
+    {
+      "id": "case-knox",
+      "slug": "knox",
+      "name": "Knox",
+      "rarity": "SSR",
+      "faction": "Augustine Empire",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "DMG Taken Protection · Silent, Control",
+      "exclusive_arm": {
+        "name": "Red Chili",
+        "rarity": "SSR",
+        "skill_name": "Can't stop!",
+        "skill_effect": "Knox's singing makes even the enemies can't help but dance. The carrier of [Death Metal] heals Knox by 50% of the DMG dealt. At the start of battle, Knox's Armor and Resistance…",
+        "prototype_name": "Prototype Red Chili"
+      },
+      "bond_partners": [
+        "Kyubey",
+        "Rie",
+        "Dorothy",
+        "Beam",
+        "Camelia"
+      ],
+      "leisure_group_ids": [
+        "org-trendy"
+      ],
+      "costumes": [
+        "Red String of Fate",
+        "Kiss of the Night"
+      ],
+      "tier": "S"
+    },
+    {
+      "id": "case-kuri",
+      "slug": "kuri",
+      "name": "Kuri",
+      "rarity": "SSR",
+      "faction": "Eastrise",
+      "role": "Sát thương đốt / DoT",
+      "class_en": "DPS",
+      "combat_tag": "DPS · Priority Target, Debuff, Weakening",
+      "exclusive_arm": {
+        "name": "Cake Decorator",
+        "rarity": "SSR",
+        "skill_name": "Heat Bomb",
+        "skill_effect": "Kuri's cakes provide energy for the entire day! Upon dealing DMG to units with Burn for the first time each round, increases Kuri's Attack by 15%. This effect lasts 3 rounds and…",
+        "prototype_name": "Prototype Cake Decorator"
+      },
+      "bond_partners": [
+        "Regina",
+        "Set",
+        "Firentia",
+        "Shiyu",
+        "Dorothy"
+      ],
+      "leisure_group_ids": [
+        "org-matchless-grace"
+      ],
+      "costumes": [
+        "New Year's Visit"
+      ],
+      "tier": "B"
+    },
+    {
+      "id": "case-levia",
+      "slug": "levia",
+      "name": "Levia",
+      "rarity": "SSR",
+      "faction": "Augustine Empire",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Rage Recovery · Silent, Control, Priority Target",
+      "exclusive_arm": {
+        "name": "Listener's Lantern",
+        "rarity": "SSR",
+        "skill_name": "Bathed in Radiance",
+        "skill_effect": "Levia ignites the light. When casting a skill, she has a 20% chance to restore 2 Rage for 2 random allies. Each time she casts a skill, her chance of restoring Rage increases by…",
+        "prototype_name": "Prototype Listener's Lantern"
+      },
+      "bond_partners": [
+        "Vivi",
+        "Audrey",
+        "Beam",
+        "Niz",
+        "Taisei"
+      ],
+      "leisure_group_ids": [
+        "org-lord-of-shadows",
+        "org-heavenly-kingdom"
+      ],
+      "costumes": [
+        "Striking Grace",
+        "Captivating Melody"
+      ],
+      "tier": "A"
+    },
+    {
+      "id": "case-lilith",
+      "slug": "lilith",
+      "name": "Lilith",
+      "rarity": "SSR",
+      "faction": "Augustine Empire",
+      "role": "Khống chế / Debuff",
+      "class_en": "Control",
+      "combat_tag": "AoE Control · Priority Target, Silent, Control",
+      "exclusive_arm": {
+        "name": "Kiss of Death",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "As beautiful as a dream-like bliss is, the harsh reality is equally cruel. The kiss of death that Lilith prepares for her enemies will cut through all their defenses, leaving a…",
+        "prototype_name": "Prototype Kiss of Death"
+      },
+      "bond_partners": [
+        "Guinevere",
+        "Baphomet",
+        "Levia",
+        "Cera",
+        "Vivi"
+      ],
+      "leisure_group_ids": [
+        "org-project-wonder"
+      ],
+      "costumes": [
+        "Dazzling Nightfall",
+        "Pure-White Vow",
+        "Sexy Sweetheart"
+      ],
+      "tier": "S"
+    },
+    {
+      "id": "case-lindell",
+      "slug": "lindell",
+      "name": "Lindell",
+      "rarity": "SSR",
+      "faction": "Bifrost Industries",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Growth and Evolution · Control, Debuff",
+      "exclusive_arm": {
+        "name": "Tidal Wheels",
+        "rarity": "SSR",
+        "skill_name": "All-Encompassing",
+        "skill_effect": "Lindell heals herself by 30% of the DMG caused through normal attacks. At the beginning of the battle, increases Lindell's Hit Rate by 30% for the entire battle.",
+        "prototype_name": "Prototype Tidal Wheels"
+      },
+      "bond_partners": [
+        "Yora",
+        "Yulia",
+        "Raeon",
+        "Chiraha",
+        "Niz"
+      ],
+      "leisure_group_ids": [
+        "org-bifrost-defense-department"
+      ],
+      "costumes": [
+        "Silken Opal"
+      ],
+      "tier": "A"
+    },
+    {
+      "id": "case-ludmera",
+      "slug": "ludmera",
+      "name": "Ludmera",
+      "rarity": "SSR",
+      "faction": "Bifrost Industries",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Back Row Assassin · Continuous DMG, final kill",
+      "exclusive_arm": {
+        "name": "Anti-Material Rifle",
+        "rarity": "SSR",
+        "skill_name": "Heavy Weapons",
+        "skill_effect": "Whenever a Case's [Bio-Chip] levels up, the Case and nearby allies permanently gain 10% DMG Bonus, Attack, and Defense. Up to 10 stacks can be obtained. Additionally, the Case…",
+        "prototype_name": "Prototype A-M Rifle"
+      },
+      "bond_partners": [
+        "Lyra",
+        "Hera",
+        "Mori",
+        "Aiken",
+        "Vedfolnir"
+      ],
+      "leisure_group_ids": [
+        "org-arctic-territory"
+      ],
+      "costumes": [
+        "To the Brim",
+        "Serene Nocturne"
+      ]
+    },
+    {
+      "id": "case-lumin",
+      "slug": "lumin",
+      "name": "Lumin",
+      "rarity": "SSR",
+      "faction": "Eastrise",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "Offensive Defense · Silent, Control",
+      "exclusive_arm": {
+        "name": "Crane Quill",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "A floating armor piece customized for Lumin by Brown, with dance and music modules installed. Its exquisite and magnificent design has made Lumin's performance second to none in…",
+        "prototype_name": "Prototype Crane Quill"
+      },
+      "bond_partners": [
+        "Chiraha",
+        "Stara",
+        "Nile",
+        "Fenriru",
+        "Kuri"
+      ],
+      "leisure_group_ids": [
+        "org-matchless-grace"
+      ],
+      "costumes": [
+        "Cheerful Vigor"
+      ],
+      "tier": "A"
+    },
+    {
+      "id": "case-lyra",
+      "slug": "lyra",
+      "name": "Lyra",
+      "rarity": "SSR",
+      "faction": "Augustine Empire",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Support Debuff · Silent, Control, Priority Target",
+      "exclusive_arm": {
+        "name": "Dark Omen",
+        "rarity": "SSR",
+        "skill_name": "Plague of Darkness",
+        "skill_effect": "When releasing a Skill, it inflicts additional Physical DMG equivalent to 800% Attack on the target of disaster. It also absorbs 1 point of Rage from each of All Enemies.",
+        "prototype_name": "Prototype Dark Omen"
+      },
+      "bond_partners": [
+        "Cera",
+        "Lindell",
+        "Mordred",
+        "Camelia",
+        "Caroline"
+      ],
+      "leisure_group_ids": [
+        "org-campbell-family"
+      ],
+      "costumes": [
+        "Courtyard Break"
+      ],
+      "tier": "S"
+    },
+    {
+      "id": "case-mochizuki-mitsuha",
+      "slug": "mochizuki-mitsuha",
+      "name": "Mochizuki Mitsuha",
+      "rarity": "SSR",
+      "faction": "Eastrise",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Slice and Kill · Debuff Clearing, Priority Target",
+      "exclusive_arm": {
+        "name": "Blood Sickle",
+        "rarity": "SSR",
+        "skill_name": "Blood Leech",
+        "skill_effect": "When Mitsuha takes action, she recovers 20% Max HP and Shield. Also clears 4 debuff(s) from Mitsuha and allies in the same column. She also gains a 20% Active Attack boost for 2…",
+        "prototype_name": "Prototype Blood Sickle"
+      },
+      "bond_partners": [
+        "Gangleri",
+        "Brown",
+        "Chiraha",
+        "Kyubey",
+        "Ring"
+      ],
+      "leisure_group_ids": [
+        "org-demigod-of-science"
+      ],
+      "costumes": [
+        "Sleeping In"
+      ]
+    },
+    {
+      "id": "case-mordred",
+      "slug": "mordred",
+      "name": "Mordred",
+      "rarity": "SSR",
+      "faction": "Augustine Empire",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Defensive Counterattack · Silent, Control",
+      "exclusive_arm": {
+        "name": "Wailing",
+        "rarity": "SSR",
+        "skill_name": "Wailing",
+        "skill_effect": "Mordred increases her damage against targets under [Dragon's Breath] by 30%. At the start of battle, increases Mordred's DMG Bonus by 30% for the entire battle.",
+        "prototype_name": "Prototype Wailing"
+      },
+      "bond_partners": [
+        "Rie",
+        "Audrey",
+        "Guinevere",
+        "Camelia",
+        "Vivi"
+      ],
+      "leisure_group_ids": [
+        "org-campbell-family"
+      ],
+      "costumes": [
+        "Midnight Tipple",
+        "Extreme Evil"
+      ],
+      "tier": "S"
+    },
+    {
+      "id": "case-mori",
+      "slug": "mori",
+      "name": "Mori",
+      "rarity": "SSR",
+      "faction": "Bifrost Industries",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Burst DPS · Priority Target, Debuff, Weakening",
+      "exclusive_arm": {
+        "name": "Meteorite",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "An imitation spear of Brionac. It is able to lock on and kill the target at a high speed. Mori has to wear combat clothing made with special materials to prevent getting grazed…",
+        "prototype_name": "Prototype Meteorite"
+      },
+      "bond_partners": [
+        "Taweret",
+        "Deena",
+        "Beam",
+        "Niz"
+      ],
+      "leisure_group_ids": [
+        "org-icefield-howl"
+      ],
+      "costumes": [
+        "Foreign Pearl",
+        "Dream of a Garden Stroll"
+      ],
+      "tier": "A"
+    },
+    {
+      "id": "case-nephthys",
+      "slug": "nephthys",
+      "name": "Nephthys",
+      "rarity": "SSR",
+      "faction": "Nebu Alliance",
+      "role": "Hồi phục / Khiên",
+      "class_en": "Healing",
+      "combat_tag": "Group Healing · Purify, Burn, Priority Target",
+      "exclusive_arm": {
+        "name": "Warden",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "The chariot weapon made by Wadjet for the disabled Nephthys. Nephthys can use it in place of her legs. Warden is also a tool used to control Nephthys and prevent her from…"
+      },
+      "bond_partners": [
+        "Rikin",
+        "Kurain",
+        "Wadjet",
+        "Raeon",
+        "Gryph",
+        "Regina"
+      ],
+      "leisure_group_ids": [
+        "org-rebel-tribes"
+      ],
+      "costumes": [
+        "Parade"
+      ],
+      "tier": "A"
+    },
+    {
+      "id": "case-nightingale",
+      "slug": "nightingale",
+      "name": "Nightingale",
+      "rarity": "SSR",
+      "faction": "Augustine Empire",
+      "role": "Khống chế / Debuff",
+      "class_en": "Control",
+      "combat_tag": "AoE Control · Rage Reduction",
+      "exclusive_arm": {
+        "name": "Angel of Judgement",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "The Vibration Arms of the former Grand Inquisitor, Nightingale, which is able to amplify the efficiency of her magical chanting."
+      },
+      "bond_partners": [
+        "Baphomet",
+        "Set",
+        "Vivi",
+        "Wadjet"
+      ],
+      "leisure_group_ids": [
+        "org-god-eaters-leadership"
+      ],
+      "costumes": [
+        "Incident in Class",
+        "Sacred Sonata"
+      ],
+      "tier": "B"
+    },
+    {
+      "id": "case-nile",
+      "slug": "nile",
+      "name": "Nile",
+      "rarity": "SSR",
+      "faction": "Nebu Alliance",
+      "role": "Sát thương đốt / DoT",
+      "class_en": "DPS",
+      "combat_tag": "Unyielding Will · Control, Debuff, Priority Target",
+      "exclusive_arm": {
+        "name": "Flowbreaker",
+        "rarity": "SSR",
+        "skill_name": "Sweet Dream",
+        "skill_effect": "After taking action for the first time each round, increases Hit Rate and Attack bonuses by 10%. Can be stacked up to 3 times and lasts for the whole battle. At the start of the…",
+        "prototype_name": "Prototype Flowbreaker"
+      },
+      "bond_partners": [
+        "Taisei",
+        "Horus",
+        "Garula",
+        "Set",
+        "Nephthys"
+      ],
+      "leisure_group_ids": [
+        "org-new-scepter"
+      ],
+      "costumes": [
+        "Trippy Fascination",
+        "Love Struck"
+      ],
+      "tier": "A"
+    },
+    {
+      "id": "case-niz",
+      "slug": "niz",
+      "name": "Niz",
+      "rarity": "SSR",
+      "faction": "Bifrost Industries",
+      "role": "Khống chế / Debuff",
+      "class_en": "Control",
+      "combat_tag": "AoE Control · Silent, Control",
+      "exclusive_arm": {
+        "name": "Dragon's Tooth",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "Vibration Arms made from the teeth of the Black Dragon. The wind produced from its strikes is cold like the breath of the dragon."
+      },
+      "bond_partners": [
+        "Taweret",
+        "Yulia",
+        "Mori",
+        "Deena",
+        "Beam"
+      ],
+      "leisure_group_ids": [
+        "org-icefield-howl"
+      ],
+      "costumes": [
+        "No Flirting",
+        "Student Queen"
+      ],
+      "tier": "A"
+    },
+    {
+      "id": "case-note",
+      "slug": "note",
+      "name": "Nott",
+      "rarity": "SSR",
+      "faction": "Bifrost Industries",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Freeze Control · Control released, continuous damage",
+      "exclusive_arm": {
+        "name": "Wintry Wonder",
+        "rarity": "SSR",
+        "skill_name": "Crisp Snowflakes",
+        "skill_effect": "Nott ventures out with Wintry Wonder, calming the customers along the way. Each time an ally gains a Shield, they receive a 10% DMG Reduction boost and a Barrier equal to 10% of…",
+        "prototype_name": "Prototype Wintry Wonder"
+      },
+      "bond_partners": [
+        "Rie",
+        "Vedfolnir",
+        "Vera",
+        "Deena",
+        "Hera"
+      ],
+      "leisure_group_ids": [
+        "org-dark-road"
+      ],
+      "costumes": [
+        "Rabbit Guide"
+      ]
+    },
+    {
+      "id": "case-nue",
+      "slug": "nue",
+      "name": "Nue",
+      "rarity": "SSR",
+      "faction": "Eastrise",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Weakening Restrictions · Restricted actions, Priority Target",
+      "exclusive_arm": {
+        "name": "Unforgiving Blade",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "Those who violate the law will be punished without mercy.",
+        "prototype_name": "Prototype Unforgiving Blade"
+      },
+      "bond_partners": [
+        "Nyla",
+        "Akira",
+        "Kiki",
+        "Shiyu",
+        "Chiraha"
+      ],
+      "leisure_group_ids": [
+        "org-imperial-claw"
+      ],
+      "costumes": [
+        "Exalted Elegance"
+      ],
+      "tier": "A"
+    },
+    {
+      "id": "case-nyla",
+      "slug": "nyla",
+      "name": "Nyla",
+      "rarity": "SSR",
+      "faction": "Augustine Empire",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "DPS · Priority Target, Debuff, Weakening",
+      "exclusive_arm": {
+        "name": "VS Sniper Rifle",
+        "rarity": "SSR",
+        "skill_name": "Hunt of Heart",
+        "skill_effect": "Nyla activates [Breath Control] and stays in this state until she fires 3 sniping shot(s). At the start of battle, increases Nyla's Attack by 30% for the whole battle. [Breath…",
+        "prototype_name": "Prototype VS"
+      },
+      "bond_partners": [
+        "Ifurito",
+        "Mori",
+        "Levia",
+        "Baphomet",
+        "Audrey"
+      ],
+      "leisure_group_ids": [
+        "org-trendy"
+      ],
+      "costumes": [
+        "Private Sunbath",
+        "Untouchable Flower",
+        "Oath of Grace"
+      ],
+      "tier": "C"
+    },
+    {
+      "id": "case-pan-pan",
+      "slug": "pan-pan",
+      "name": "Pan Pan",
+      "rarity": "SSR",
+      "faction": "Eastrise",
+      "role": "Hồi phục / Khiên",
+      "class_en": "Healing",
+      "combat_tag": "AoE Shield · Silent, Control, Priority Target",
+      "exclusive_arm": {
+        "name": "Tall Bamboo",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "Nobody knows why Pan Pan's research used so much bamboo, to the point of making a Vibration Arms to cut bamboo. Rumor has spread from the palace that Pan Pan worked day and night…"
+      },
+      "bond_partners": [
+        "Bastet",
+        "Zawa",
+        "Shiyu",
+        "Horus",
+        "Wadjet"
+      ],
+      "leisure_group_ids": [
+        "org-academic-supremacy"
+      ],
+      "costumes": [
+        "Grace and Glamour"
+      ],
+      "tier": "S"
+    },
+    {
+      "id": "case-raeon",
+      "slug": "raeon",
+      "name": "Raeon",
+      "rarity": "SSR",
+      "faction": "Eastrise",
+      "role": "Sát thương đốt / DoT",
+      "class_en": "DPS",
+      "combat_tag": "AoE DMG · Purify, Burn, Priority Target",
+      "exclusive_arm": {
+        "name": "Curved Array",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "The vibration spear was created by Mahiru at the time of Raeon's birth, and was also among the first Vibration Arms created by the Joint Council. Curved Array uses the genetic…"
+      },
+      "bond_partners": [
+        "Shiyu",
+        "Firentia",
+        "Nephthys",
+        "Gryph"
+      ],
+      "leisure_group_ids": [
+        "org-eastrise-royalty"
+      ],
+      "costumes": [
+        "Cloud Shadow Boating"
+      ],
+      "tier": "B"
+    },
+    {
+      "id": "case-regina",
+      "slug": "regina",
+      "name": "Regina",
+      "rarity": "SSR",
+      "faction": "Nebu Alliance",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Rage Reduction · Purify, Burn, Priority Target",
+      "exclusive_arm": {
+        "name": "Bliss",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "The divine weapon that Regina found in Wadjet's treasury. It seems to have originally made for a warrior of great strength."
+      },
+      "bond_partners": [
+        "Taweret",
+        "Nephthys",
+        "Stara",
+        "Camelia"
+      ],
+      "leisure_group_ids": [
+        "org-phantom-thieves"
+      ],
+      "costumes": [
+        "Cream Princess"
+      ],
+      "tier": "B"
+    },
+    {
+      "id": "case-rhaina",
+      "slug": "rhaina",
+      "name": "Rhaina",
+      "rarity": "SSR",
+      "faction": "Bifrost Industries",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Crit DPS · Crit Res, Reflects DMG, Priority Target",
+      "exclusive_arm": {
+        "name": "Deep Sea Hunter",
+        "rarity": "SSR",
+        "skill_name": "Blood Fury",
+        "skill_effect": "Sharks are particularly drawn to the injured. After landing a Crit, Rhaina and Cases on the same row gain 4 Rage. Rhaina also gains a Shield equal to 30% Max HP and heals herself…",
+        "prototype_name": "Prototype Deep Sea Hunter"
+      },
+      "bond_partners": [
+        "Ludmera",
+        "Mori",
+        "Lindell",
+        "Yulia"
+      ],
+      "leisure_group_ids": [
+        "org-arctic-territory"
+      ],
+      "costumes": [
+        "Here Comes The Big Sis"
+      ]
+    },
+    {
+      "id": "case-rie",
+      "slug": "rie",
+      "name": "Rie",
+      "rarity": "SSR",
+      "faction": "Augustine Empire",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "Shield Counterattack · Shield Broken, Debuff Weakened",
+      "exclusive_arm": {
+        "name": "Sword of Oath",
+        "rarity": "SSR",
+        "skill_name": "Shelter",
+        "skill_effect": "When Rie has a Shield, the Skill DMG she takes is reduced by 30%. At the start of battle, increases Rie's Armor and Resistance by 30% for the entire battle.",
+        "prototype_name": "Prototype Sword of Oath"
+      },
+      "bond_partners": [
+        "Hera",
+        "Gryph",
+        "Guinevere",
+        "Levia",
+        "Nyla"
+      ],
+      "leisure_group_ids": [
+        "org-secrets-of-heaven"
+      ],
+      "costumes": [
+        "Impeccable Service"
+      ],
+      "tier": "C"
+    },
+    {
+      "id": "case-set",
+      "slug": "set",
+      "name": "Set",
+      "rarity": "SSR",
+      "faction": "Nebu Alliance",
+      "role": "Sát thương đốt / DoT",
+      "class_en": "DPS",
+      "combat_tag": "Continuous DPS · Priority Target, Debuff, Weakening",
+      "exclusive_arm": {
+        "name": "Kingslayer",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "The legendary equipment created by Rasparta through the sacrifice of the legendary god, Set. Rebels sacrificed their lives for the making of the Kingslayer. As such, this sword…"
+      },
+      "bond_partners": [
+        "Nightingale",
+        "Gryph",
+        "Nephthys",
+        "Shiyu"
+      ],
+      "leisure_group_ids": [
+        "org-rebel-tribes"
+      ],
+      "costumes": [
+        "Order Disruptor",
+        "Blindbox Sweetheart"
+      ],
+      "tier": "A"
+    },
+    {
+      "id": "case-shalltear",
+      "slug": "shalltear",
+      "name": "Shalltear",
+      "rarity": "SSR",
+      "faction": "Nebu Alliance",
+      "role": "Hồi phục / Khiên",
+      "class_en": "Healing",
+      "combat_tag": "DPS · Silent, Control, Priority Target",
+      "exclusive_arm": {
+        "name": "Pipette Lance",
+        "rarity": "SSR",
+        "skill_name": "Arm of Blood",
+        "skill_effect": "After touching blood, Shalltear easily loses her sanity and becomes extremely aggressive. When she has less than 4 Rage with [Frenzy] active before making a move, 10% of her…",
+        "prototype_name": "Prototype Pipette Lance"
+      },
+      "bond_partners": [
+        "Albedo",
+        "Camelia",
+        "Gryph",
+        "Vivi",
+        "Wadjet"
+      ],
+      "leisure_group_ids": [],
+      "costumes": [],
+      "tier": "B",
+      "collab_tag": "Overlord"
+    },
+    {
+      "id": "case-shiyu",
+      "slug": "shiyu",
+      "name": "Shiyu",
+      "rarity": "SSR",
+      "faction": "Eastrise",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "Revive · Silent, Control, Purify Burn",
+      "exclusive_arm": {
+        "name": "Mars",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "Mars is a rare phantom beast-type Vibration Arms which can synergize with Shiyu for long-range combat. It is rumored that Shiyu attracted the phoenix while playing the zither at…"
+      },
+      "bond_partners": [
+        "Raeon",
+        "Pan Pan",
+        "Set",
+        "Firentia"
+      ],
+      "leisure_group_ids": [
+        "org-eastrise-royalty"
+      ],
+      "costumes": [
+        "Starry Tranquility",
+        "Candlelight Chats"
+      ],
+      "tier": "B"
+    },
+    {
+      "id": "case-stara",
+      "slug": "stara",
+      "name": "Stara",
+      "rarity": "SSR",
+      "faction": "Eastrise",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "AoE Buff · Priority Target, Debuff, Weakening",
+      "exclusive_arm": {
+        "name": "Alkaid",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "The driving type Vibration Arms created by Eastrise's greatest artisan, Stara, for herself. During Teslovik's parties, Stara always outshines everyone else on the stage while…"
+      },
+      "bond_partners": [
+        "Hemetto",
+        "Zawa",
+        "Nephthys",
+        "Regina",
+        "Set"
+      ],
+      "leisure_group_ids": [
+        "org-teslovik"
+      ],
+      "costumes": [
+        "Year End Celebration"
+      ],
+      "tier": "B"
+    },
+    {
+      "id": "case-taisei",
+      "slug": "taisei",
+      "name": "Taisei",
+      "rarity": "SSR",
+      "faction": "Eastrise",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "Defensive Clone · Control, Debuff",
+      "exclusive_arm": {
+        "name": "Golden Cudgel",
+        "rarity": "SSR",
+        "skill_name": "Uproar in Heaven",
+        "skill_effect": "When [Clones] expire, deals Physical DMG equal to 150% of Taisei's ATK to all enemies one time. At the start of battle, Taisei gains a shield equal to 30% of her Max HP.",
+        "prototype_name": "Prototype Golden Cudgel"
+      },
+      "bond_partners": [
+        "Kiki",
+        "Zawa",
+        "Shiyu",
+        "Firentia",
+        "Nephthys"
+      ],
+      "leisure_group_ids": [
+        "org-fire-beacon"
+      ],
+      "costumes": [
+        "East Wind Rises"
+      ],
+      "tier": "A"
+    },
+    {
+      "id": "case-taweret",
+      "slug": "taweret",
+      "name": "Taweret",
+      "rarity": "SSR",
+      "faction": "Nebu Alliance",
+      "role": "Sát thương đốt / DoT",
+      "class_en": "DPS",
+      "combat_tag": "Continuous Bleed · Priority Target, Debuff, Weakening",
+      "exclusive_arm": {
+        "name": "Champion",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "As the successor of the Obtuse Tribe, Taweret chose to make her own Vibration Arms using modern technology. Champion will become more excited each time it cracks open the enemy's…"
+      },
+      "bond_partners": [
+        "Iori",
+        "Parvati",
+        "Deena",
+        "Niz",
+        "Mori"
+      ],
+      "leisure_group_ids": [
+        "org-warriors"
+      ],
+      "costumes": [
+        "Christmas Delivery"
+      ],
+      "tier": "B"
+    },
+    {
+      "id": "case-toph",
+      "slug": "toph",
+      "name": "Toph",
+      "rarity": "SSR",
+      "faction": "Nebu Alliance",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Armor Break and Control · Restricted actions, Priority Target",
+      "exclusive_arm": {
+        "name": "Comet Cannon",
+        "rarity": "SSR",
+        "skill_name": "Command - Pierce",
+        "skill_effect": "The Comet Cannon is highly intelligent when assisting in the battle. There is a 50% chance to inflict [Armor Break] on the target for 2 rounds when a [Shooting Star] triggers…",
+        "prototype_name": "Prototype Comet Cannon"
+      },
+      "bond_partners": [
+        "Cera",
+        "Zawa",
+        "Vera",
+        "Set",
+        "Nile"
+      ],
+      "leisure_group_ids": [
+        "org-shadows-of-the-throne"
+      ],
+      "costumes": [
+        "Changing Time",
+        "Stream of Purity"
+      ],
+      "tier": "C"
+    },
+    {
+      "id": "case-vedfolnir",
+      "slug": "vedfolnir",
+      "name": "Vedfolnir",
+      "rarity": "SSR",
+      "faction": "Bifrost Industries",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Burst DPS · Restrict Actions, Defensive Counterattack",
+      "exclusive_arm": {
+        "name": "False God Hunter",
+        "rarity": "SSR",
+        "skill_name": "Righteous and Awe-inspiring",
+        "skill_effect": "After defeating the target, Vedfolnir triggers [Pursue]. At the start of battle, increases Vedfolnir's Defense ignoring effect by 30% for the entire battle. [Pursue]: Restores…",
+        "prototype_name": "Prototype False God Hunter"
+      },
+      "bond_partners": [
+        "Mori",
+        "Niz",
+        "Banshee",
+        "Brown",
+        "Fenriru"
+      ],
+      "leisure_group_ids": [
+        "org-dark-road"
+      ],
+      "costumes": [
+        "Arctic Liquor"
+      ],
+      "tier": "S"
+    },
+    {
+      "id": "case-vera",
+      "slug": "vera",
+      "name": "Vera",
+      "rarity": "SSR",
+      "faction": "Nebu Alliance",
+      "role": "Sát thương đốt / DoT",
+      "class_en": "DPS",
+      "combat_tag": "Tear Wound · Silent, Control, Abnormal Clearance",
+      "exclusive_arm": {
+        "name": "Draconic Fury",
+        "rarity": "SSR",
+        "skill_name": "Draconic Fury Corrosion",
+        "skill_effect": "This is the consequence of crossing paths with a giant dragon. Targets inflicted with [Bleed] or [Tear] by Vera receive reduced Healing equal to 1000% of Vera's Attack.",
+        "prototype_name": "Prototype Draconic Fury"
+      },
+      "bond_partners": [
+        "Nile",
+        "Set",
+        "Brown",
+        "Wadjet",
+        "Ifurito"
+      ],
+      "leisure_group_ids": [
+        "org-high-risk-game"
+      ],
+      "costumes": [
+        "Victory Declaration"
+      ],
+      "tier": "C"
+    },
+    {
+      "id": "case-vivi",
+      "slug": "vivi",
+      "name": "Vivi",
+      "rarity": "SSR",
+      "faction": "Augustine Empire",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Group Protection · Silent, Control",
+      "exclusive_arm": {
+        "name": "Scepter of Atonement",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "The custom scepter created by the Empire for the current Holy Mary, Vivi. It is able to cast magic that can manipulate people without consuming mana, but Vivi has always avoided…"
+      },
+      "bond_partners": [
+        "Nightingale",
+        "Audrey",
+        "Camelia",
+        "Beam",
+        "Senko",
+        "Aiken"
+      ],
+      "leisure_group_ids": [
+        "org-old-church-leadership"
+      ],
+      "costumes": [
+        "Test of Courage"
+      ],
+      "tier": "A"
+    },
+    {
+      "id": "case-wadjet",
+      "slug": "wadjet",
+      "name": "Wadjet",
+      "rarity": "SSR",
+      "faction": "Nebu Alliance",
+      "role": "Khống chế / Debuff",
+      "class_en": "Control",
+      "combat_tag": "Transforming Control · Silent, Control, Priority Target",
+      "exclusive_arm": {
+        "name": "Uraeus",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "Wadjet was exiled by her own tribe for being a freak. After following Horus and uniting Nebu, she used her former tribal elders as blood sacrifices for her own Vibration Arms, a…"
+      },
+      "bond_partners": [
+        "Set",
+        "Garula",
+        "Horus",
+        "Pan Pan",
+        "Babs",
+        "Xen"
+      ],
+      "leisure_group_ids": [
+        "org-rasparta"
+      ],
+      "costumes": [
+        "Fatal Temptation"
+      ],
+      "tier": "B"
+    },
+    {
+      "id": "case-winno",
+      "slug": "winno",
+      "name": "Winno",
+      "rarity": "SSR",
+      "faction": "Eastrise",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "AoE Burning · Silent, Control, Abnormal Clearance",
+      "exclusive_arm": {
+        "name": "Celestial Axe",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "Raeon has granted Winno the authority to act at her own discretion. If Winno reveals her Vibration Arms during an arrest operation, it means she will carry out the judgment on…"
+      },
+      "bond_partners": [
+        "Raeon",
+        "Firentia",
+        "Zawa",
+        "Shiyu",
+        "Kiki"
+      ],
+      "leisure_group_ids": [
+        "org-imperial-claw"
+      ],
+      "costumes": [
+        "Skyward Leopard"
+      ]
+    },
+    {
+      "id": "case-yora",
+      "slug": "yora",
+      "name": "Yora",
+      "rarity": "SSR",
+      "faction": "Bifrost Industries",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "DPS · Limit Action, Weaken Debuff",
+      "exclusive_arm": {
+        "name": "Snakelet",
+        "rarity": "SSR",
+        "skill_name": "World Tour",
+        "skill_effect": "None can escape the grasp of the serpent! For every target within the skill range, increases skill DMG by 15%, up to a maximum of 45%.",
+        "prototype_name": "Prototype Snakelet"
+      },
+      "bond_partners": [
+        "Niz",
+        "Lumin",
+        "Nightingale",
+        "Baphomet",
+        "Aiken"
+      ],
+      "leisure_group_ids": [
+        "org-abyss-echoes"
+      ],
+      "costumes": [
+        "Another Round",
+        "Snake Charmer",
+        "Dream of the Crystal Ball"
+      ],
+      "tier": "B"
+    },
+    {
+      "id": "case-yulia",
+      "slug": "yulia",
+      "name": "Yulia",
+      "rarity": "SSR",
+      "faction": "Bifrost Industries",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "DMG Absorption · Remove Control, Kill Last",
+      "exclusive_arm": {
+        "name": "Vodka",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "Yulia named her favorite gun after her favorite alcoholic beverage, vodka. Vodka followed Yulia through life and death situations in the Don River Valley. It is said that the…"
+      },
+      "bond_partners": [
+        "Snezhana",
+        "Fenriru",
+        "Audrey",
+        "Aiken"
+      ],
+      "leisure_group_ids": [
+        "org-icefield-howl"
+      ],
+      "costumes": [
+        "Jealousy"
+      ],
+      "tier": "A"
+    },
+    {
+      "id": "case-zawa",
+      "slug": "zawa",
+      "name": "Zawa",
+      "rarity": "SSR",
+      "faction": "Eastrise",
+      "role": "Khống chế / Debuff",
+      "class_en": "Control",
+      "combat_tag": "Blind Control · Silent, Control, Priority Target",
+      "exclusive_arm": {
+        "name": "Deer's Cry",
+        "rarity": "SSR",
+        "skill_name": "",
+        "skill_effect": "One of the few ancient Vibration Arms. Multiple sources in the Archive tell of a story about a magical girl who used the Staff of Deer's Cry to perform a miracle. However, nobody…"
+      },
+      "bond_partners": [
+        "Rikin",
+        "Bastet",
+        "Pan Pan",
+        "Stara"
+      ],
+      "leisure_group_ids": [
+        "org-academic-supremacy"
+      ],
+      "costumes": [
+        "All In Grasp"
+      ],
+      "tier": "A"
+    },
+    {
+      "id": "case-zineda",
+      "slug": "zineda",
+      "name": "Zineda",
+      "rarity": "SSR",
+      "faction": "Bifrost Industries",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Revival & Control · Priority Target",
+      "exclusive_arm": {
+        "name": "Light Chain",
+        "rarity": "SSR",
+        "skill_name": "Light Entanglement",
+        "skill_effect": "Each time an enemy is affected by [Fluctuation], Zineda permanently drains 20% Defense from them, stacking up to 3 times. Zineda and allies in the same row also have a 50% chance…",
+        "prototype_name": "Prototype Light Chain"
+      },
+      "bond_partners": [
+        "Sharon",
+        "Taisei",
+        "Niz",
+        "Raeon",
+        "Brown"
+      ],
+      "leisure_group_ids": [
+        "org-demigod-of-science"
+      ],
+      "costumes": [
+        "Crimson Courtyard"
+      ]
+    },
+    {
+      "id": "case-apriel",
+      "slug": "apriel",
+      "name": "Apriel",
+      "rarity": "SR",
+      "faction": "Nebu Alliance",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Debuff Weakening · Debuff Removal, Action Restrictions",
+      "exclusive_arm": {
+        "name": "Phantom Blade Dance",
+        "rarity": "SR",
+        "skill_name": "",
+        "skill_effect": "Apriel's weapon isn't just for pranks. When someone plots against her, they'll see just how sharp the weapon is."
+      },
+      "bond_partners": [
+        "Aurora",
+        "Babs",
+        "Yarena"
+      ],
+      "leisure_group_ids": [],
+      "costumes": []
+    },
+    {
+      "id": "case-aurora",
+      "slug": "aurora",
+      "name": "Aurora",
+      "rarity": "SR",
+      "faction": "Nebu Alliance",
+      "role": "Hồi phục / Khiên",
+      "class_en": "Healing",
+      "combat_tag": "AoE Shield · Silent, Control, Priority Target",
+      "exclusive_arm": {
+        "name": "Prototype Radiance",
+        "rarity": "SR",
+        "skill_name": "",
+        "skill_effect": "Aurora is obsessed with experiments related to potions. In order to convince her to leave the building to carry out missions, Wadjet had to spend a lot of money building her a…"
+      },
+      "bond_partners": [
+        "Katch",
+        "Hemetto",
+        "Xen",
+        "Babs"
+      ],
+      "leisure_group_ids": [
+        "org-phantom-thieves"
+      ],
+      "costumes": [],
+      "tier": "C"
+    },
+    {
+      "id": "case-babs",
+      "slug": "babs",
+      "name": "Babs",
+      "rarity": "SR",
+      "faction": "Nebu Alliance",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "DMG Absorption · Kill Last",
+      "exclusive_arm": {
+        "name": "Lion King",
+        "rarity": "SR",
+        "skill_name": "",
+        "skill_effect": "Babs reached the pinnacle of Nebu's underground boxing using only her bare hands. As a reward for becoming the champion, the competition's sponsor known as the Sentinels Corp…"
+      },
+      "bond_partners": [
+        "Katch",
+        "Wadjet",
+        "Xen",
+        "Aurora"
+      ],
+      "leisure_group_ids": [
+        "org-warriors"
+      ],
+      "costumes": [
+        "Seaside Feast"
+      ],
+      "tier": "C"
+    },
+    {
+      "id": "case-eriri",
+      "slug": "eriri",
+      "name": "Eriri",
+      "rarity": "SR",
+      "faction": "Bifrost Industries",
+      "role": "Hồi phục / Khiên",
+      "class_en": "Healing",
+      "combat_tag": "Group Healing · Silent, Control, Priority Target",
+      "exclusive_arm": {
+        "name": "Girly Spiked Hammer",
+        "rarity": "SR",
+        "skill_name": "",
+        "skill_effect": "The core of the vibration mech, Loki, containing Loki's core combat data. It is also the key to activate Loki. Eriri usually uses it as a handy hammer."
+      },
+      "bond_partners": [
+        "Gura",
+        "Nanook",
+        "Sova",
+        "Snezhana"
+      ],
+      "leisure_group_ids": [
+        "org-nova"
+      ],
+      "costumes": [
+        "Golden Glitter"
+      ],
+      "tier": "C"
+    },
+    {
+      "id": "case-gura",
+      "slug": "gura",
+      "name": "Gura",
+      "rarity": "SR",
+      "faction": "Bifrost Industries",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Rage Control · Priority Target, Debuff, Weakening",
+      "exclusive_arm": {
+        "name": "Frey's Wheat Grain",
+        "rarity": "SR",
+        "skill_name": "",
+        "skill_effect": "Gura stores vibration energy in her poison dart so that she can bring death to her enemies at maximum power when necessary."
+      },
+      "bond_partners": [
+        "Nanook",
+        "Eriri",
+        "Sova"
+      ],
+      "leisure_group_ids": [
+        "org-rasparta"
+      ],
+      "costumes": [
+        "Heartbeat Moment"
+      ],
+      "tier": "C"
+    },
+    {
+      "id": "case-hemetto",
+      "slug": "hemetto",
+      "name": "Hemetto",
+      "rarity": "SR",
+      "faction": "Nebu Alliance",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "AoE Healing Reduction · AoE Shield, Priority Target",
+      "exclusive_arm": {
+        "name": "Nut",
+        "rarity": "SR",
+        "skill_name": "",
+        "skill_effect": "Created by Wadjet and Hemetto, this Echo Crystal allows them to share their vision during vibration. The casinos of Nebu changed the rules twice for Hemetto. The first is to ban…"
+      },
+      "bond_partners": [
+        "Sil",
+        "Rikin",
+        "Kurain"
+      ],
+      "leisure_group_ids": [
+        "org-rebel-tribes"
+      ],
+      "costumes": [
+        "Whispers of Fate"
+      ],
+      "tier": "C"
+    },
+    {
+      "id": "case-iori",
+      "slug": "iori",
+      "name": "Iori",
+      "rarity": "SR",
+      "faction": "Augustine Empire",
+      "role": "Hồi phục / Khiên",
+      "class_en": "Healing",
+      "combat_tag": "Support · Priority Target",
+      "exclusive_arm": {
+        "name": "Daedalus",
+        "rarity": "SR",
+        "skill_name": "",
+        "skill_effect": "Highly gifted, Iori does not want to become a killing machine for the Church, so she chose the shield as her Vibration Arms."
+      },
+      "bond_partners": [
+        "Senko",
+        "Parvati",
+        "Taweret"
+      ],
+      "leisure_group_ids": [
+        "org-civil-stars"
+      ],
+      "costumes": [],
+      "tier": "C"
+    },
+    {
+      "id": "case-katch",
+      "slug": "katch",
+      "name": "Katch",
+      "rarity": "SR",
+      "faction": "Eastrise",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "AoE Debuff · Priority Target, Silent, Control",
+      "exclusive_arm": {
+        "name": "Strand",
+        "rarity": "SR",
+        "skill_name": "",
+        "skill_effect": "As Vibration Arms of the leader of the secret troops, Strand can hide the trails of Katch, and can also be used as wings to help Katch with aerial reconnaissance."
+      },
+      "bond_partners": [
+        "Babs",
+        "Aurora",
+        "Snezhana"
+      ],
+      "leisure_group_ids": [
+        "org-eastrise-legal-department"
+      ],
+      "costumes": [
+        "Red Crane Cloak"
+      ],
+      "tier": "C"
+    },
+    {
+      "id": "case-kurain",
+      "slug": "kurain",
+      "name": "Kurain",
+      "rarity": "SR",
+      "faction": "Augustine Empire",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Counter to High Attack · Silent, Control, Priority Target",
+      "exclusive_arm": {
+        "name": "Prism",
+        "rarity": "SR",
+        "skill_name": "",
+        "skill_effect": "Kurain stumbled upon a complete ice crystal chimera during a secret mission at the Cold Lake. Fascinated by its natural prism shape, Kurain casually attached a handle to it and…"
+      },
+      "bond_partners": [
+        "Nephthys",
+        "Hemetto",
+        "Rikin",
+        "Sil"
+      ],
+      "leisure_group_ids": [
+        "org-god-eaters-leadership"
+      ],
+      "costumes": [
+        "Tales from the Dark"
+      ],
+      "tier": "C"
+    },
+    {
+      "id": "case-nanook",
+      "slug": "nanook",
+      "name": "Nanook",
+      "rarity": "SR",
+      "faction": "Bifrost Industries",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "AoE Shield · Silent, Control, Priority Target",
+      "exclusive_arm": {
+        "name": "Sled",
+        "rarity": "SR",
+        "skill_name": "",
+        "skill_effect": "Nanook's sword in the army. It can also act as a ski. In Bifrost's blitzkrieg against Eastrise, Nanook and Yulia often caught Eastrise off guard in the snowy mountains thanks to…"
+      },
+      "bond_partners": [
+        "Snezhana",
+        "Gura",
+        "Sova",
+        "Eriri"
+      ],
+      "leisure_group_ids": [],
+      "costumes": [
+        "Ready to Swim"
+      ],
+      "tier": "C"
+    },
+    {
+      "id": "case-panther",
+      "slug": "panther",
+      "name": "Panther",
+      "rarity": "SR",
+      "faction": "Bifrost Industries",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Offense & Defense · Debuff, Weakening, Healing, Support",
+      "exclusive_arm": {
+        "name": "Hand of Midas",
+        "rarity": "SR",
+        "skill_name": "",
+        "skill_effect": "Panther's economic acumen has reached its peak. The Hand of Midas acts as a complement to her speed of settling accounts."
+      },
+      "bond_partners": [
+        "Sasha",
+        "Niz",
+        "Camelia"
+      ],
+      "leisure_group_ids": [
+        "org-poor-and-rich"
+      ],
+      "costumes": [
+        "Snow Leopard Speed Skating"
+      ],
+      "tier": "C"
+    },
+    {
+      "id": "case-parvati",
+      "slug": "parvati",
+      "name": "Parvati",
+      "rarity": "SR",
+      "faction": "Augustine Empire",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Single Unit Control · Priority Target, Silent, Control",
+      "exclusive_arm": {
+        "name": "Cat Claws",
+        "rarity": "SR",
+        "skill_name": "",
+        "skill_effect": "In order to not damage her manicure, Parvati chose the Cat Claws as her Vibration Arms."
+      },
+      "bond_partners": [
+        "Camelia",
+        "Taweret",
+        "Yanling",
+        "Senko"
+      ],
+      "leisure_group_ids": [
+        "org-civil-stars"
+      ],
+      "costumes": [],
+      "tier": "C"
+    },
+    {
+      "id": "case-rikin",
+      "slug": "rikin",
+      "name": "Rikin",
+      "rarity": "SR",
+      "faction": "Eastrise",
+      "role": "Hồi phục / Khiên",
+      "class_en": "Healing",
+      "combat_tag": "Continuous Healing · Silent, Control, Priority Target",
+      "exclusive_arm": {
+        "name": "First Bloom",
+        "rarity": "SR",
+        "skill_name": "",
+        "skill_effect": "First Bloom has the power to manipulate water flow. However, for Rikin, who is addicted to research, First Bloom's greatest use is to act as a dehumidifier for the Archive."
+      },
+      "bond_partners": [
+        "Nephthys",
+        "Hemetto",
+        "Sil",
+        "Kurain"
+      ],
+      "leisure_group_ids": [
+        "org-academic-supremacy"
+      ],
+      "costumes": [
+        "Sea of Knowledge"
+      ],
+      "tier": "C"
+    },
+    {
+      "id": "case-senko",
+      "slug": "senko",
+      "name": "Senko",
+      "rarity": "SR",
+      "faction": "Augustine Empire",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "Offense & Defense · Debuff, Weakening, Healing, Support",
+      "exclusive_arm": {
+        "name": "Rainbow",
+        "rarity": "SR",
+        "skill_name": "",
+        "skill_effect": "Vibration Arms created using Rasparta's latest technology. It can make use of special Echo Crystals to scatter vibration energy to create sword illusions."
+      },
+      "bond_partners": [
+        "Iori",
+        "Snezhana",
+        "Parvati",
+        "Yanling"
+      ],
+      "leisure_group_ids": [
+        "org-rasparta",
+        "org-old-church-leadership",
+        "org-lord-of-shadows"
+      ],
+      "costumes": [
+        "Moment of Neglect"
+      ],
+      "tier": "C"
+    },
+    {
+      "id": "case-sil",
+      "slug": "sil",
+      "name": "Sil",
+      "rarity": "SR",
+      "faction": "Eastrise",
+      "role": "Sát thương đốt / DoT",
+      "class_en": "DPS",
+      "combat_tag": "AoE Burning · Purify, Burn, Priority Target",
+      "exclusive_arm": {
+        "name": "Red Lotus",
+        "rarity": "SR",
+        "skill_name": "",
+        "skill_effect": "Sil's sword art is able to ignite fire out of thin air. The scientists of Eastrise studied this powerful ability and applied it to the designs of other Vibration Arms."
+      },
+      "bond_partners": [
+        "Babs",
+        "Snezhana",
+        "Kurain",
+        "Rikin"
+      ],
+      "leisure_group_ids": [
+        "org-luminary-guard"
+      ],
+      "costumes": [],
+      "tier": "C"
+    },
+    {
+      "id": "case-snezhana",
+      "slug": "snezhana",
+      "name": "Snezhana",
+      "rarity": "SR",
+      "faction": "Bifrost Industries",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "DPS · Priority Target, Debuff, Weakening",
+      "exclusive_arm": {
+        "name": "Evil God Cannon",
+        "rarity": "SR",
+        "skill_name": "",
+        "skill_effect": "The main body of the vibration mech, Loki. It is normally used as Snezhana's car and will transform into its complete form upon inserting the key."
+      },
+      "bond_partners": [
+        "Nanook",
+        "Fenriru",
+        "Sova",
+        "Eriri"
+      ],
+      "leisure_group_ids": [
+        "org-nova"
+      ],
+      "costumes": [
+        "Menacing Invite",
+        "Thumping Heart"
+      ],
+      "tier": "C"
+    },
+    {
+      "id": "case-sova",
+      "slug": "sova",
+      "name": "Sova",
+      "rarity": "SR",
+      "faction": "Bifrost Industries",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "DPS · Priority Target, Debuff, Weakening",
+      "exclusive_arm": {
+        "name": "Cyclops' Eye",
+        "rarity": "SR",
+        "skill_name": "",
+        "skill_effect": "Snezhana's tactical bow capable of detecting and targeting multiple enemies. It is also the detector of the vibration mech, Loki."
+      },
+      "bond_partners": [
+        "Gura",
+        "Fenriru",
+        "Snezhana",
+        "Eriri"
+      ],
+      "leisure_group_ids": [
+        "org-nova"
+      ],
+      "costumes": [
+        "Spring Returns",
+        "Midsummer Bird",
+        "Pure White Devotion"
+      ],
+      "tier": "C"
+    },
+    {
+      "id": "case-xen",
+      "slug": "xen",
+      "name": "Xen",
+      "rarity": "SR",
+      "faction": "Eastrise",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "DPS · Priority Target, Debuff, Weakening",
+      "exclusive_arm": {
+        "name": "Cloud Hand",
+        "rarity": "SR",
+        "skill_name": "",
+        "skill_effect": "Cloud Hand makes use of the exoskeleton technology from Eastrise, but its two daggers are arms belonging to Bifrost."
+      },
+      "bond_partners": [
+        "Wadjet",
+        "Yanling",
+        "Aurora",
+        "Babs"
+      ],
+      "leisure_group_ids": [],
+      "costumes": [
+        "New Year Party"
+      ],
+      "tier": "C"
+    },
+    {
+      "id": "case-yanling",
+      "slug": "yanling",
+      "name": "Yanling",
+      "rarity": "SR",
+      "faction": "Eastrise",
+      "role": "Sát thương đốt / DoT",
+      "class_en": "DPS",
+      "combat_tag": "Back Row Burn · Priority Target, Debuff, Weakening",
+      "exclusive_arm": {
+        "name": "God of Smoke",
+        "rarity": "SR",
+        "skill_name": "",
+        "skill_effect": "Whenever she smokes, Yanling is reminded of a certain Bifrost freak she once encountered on the battlefield and was fascinated by the firepower displayed. Deep down, she feels…"
+      },
+      "bond_partners": [
+        "Xen",
+        "Iori",
+        "Parvati",
+        "Senko"
+      ],
+      "leisure_group_ids": [
+        "org-core-prominence",
+        "org-fire-beacon"
+      ],
+      "costumes": [
+        "Blissful Happiness"
+      ],
+      "tier": "C"
+    },
+    {
+      "id": "case-yarena",
+      "slug": "yarena",
+      "name": "Yarena",
+      "rarity": "SR",
+      "faction": "Nebu Alliance",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "AoE Debuff · Priority Target, Silent, Control",
+      "exclusive_arm": {
+        "name": "Playboy",
+        "rarity": "SR",
+        "skill_name": "",
+        "skill_effect": "The rich and mighty of Nebu are obsessed with the mysterious dance of Yarena and cannot help but offer their hearts to her."
+      },
+      "bond_partners": [
+        "Niko",
+        "Luciferin",
+        "Hemetto"
+      ],
+      "leisure_group_ids": [
+        "org-phantom-thieves"
+      ],
+      "costumes": [],
+      "tier": "C"
+    },
+    {
+      "id": "case-anina",
+      "slug": "anina",
+      "name": "Anina",
+      "rarity": "R",
+      "faction": "Eastrise",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "DPS · Priority Target",
+      "exclusive_arm": {
+        "name": "White Dew",
+        "rarity": "R",
+        "skill_name": "",
+        "skill_effect": "Able to cast ice magic, White Dew is best used while wearing thick clothes."
+      },
+      "bond_partners": [
+        "Raven",
+        "Shiyu"
+      ],
+      "leisure_group_ids": [
+        "org-luminary-guard"
+      ],
+      "costumes": [],
+      "tier": "D"
+    },
+    {
+      "id": "case-cayenne",
+      "slug": "cayenne",
+      "name": "Cayenne",
+      "rarity": "R",
+      "faction": "Augustine Empire",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "DPS · Priority Target",
+      "exclusive_arm": {
+        "name": "Bottle Opener",
+        "rarity": "R",
+        "skill_name": "",
+        "skill_effect": "Vibration Arms belonging to the God Eaters' agent, Cayenne, which can shrink to the size of a small hat."
+      },
+      "bond_partners": [
+        "Parvati",
+        "Koyama Dosen"
+      ],
+      "leisure_group_ids": [],
+      "costumes": [],
+      "tier": "C"
+    },
+    {
+      "id": "case-koyama-dosen",
+      "slug": "koyama-dosen",
+      "name": "Koyama Dosen",
+      "rarity": "R",
+      "faction": "Eastrise",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "DPS · Priority Target",
+      "exclusive_arm": {
+        "name": "Dragonfly",
+        "rarity": "R",
+        "skill_name": "",
+        "skill_effect": "Koyama Dosen demands that her customers spin along with her artifact when casting a spell. However, Koyama Dosen's magic often fails, causing the customer's wallet to vanish."
+      },
+      "bond_partners": [
+        "Cayenne",
+        "Xen"
+      ],
+      "leisure_group_ids": [
+        "org-fire-beacon"
+      ],
+      "costumes": [],
+      "tier": "D"
+    },
+    {
+      "id": "case-luca",
+      "slug": "luca",
+      "name": "Luca",
+      "rarity": "R",
+      "faction": "Eastrise",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "DPS · Priority Target",
+      "exclusive_arm": {
+        "name": "Alrai",
+        "rarity": "R",
+        "skill_name": "",
+        "skill_effect": "A thunder weapon that imitates Raeon's Curved Array. Luca hopes that she too can become a bigshot in Eastrise."
+      },
+      "bond_partners": [
+        "Yarena",
+        "Yanling"
+      ],
+      "leisure_group_ids": [],
+      "costumes": [],
+      "tier": "D"
+    },
+    {
+      "id": "case-luciferin",
+      "slug": "luciferin",
+      "name": "Luciferin",
+      "rarity": "R",
+      "faction": "Nebu Alliance",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "DPS · Priority Target",
+      "exclusive_arm": {
+        "name": "Shimmer",
+        "rarity": "R",
+        "skill_name": "",
+        "skill_effect": "Vibration Arms that make use of light to stimulate vibration. Needs to be filled with a special fluorescent solution created by Luciferin when used at night."
+      },
+      "bond_partners": [
+        "Niko",
+        "Nightingale"
+      ],
+      "leisure_group_ids": [
+        "org-new-scepter"
+      ],
+      "costumes": [],
+      "tier": "D"
+    },
+    {
+      "id": "case-niko",
+      "slug": "niko",
+      "name": "Niko",
+      "rarity": "R",
+      "faction": "Nebu Alliance",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "DPS · Priority Target",
+      "exclusive_arm": {
+        "name": "Desert Hunter",
+        "rarity": "R",
+        "skill_name": "",
+        "skill_effect": "A recurve bow forged by Teslovik using living metal that can withstand high temperatures, allowing it to store the heat emitted by Niko to fire a powerful shot."
+      },
+      "bond_partners": [
+        "Luciferin",
+        "Yarena"
+      ],
+      "leisure_group_ids": [
+        "org-teslovik"
+      ],
+      "costumes": [],
+      "tier": "D"
+    },
+    {
+      "id": "case-pierrot",
+      "slug": "pierrot",
+      "name": "Pierrot",
+      "rarity": "R",
+      "faction": "Augustine Empire",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "DPS · Priority Target",
+      "exclusive_arm": {
+        "name": "Icarus",
+        "rarity": "R",
+        "skill_name": "",
+        "skill_effect": "As Audrey's staff member in name, Pierrot also received magnificent Vibration Arms from the Victorias. Whenever Audrey has time to sit in the cafeteria, she will always check on…"
+      },
+      "bond_partners": [
+        "Shelly",
+        "Audrey"
+      ],
+      "leisure_group_ids": [
+        "org-civil-stars"
+      ],
+      "costumes": [],
+      "tier": "D"
+    },
+    {
+      "id": "case-qurina",
+      "slug": "qurina",
+      "name": "Qurina",
+      "rarity": "R",
+      "faction": "Bifrost Industries",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "DPS · Priority Target",
+      "exclusive_arm": {
+        "name": "Type-0 Portable Rocket",
+        "rarity": "R",
+        "skill_name": "",
+        "skill_effect": "A rechargeable portable rocket developed by Fenriru. However, only Qurina is able to safely operate it due to the frequent ammunition overload and accidents."
+      },
+      "bond_partners": [
+        "Gura",
+        "Eriri"
+      ],
+      "leisure_group_ids": [
+        "org-dark-road"
+      ],
+      "costumes": [],
+      "tier": "D"
+    },
+    {
+      "id": "case-raven",
+      "slug": "raven",
+      "name": "Raven",
+      "rarity": "R",
+      "faction": "Eastrise",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "DPS · Priority Target",
+      "exclusive_arm": {
+        "name": "Drunken Ink",
+        "rarity": "R",
+        "skill_name": "",
+        "skill_effect": "Raven is responsible for patrolling the skies of the Forbidden City. Drunken Ink can assist Raven in detecting enemies in the shadows and capturing them."
+      },
+      "bond_partners": [
+        "Luca",
+        "Sil"
+      ],
+      "leisure_group_ids": [
+        "org-luminary-guard"
+      ],
+      "costumes": [],
+      "tier": "D"
+    },
+    {
+      "id": "case-sasha",
+      "slug": "sasha",
+      "name": "Sasha",
+      "rarity": "R",
+      "faction": "Bifrost Industries",
+      "role": "Đỡ đòn / Tank",
+      "class_en": "Tank",
+      "combat_tag": "DPS · Priority Target",
+      "exclusive_arm": {
+        "name": "Northern Cross",
+        "rarity": "R",
+        "skill_name": "",
+        "skill_effect": "A standard weapon created by Bifrost for the extreme cold in the northern frontlines so Sasha can carry out secret missions in the ice and snow."
+      },
+      "bond_partners": [
+        "Gura",
+        "Panther"
+      ],
+      "leisure_group_ids": [
+        "org-poor-and-rich"
+      ],
+      "costumes": [],
+      "tier": "D"
+    },
+    {
+      "id": "case-shelly",
+      "slug": "shelly",
+      "name": "Shelly",
+      "rarity": "R",
+      "faction": "Augustine Empire",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "DPS · Priority Target",
+      "exclusive_arm": {
+        "name": "Gloves of Justice",
+        "rarity": "R",
+        "skill_name": "",
+        "skill_effect": "Heavy boxing gloves created by Teslovik based on Shelly's demands. Shelly believes that the day she masters the gloves is the day she will be qualified to be in her sister's team."
+      },
+      "bond_partners": [
+        "Fenriru",
+        "Sova",
+        "Eriri"
+      ],
+      "leisure_group_ids": [
+        "org-teslovik"
+      ],
+      "costumes": [],
+      "tier": "D"
+    },
+    {
+      "id": "case-sui",
+      "slug": "sui",
+      "name": "Sui",
+      "rarity": "R",
+      "faction": "Bifrost Industries",
+      "role": "Hỗ trợ / Hồi nộ",
+      "class_en": "Support",
+      "combat_tag": "Crit Weakening · Priority Target",
+      "exclusive_arm": {
+        "name": "Wind's Chant",
+        "rarity": "R",
+        "skill_name": "",
+        "skill_effect": "The ring of the Wind's Chant is able to transmit the vibration energy of Sui and to ease the listener's mind."
+      },
+      "bond_partners": [
+        "Nanook",
+        "Gura"
+      ],
+      "leisure_group_ids": [],
+      "costumes": [],
+      "tier": "D"
+    },
+    {
+      "id": "case-valiant",
+      "slug": "valiant",
+      "name": "Valiant",
+      "rarity": "R",
+      "faction": "Augustine Empire",
+      "role": "DPS Chủ lực",
+      "class_en": "DPS",
+      "combat_tag": "DPS · Priority Target",
+      "exclusive_arm": {
+        "name": "Hermes",
+        "rarity": "R",
+        "skill_name": "",
+        "skill_effect": "Custom Vibration Arms created by the United Postal Company for its best postal worker, Valiant. It can be used both as a scanner and a binding machine. If you dare to raise a…"
+      },
+      "bond_partners": [
+        "Pierrot",
+        "Zawa"
+      ],
+      "leisure_group_ids": [
+        "org-civil-stars"
+      ],
+      "costumes": [],
+      "tier": "D"
+    }
+  ],
+  "leisure_groups": [
+    {
+      "id": "org-butterfly-and-fire",
+      "name": "Butterfly and Fire",
+      "faction": "Augustine Empire",
+      "description": "A butterfly flutters its wings, and the flames of war ignite the land.",
+      "member_ids": [
+        "case-catherine"
+      ],
+      "member_names": [
+        "Catherine"
+      ]
+    },
+    {
+      "id": "org-campbell-family",
+      "name": "Campbell Family",
+      "faction": "Augustine Empire",
+      "description": "As descendants of the legendary vampires, the Campbell family has tenaciously rooted themselves in the bloodline of Augustine through perseverance and power.",
+      "member_ids": [
+        "case-mordred",
+        "case-camelia",
+        "case-lyra"
+      ],
+      "member_names": [
+        "Mordred",
+        "Camelia",
+        "Lyra"
+      ]
+    },
+    {
+      "id": "org-civil-stars",
+      "name": "Civil Stars",
+      "faction": "Augustine Empire",
+      "description": "The young people of the Empire who do not have any noble background but enjoy high popularity among the civilians. They carry the hope of leading the commoners out of the present…",
+      "member_ids": [
+        "case-parvati",
+        "case-pierrot",
+        "case-valiant",
+        "case-iori"
+      ],
+      "member_names": [
+        "Parvati",
+        "Pierrot",
+        "Valiant",
+        "Iori"
+      ]
+    },
+    {
+      "id": "org-dancer",
+      "name": "Dancer",
+      "faction": "Augustine Empire",
+      "description": "The World May End, but the Stage Remains",
+      "member_ids": [
+        "case-kala",
+        "case-tessica"
+      ],
+      "member_names": [
+        "Kala",
+        "Tessica"
+      ]
+    },
+    {
+      "id": "org-dream-maker",
+      "name": "Dream Maker",
+      "faction": "Augustine Empire",
+      "description": "They lift the veil of illusion on the stage, leading audiences into one dangerous fantasy after another.",
+      "member_ids": [
+        "case-lillian",
+        "case-crimsonfall-caroline"
+      ],
+      "member_names": [
+        "Lillian",
+        "Crimsonfall Caroline"
+      ]
+    },
+    {
+      "id": "org-god-eaters-leadership",
+      "name": "God Eaters Leadership",
+      "faction": "Augustine Empire",
+      "description": "Another religious organization that is hostile to the Church of Augustus. Its core doctrine is ''Drink the divine blood, hold the power of God'' (resolve the secrets left behind…",
+      "member_ids": [
+        "case-gryph",
+        "case-nightingale",
+        "case-kurain"
+      ],
+      "member_names": [
+        "Gryph",
+        "Nightingale",
+        "Kurain"
+      ]
+    },
+    {
+      "id": "org-heavenly-kingdom",
+      "name": "Heavenly Kingdom",
+      "faction": "Augustine Empire",
+      "description": "The pope collects the most expensive crystal and the most dazzling gems to craft a piece of Vibration Arms, hoping the weapon can prove the nobility of Augustus. Yet ironically,…",
+      "member_ids": [
+        "case-ziz",
+        "case-cera",
+        "case-levia"
+      ],
+      "member_names": [
+        "Ziz",
+        "Cera",
+        "Levia"
+      ]
+    },
+    {
+      "id": "org-holy-guard",
+      "name": "Holy Guard",
+      "faction": "Augustine Empire",
+      "description": "With loyal hearts, they uphold the sacred order under the Heavenly Voice.",
+      "member_ids": [
+        "case-alice"
+      ],
+      "member_names": [
+        "Alice"
+      ]
+    },
+    {
+      "id": "org-in-churchs-honor",
+      "name": "In Church's Honor",
+      "faction": "Augustine Empire",
+      "description": "They save the world in the name of the Church, which is why believers are willing to have faith in it. Perhaps what people have always believed in isn't the Church, but them.",
+      "member_ids": [
+        "case-prinny",
+        "case-stheno",
+        "case-holy-lady-vivi"
+      ],
+      "member_names": [
+        "Prinny",
+        "Stheno",
+        "Holy Lady Vivi"
+      ]
+    },
+    {
+      "id": "org-lord-of-shadows",
+      "name": "Lord of Shadows",
+      "faction": "Augustine Empire",
+      "description": "The pope collects the most expensive crystal and the most dazzling gems to craft a piece of Vibration Arms, hoping the weapon can prove the nobility of Augustus. Yet ironically,…",
+      "member_ids": [
+        "case-levia",
+        "case-senko"
+      ],
+      "member_names": [
+        "Levia",
+        "Senko"
+      ]
+    },
+    {
+      "id": "org-noble-blood",
+      "name": "Noble Blood",
+      "faction": "Augustine Empire",
+      "description": "The families have survived from the early days of the founding of the Empire to the present day. They are noble, have unique powers and vast resources at their disposal.…",
+      "member_ids": [
+        "case-audrey",
+        "case-camelia"
+      ],
+      "member_names": [
+        "Audrey",
+        "Camelia"
+      ]
+    },
+    {
+      "id": "org-old-capital-mystery",
+      "name": "Old Capital Mystery",
+      "faction": "Augustine Empire",
+      "description": "Beneath the moon of the Augustine empire, the detective and the phantom thief are about to face off in a fateful showdown!",
+      "member_ids": [
+        "case-mira",
+        "case-charlotte",
+        "case-christie"
+      ],
+      "member_names": [
+        "Mira",
+        "Charlotte",
+        "Christie"
+      ]
+    },
+    {
+      "id": "org-old-church-leadership",
+      "name": "Old Church Leadership",
+      "faction": "Augustine Empire",
+      "description": "The current hierarchy of the Church of Augustus is in charge of all the highest rights of the church in plain sight. Likewise, they are the cornerstone of the stability of the…",
+      "member_ids": [
+        "case-senko",
+        "case-vivi",
+        "case-baphomet",
+        "case-beam"
+      ],
+      "member_names": [
+        "Senko",
+        "Vivi",
+        "Baphomet",
+        "Beam"
+      ]
+    },
+    {
+      "id": "org-project-wonder",
+      "name": "Project Wonder",
+      "faction": "Augustine Empire",
+      "description": "This is the most insane plan hidden within the Empire, even the founders considered it a wild fantasy, and they are the results of this wild fantasy plan.",
+      "member_ids": [
+        "case-lilith",
+        "case-morai",
+        "case-daisy"
+      ],
+      "member_names": [
+        "Lilith",
+        "Morai",
+        "Daisy"
+      ]
+    },
+    {
+      "id": "org-salvation",
+      "name": "Salvation",
+      "faction": "Augustine Empire",
+      "description": "In a world full of devastation, they stitch its wounds in their own way.",
+      "member_ids": [
+        "case-rafaela",
+        "case-jane"
+      ],
+      "member_names": [
+        "Rafaela",
+        "Jane"
+      ]
+    },
+    {
+      "id": "org-secrets-of-heaven",
+      "name": "Secrets of Heaven",
+      "faction": "Augustine Empire",
+      "description": "The Oracles of the Empire have always been on an expedition to uncover the origin of the Heavenly Voice, and the truth itself often serves as a swift blade that shatters the will.",
+      "member_ids": [
+        "case-guinevere",
+        "case-banshee",
+        "case-rie"
+      ],
+      "member_names": [
+        "Guinevere",
+        "Banshee",
+        "Rie"
+      ]
+    },
+    {
+      "id": "org-shattered-light",
+      "name": "Shattered Light",
+      "faction": "Augustine Empire",
+      "description": "They are the wretched survivors from the darkest corners of a cruel lab. They yearn for the light, yet are met with nothing but endless darkness.",
+      "member_ids": [
+        "case-suri",
+        "case-nana",
+        "case-phidelia"
+      ],
+      "member_names": [
+        "Suri",
+        "Nana",
+        "Phidelia"
+      ]
+    },
+    {
+      "id": "org-trails-to-azure",
+      "name": "Trails to Azure",
+      "faction": "Augustine Empire",
+      "description": "Idealists leave dazzling marks in history, no matter where they are.",
+      "member_ids": [
+        "case-renne",
+        "case-rixia-mao",
+        "case-elie-macdowell"
+      ],
+      "member_names": [
+        "Renne",
+        "Rixia Mao",
+        "Elie MacDowell"
+      ]
+    },
+    {
+      "id": "org-trendy",
+      "name": "Trendy",
+      "faction": "Augustine Empire",
+      "description": "The longings for beauty form into waves and tides of passion, relentlessly chasing the trend.",
+      "member_ids": [
+        "case-damonica",
+        "case-dorothy",
+        "case-knox",
+        "case-nyla"
+      ],
+      "member_names": [
+        "Damonica",
+        "Dorothy",
+        "Knox",
+        "Nyla"
+      ]
+    },
+    {
+      "id": "org-two-worlds",
+      "name": "Two Worlds",
+      "faction": "Augustine Empire",
+      "description": "Walking on the edge of light and clinging to purity in the heart of chaos.",
+      "member_ids": [
+        "case-ashiri",
+        "case-marian",
+        "case-jolie"
+      ],
+      "member_names": [
+        "Ashiri",
+        "Marian",
+        "Jolie"
+      ]
+    },
+    {
+      "id": "org-victory-cheers",
+      "name": "Victory Cheers",
+      "faction": "Augustine Empire",
+      "description": "Through music and dance, they share the joy of victory with every member of the audience.",
+      "member_ids": [
+        "case-rorza"
+      ],
+      "member_names": [
+        "Rorza"
+      ]
+    },
+    {
+      "id": "org-abyss-echoes",
+      "name": "Abyss Echoes",
+      "faction": "Bifrost Industries",
+      "description": "As a result of Aiken's research, the Abyss came into existence. Its influence has gone beyond everyone's expectations.",
+      "member_ids": [
+        "case-yora",
+        "case-eton"
+      ],
+      "member_names": [
+        "Yora",
+        "Eton"
+      ]
+    },
+    {
+      "id": "org-arctic-territory",
+      "name": "Arctic Territory",
+      "faction": "Bifrost Industries",
+      "description": "For the girls who have emerged from the bitterly cold lands, no difficulty can bring them down.",
+      "member_ids": [
+        "case-ludmera",
+        "case-lascaux",
+        "case-rhaina"
+      ],
+      "member_names": [
+        "Ludmera",
+        "Lascaux",
+        "Rhaina"
+      ]
+    },
+    {
+      "id": "org-arctic-troops",
+      "name": "Arctic Troops",
+      "faction": "Bifrost Industries",
+      "description": "Members who have survived countless trials to join the Bifrost Elite Troops, each one plays a vital role on the battlefield.",
+      "member_ids": [
+        "case-lydia",
+        "case-natalia",
+        "case-masa"
+      ],
+      "member_names": [
+        "Lydia",
+        "Natalia",
+        "Masa"
+      ]
+    },
+    {
+      "id": "org-bifrost-defense-department",
+      "name": "Bifrost Defense Department",
+      "faction": "Bifrost Industries",
+      "description": "Bifrost's new Minister of Defense, Lindell, has brought a new national defense plan: In order to achieve greater ideals, Bifrost aims to achieve lasting peace.",
+      "member_ids": [
+        "case-lindell",
+        "case-alina"
+      ],
+      "member_names": [
+        "Lindell",
+        "Alina"
+      ]
+    },
+    {
+      "id": "org-dark-road",
+      "name": "Dark Road",
+      "faction": "Bifrost Industries",
+      "description": "Dark Road is an organization that controls the underground power within the sphere of influence of Bifrost Industries. Their members are primarily people who are dissatisfied or…",
+      "member_ids": [
+        "case-vedfolnir",
+        "case-hela",
+        "case-note",
+        "case-qurina"
+      ],
+      "member_names": [
+        "Vedfolnir",
+        "Hera",
+        "Nott",
+        "Qurina"
+      ]
+    },
+    {
+      "id": "org-dark-star",
+      "name": "Dark Star",
+      "faction": "Bifrost Industries",
+      "description": "Carved into the Altar's stone tablet are inscriptions of a strange, undiscovered alien world.",
+      "member_ids": [
+        "case-mel",
+        "case-kokopelli",
+        "case-kleona"
+      ],
+      "member_names": [
+        "Mel",
+        "Kokopelli",
+        "Kleona"
+      ]
+    },
+    {
+      "id": "org-demigod-of-science",
+      "name": "Demigod of Science",
+      "faction": "Bifrost Industries",
+      "description": "In order to combat the demons and monsters invading in the name of deities, humans must ascend themselves through science.",
+      "member_ids": [
+        "case-zineda",
+        "case-mochizuki-mitsuha",
+        "case-vika"
+      ],
+      "member_names": [
+        "Zineda",
+        "Mochizuki Mitsuha",
+        "Vika"
+      ]
+    },
+    {
+      "id": "org-game-of-pain",
+      "name": "Game of Pain",
+      "faction": "Bifrost Industries",
+      "description": "In their game, pain is the only rule.",
+      "member_ids": [
+        "case-scarlett"
+      ],
+      "member_names": [
+        "Scarlett"
+      ]
+    },
+    {
+      "id": "org-icefield-howl",
+      "name": "Icefield Howl",
+      "faction": "Bifrost Industries",
+      "description": "The three giants who control Bifrost Industries control Bifrost's military, politics, and economy. Under their leadership, the power of Bifrost Industries expanded to new…",
+      "member_ids": [
+        "case-niz",
+        "case-yulia",
+        "case-mori"
+      ],
+      "member_names": [
+        "Niz",
+        "Yulia",
+        "Mori"
+      ]
+    },
+    {
+      "id": "org-joy-above-all",
+      "name": "Joy Above All",
+      "faction": "Bifrost Industries",
+      "description": "Forget your worries and savor the moment. Entertainment is the best medicine!",
+      "member_ids": [
+        "case-juliette"
+      ],
+      "member_names": [
+        "Juliette"
+      ]
+    },
+    {
+      "id": "org-masterpiece",
+      "name": "Masterpiece",
+      "faction": "Bifrost Industries",
+      "description": "What changes the world is not hypocritical slogans, but down-to-earth technologies and sweat.",
+      "member_ids": [
+        "case-kalinca",
+        "case-elisa",
+        "case-zoya"
+      ],
+      "member_names": [
+        "Kalinca",
+        "Elisa",
+        "Zoya"
+      ]
+    },
+    {
+      "id": "org-nova",
+      "name": "Nova",
+      "faction": "Bifrost Industries",
+      "description": "The three youngsters with the highest mission success rate among the members of Teslovik. The three shine quite brightly in their magical skills, battle instincts, and mission…",
+      "member_ids": [
+        "case-sova",
+        "case-eriri",
+        "case-snezhana"
+      ],
+      "member_names": [
+        "Sova",
+        "Eriri",
+        "Snezhana"
+      ]
+    },
+    {
+      "id": "org-poor-and-rich",
+      "name": "Poor and Rich",
+      "faction": "Bifrost Industries",
+      "description": "They are childhood friends and good at earning money. One insists on sharing the fruits of their labor with workers and helping more people; the other uses money to strengthen…",
+      "member_ids": [
+        "case-panther",
+        "case-sasha"
+      ],
+      "member_names": [
+        "Panther",
+        "Sasha"
+      ]
+    },
+    {
+      "id": "org-rasparta",
+      "name": "Rasparta",
+      "faction": "Bifrost Industries",
+      "description": "The mysterious organization that secretly manipulates the direction of the world. It wants to artificially start a Calamity to awaken the fabled ancient god so that she comes to…",
+      "member_ids": [
+        "case-gura",
+        "case-wadjet",
+        "case-senko"
+      ],
+      "member_names": [
+        "Gura",
+        "Wadjet",
+        "Senko"
+      ]
+    },
+    {
+      "id": "org-reason-above-all",
+      "name": "Reason Above All",
+      "faction": "Bifrost Industries",
+      "description": "Sound judgment always begins with reason.",
+      "member_ids": [
+        "case-grace"
+      ],
+      "member_names": [
+        "Grace"
+      ]
+    },
+    {
+      "id": "org-sand-abyss",
+      "name": "Sand Abyss",
+      "faction": "Bifrost Industries",
+      "description": "Outside the Rasparta Base lies an endless sea of sand, like an abyss.",
+      "member_ids": [
+        "case-windstrider-eriri"
+      ],
+      "member_names": [
+        "Windstrider Eriri"
+      ]
+    },
+    {
+      "id": "org-silence",
+      "name": "Silence",
+      "faction": "Bifrost Industries",
+      "description": "The core department of Rasparta is called [Silence]. All resources converge here, and all commands are issued from here. The high priests maintain silence towards the creed of…",
+      "member_ids": [
+        "case-caroline",
+        "case-anna",
+        "case-gangleri"
+      ],
+      "member_names": [
+        "Caroline",
+        "Anna",
+        "Gangleri"
+      ]
+    },
+    {
+      "id": "org-snowland-lifeline",
+      "name": "Snowland Lifeline",
+      "faction": "Bifrost Industries",
+      "description": "Upholding hope with solid support, guarding lives with courage, and conveying light with compassionate care.",
+      "member_ids": [
+        "case-sana",
+        "case-clara",
+        "case-neville"
+      ],
+      "member_names": [
+        "Sana",
+        "Clara",
+        "Neville"
+      ]
+    },
+    {
+      "id": "org-starry-sky",
+      "name": "Starry Sky",
+      "faction": "Bifrost Industries",
+      "description": "The orphans of the Dark Road grew into the twinkling stars of the night sky.",
+      "member_ids": [
+        "case-coretta",
+        "case-samovila",
+        "case-lucienne"
+      ],
+      "member_names": [
+        "Coretta",
+        "Samovila",
+        "Lucienne"
+      ]
+    },
+    {
+      "id": "org-teslovik",
+      "name": "Teslovik",
+      "faction": "Bifrost Industries",
+      "description": "The player's organization, led by Fenriru of Bifrost Industries. It is a secret organization established to investigate the truth about Calamity and the Divine Heritage. Although…",
+      "member_ids": [
+        "case-niko",
+        "case-stara",
+        "case-shelly",
+        "case-fenriru",
+        "case-aiken",
+        "case-deena"
+      ],
+      "member_names": [
+        "Niko",
+        "Stara",
+        "Shelly",
+        "Fenriru",
+        "Aiken",
+        "Deena"
+      ]
+    },
+    {
+      "id": "org-academic-supremacy",
+      "name": "Academic Supremacy",
+      "faction": "Eastrise",
+      "description": "A group of scholars from various powers. They are ready to give up what others see as irresistible benefits for the sake of knowledge. In their eyes, the so-called research…",
+      "member_ids": [
+        "case-rikin",
+        "case-pan-pan",
+        "case-zawa"
+      ],
+      "member_names": [
+        "Rikin",
+        "Pan Pan",
+        "Zawa"
+      ]
+    },
+    {
+      "id": "org-cloud-shrine",
+      "name": "Cloud Shrine",
+      "faction": "Eastrise",
+      "description": "The shrine that has recently gained popularity in Cloudferry, but what's even more famous is the natural hot spring located nearby.",
+      "member_ids": [
+        "case-kyubey",
+        "case-ring"
+      ],
+      "member_names": [
+        "Kyubey",
+        "Ring"
+      ]
+    },
+    {
+      "id": "org-core-prominence",
+      "name": "Core Prominence",
+      "faction": "Eastrise",
+      "description": "It is tiny sparks that ignite the passion for revolution.",
+      "member_ids": [
+        "case-chiraha",
+        "case-yanling"
+      ],
+      "member_names": [
+        "Chiraha",
+        "Yanling"
+      ]
+    },
+    {
+      "id": "org-eastrise-legal-department",
+      "name": "Eastrise Legal Department",
+      "faction": "Eastrise",
+      "description": "The department that makes the laws of Eastrise is most admired by the people. Despite it's heavy workload and the rules, many still persistently try to join it every year.",
+      "member_ids": [
+        "case-kiki",
+        "case-katch"
+      ],
+      "member_names": [
+        "Kiki",
+        "Katch"
+      ]
+    },
+    {
+      "id": "org-eastrise-royalty",
+      "name": "Eastrise Royalty",
+      "faction": "Eastrise",
+      "description": "The three people at the apex of power in Eastrise, with Raeon as the dominant figure and the remaining two as the supporter, together control the entire country. In the eyes of…",
+      "member_ids": [
+        "case-raeon",
+        "case-shiyu",
+        "case-firentia"
+      ],
+      "member_names": [
+        "Raeon",
+        "Shiyu",
+        "Firentia"
+      ]
+    },
+    {
+      "id": "org-fate-thread",
+      "name": "Fate Thread",
+      "faction": "Eastrise",
+      "description": "Fate is like a silk thread wrapped around the palm of the hand. Some are led forward, while others are left in place.",
+      "member_ids": [
+        "case-rhii",
+        "case-lyora"
+      ],
+      "member_names": [
+        "Rhii",
+        "Lyora"
+      ]
+    },
+    {
+      "id": "org-fire-beacon",
+      "name": "Fire Beacon",
+      "faction": "Eastrise",
+      "description": "Faced with Raeon's emerging ambitions, a part of the top officials of Eastrise, who oppose the imperial system, joined hands with civilian leaders to form the Watchtower, vowing…",
+      "member_ids": [
+        "case-taisei",
+        "case-yanling",
+        "case-koyama-dosen"
+      ],
+      "member_names": [
+        "Taisei",
+        "Yanling",
+        "Koyama Dosen"
+      ]
+    },
+    {
+      "id": "org-healing-insight",
+      "name": "Healing Insight",
+      "faction": "Eastrise",
+      "description": "Gentle voice and touch are the best medicine for healing the soul.",
+      "member_ids": [
+        "case-jade"
+      ],
+      "member_names": [
+        "Jade"
+      ]
+    },
+    {
+      "id": "org-heart-of-valor",
+      "name": "Heart of Valor",
+      "faction": "Eastrise",
+      "description": "Thrive in fight and refine your art. Forge fellowship and prove your worth.",
+      "member_ids": [
+        "case-katana",
+        "case-nuba",
+        "case-raiju"
+      ],
+      "member_names": [
+        "Katana",
+        "Nüba",
+        "Raiju"
+      ]
+    },
+    {
+      "id": "org-imperial-claw",
+      "name": "Imperial Claw",
+      "faction": "Eastrise",
+      "description": "The perfect ruler naturally attracts the best talent in the world. Therefore, Raeon's inner circle is considered the strongest in the four factions.",
+      "member_ids": [
+        "case-tomie",
+        "case-nue",
+        "case-winno",
+        "case-akira"
+      ],
+      "member_names": [
+        "Tomie",
+        "Nue",
+        "Winno",
+        "Akira"
+      ]
+    },
+    {
+      "id": "org-lion-camel-mountain",
+      "name": "Lion-Camel Mountain",
+      "faction": "Eastrise",
+      "description": "Where there's a mountain path, there's a traveler. Where there's deep water, there's a ferryman.",
+      "member_ids": [
+        "case-shu",
+        "case-phoebe"
+      ],
+      "member_names": [
+        "Shu",
+        "Phoebe"
+      ]
+    },
+    {
+      "id": "org-luminary-guard",
+      "name": "Luminary Guard",
+      "faction": "Eastrise",
+      "description": "The special unit was set up to capture the Watchtower. It reports directly to Raeon and goes around investigating and capturing members of the Watchtower in the name of guarding…",
+      "member_ids": [
+        "case-anina",
+        "case-sil",
+        "case-raven"
+      ],
+      "member_names": [
+        "Anina",
+        "Sil",
+        "Raven"
+      ]
+    },
+    {
+      "id": "org-matchless-grace",
+      "name": "Matchless Grace",
+      "faction": "Eastrise",
+      "description": "Anyone who comes is an honored guest here. Let us take care of all your problems in grace.",
+      "member_ids": [
+        "case-brown",
+        "case-lumin",
+        "case-kuri"
+      ],
+      "member_names": [
+        "Brown",
+        "Lumin",
+        "Kuri"
+      ]
+    },
+    {
+      "id": "org-mistwoven-dream",
+      "name": "Mistwoven Dream",
+      "faction": "Eastrise",
+      "description": "Their hands can dispel the fog in their hearts and weave the dreams of the future.",
+      "member_ids": [
+        "case-elixia",
+        "case-kira"
+      ],
+      "member_names": [
+        "Elixia",
+        "Kira"
+      ]
+    },
+    {
+      "id": "org-monarch-minister",
+      "name": "Monarch & Minister",
+      "faction": "Eastrise",
+      "description": "An ambitious young ruler faces a conservative minister set in her ways.",
+      "member_ids": [
+        "case-draconian-raeon",
+        "case-honorblade-chiraha"
+      ],
+      "member_names": [
+        "Draconian Raeon",
+        "Honorblade Chiraha"
+      ]
+    },
+    {
+      "id": "org-occult-research",
+      "name": "Occult Research",
+      "faction": "Eastrise",
+      "description": "The people of Eastrise have never stopped their research on hexes, even if some of the research is cruel and dangerous.",
+      "member_ids": [
+        "case-roxy",
+        "case-lorine"
+      ],
+      "member_names": [
+        "Roxy",
+        "Lorine"
+      ]
+    },
+    {
+      "id": "org-sage",
+      "name": "Sage",
+      "faction": "Eastrise",
+      "description": "Height matters not for a mountain; it is the immortal within that brings renown.",
+      "member_ids": [
+        "case-baion"
+      ],
+      "member_names": [
+        "Baion"
+      ]
+    },
+    {
+      "id": "org-wandering-merchant",
+      "name": "Wandering Merchant",
+      "faction": "Eastrise",
+      "description": "They are traveling merchants, drifting like clouds, with legends even in the most remote areas.",
+      "member_ids": [
+        "case-rosabelle",
+        "case-serenelle",
+        "case-ahun"
+      ],
+      "member_names": [
+        "Rosabelle",
+        "Serenelle",
+        "Ahun"
+      ]
+    },
+    {
+      "id": "org-everflame-faith",
+      "name": "Everflame Faith",
+      "faction": "Nebu Alliance",
+      "description": "In a world full of devastation, they stitch its wounds in their own way.",
+      "member_ids": [
+        "case-akilia"
+      ],
+      "member_names": [
+        "Akilia"
+      ]
+    },
+    {
+      "id": "org-game-studio",
+      "name": "Game Studio",
+      "faction": "Nebu Alliance",
+      "description": "The creators merge fiction and reality, crafting a world of gaming wonder.",
+      "member_ids": [
+        "case-sphinx",
+        "case-mirage"
+      ],
+      "member_names": [
+        "Sphinx",
+        "Mirage"
+      ]
+    },
+    {
+      "id": "org-high-risk-game",
+      "name": "High-Risk Game",
+      "faction": "Nebu Alliance",
+      "description": "Members of Rasparta value their own freedom and choices the most.",
+      "member_ids": [
+        "case-vera",
+        "case-sharon"
+      ],
+      "member_names": [
+        "Vera",
+        "Sharon"
+      ]
+    },
+    {
+      "id": "org-new-scepter",
+      "name": "New Scepter",
+      "faction": "Nebu Alliance",
+      "description": "Strong supporters of the current chief of the Nebu Alliance. They hold great power, and this power guarantees the solid rule of the Nebu Alliance.",
+      "member_ids": [
+        "case-nile",
+        "case-garula",
+        "case-luciferin"
+      ],
+      "member_names": [
+        "Nile",
+        "Garula",
+        "Luciferin"
+      ]
+    },
+    {
+      "id": "org-phantom-thieves",
+      "name": "Phantom Thieves",
+      "faction": "Nebu Alliance",
+      "description": "The environment of Nebu tends to breed criminals, and among them is a group of mavericks who are exceptionally famous. Their activities and purposes are often unpredictable,…",
+      "member_ids": [
+        "case-regina",
+        "case-aurora",
+        "case-yarena"
+      ],
+      "member_names": [
+        "Regina",
+        "Aurora",
+        "Yarena"
+      ]
+    },
+    {
+      "id": "org-rebel-tribes",
+      "name": "Rebel Tribes",
+      "faction": "Nebu Alliance",
+      "description": "Tribes that do not have the slightest loyalty to the Nebu Alliance. They fight only for their own purposes and may rebel if the Alliance harms their interests.",
+      "member_ids": [
+        "case-set",
+        "case-nephthys",
+        "case-hemetto"
+      ],
+      "member_names": [
+        "Set",
+        "Nephthys",
+        "Hemetto"
+      ]
+    },
+    {
+      "id": "org-royal-supreme",
+      "name": "Royal Supreme",
+      "faction": "Nebu Alliance",
+      "description": "If the tribal leaders in the desert can be called kings, then the leader of the Nebu Alliance and her trusted subordinates are above all kings.",
+      "member_ids": [
+        "case-horus",
+        "case-bastet"
+      ],
+      "member_names": [
+        "Horus",
+        "Bastet"
+      ]
+    },
+    {
+      "id": "org-servants-of-the-gods",
+      "name": "Servants of the Gods",
+      "faction": "Nebu Alliance",
+      "description": "The priest who holds the highest interpretive authority over the faith in Nebu.",
+      "member_ids": [
+        "case-anubis",
+        "case-osiris"
+      ],
+      "member_names": [
+        "Anubis",
+        "Osiris"
+      ]
+    },
+    {
+      "id": "org-shadows-of-the-throne",
+      "name": "Shadows of the Throne",
+      "faction": "Nebu Alliance",
+      "description": "Behind the pyramid of Nebu sits a shadow, a secret that cannot be revealed.",
+      "member_ids": [
+        "case-hathor",
+        "case-toph",
+        "case-ifurito"
+      ],
+      "member_names": [
+        "Hathor",
+        "Toph",
+        "Ifurito"
+      ]
+    },
+    {
+      "id": "org-warriors",
+      "name": "Warriors",
+      "faction": "Nebu Alliance",
+      "description": "The mighty do not fear any challenge, and the brave warriors will crush all enemies in front of them! This is the declaration of all warriors who will never compromise!",
+      "member_ids": [
+        "case-babs",
+        "case-taweret"
+      ],
+      "member_names": [
+        "Babs",
+        "Taweret"
+      ]
+    }
+  ]
+}

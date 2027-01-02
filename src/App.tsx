@@ -44,6 +44,11 @@ function HubWorkspace() {
     handleSelectTab('roster');
   };
 
+  const handleOpenLeisureCenter = () => {
+    setRosterSubView('leisure');
+    handleSelectTab('roster');
+  };
+
   return (
     <AppShell activeTab={activeTab} onSelectTab={handleSelectTab}>
       {loading && (
@@ -71,6 +76,7 @@ function HubWorkspace() {
             <DashboardPage
               onNavigate={handleSelectTab}
               onOpenVideoAudit={handleOpenVideoAudit}
+              onOpenLeisureCenter={handleOpenLeisureCenter}
             />
           )}
           {activeTab === 'roster' && (

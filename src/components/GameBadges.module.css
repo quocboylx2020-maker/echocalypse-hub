@@ -52,6 +52,12 @@
   color: #a8d0fa;
 }
 
+.frameR {
+  background: linear-gradient(145deg, #25272f 0%, #14171f 75%);
+  border: 1.5px solid rgba(148, 163, 184, 0.4);
+  color: #cbd5e1;
+}
+
 .frameUnowned {
   opacity: 0.48;
   filter: saturate(0.45);
@@ -135,6 +141,53 @@
   background: rgba(91, 158, 232, 0.15);
   color: #8cc2f8;
   border: 1px solid rgba(91, 158, 232, 0.3);
+}
+
+.rarityR {
+  background: rgba(148, 163, 184, 0.13);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+.elementBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.elemFire {
+  background: rgba(234, 88, 12, 0.16);
+  color: #fdba74;
+  border: 1px solid rgba(234, 88, 12, 0.32);
+}
+
+.elemThunder {
+  background: rgba(234, 179, 8, 0.16);
+  color: #fde047;
+  border: 1px solid rgba(234, 179, 8, 0.32);
+}
+
+.elemWind {
+  background: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.elemWater {
+  background: rgba(14, 165, 233, 0.16);
+  color: #7dd3fc;
+  border: 1px solid rgba(14, 165, 233, 0.32);
+}
+
+.elemEarth {
+  background: rgba(180, 130, 70, 0.18);
+  color: #e2be8a;
+  border: 1px solid rgba(180, 130, 70, 0.35);
 }
 
 .factionBadge {

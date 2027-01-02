@@ -1,13 +1,24 @@
-import type { AllHubData, DataFileName } from '../types/schemas';
+import type { AllHubData, CatalogData, DataFileName } from '../types/schemas';
 import { DATA_FILES, validateSingleFileSchema } from './schemaValidator';
 
 const STORAGE_PREFIX = 'echohub_v1_override_';
 const SAFETY_BACKUP_KEY = 'echohub_v1_safety_backup';
 
-export function resolvePublicDataUrl(fileName: DataFileName): string {
+export function resolvePublicDataUrl(fileName: string): string {
   const rawBase = import.meta.env.BASE_URL || './';
   const normalizedBase = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
   return `${normalizedBase}data/${fileName}.json`;
+}
+
+export async function fetchCatalogData(): Promise<CatalogData | null> {
+  try {
+    const url = resolvePublicDataUrl('catalog');
+    const res = await fetch(url, { cache: 'no-cache' });
+    if (!res.ok) return null;
+    return (await res.json()) as CatalogData;
+  } catch {
+    return null;
+  }
 }
 
 export async function fetchSingleRemoteFile<K extends DataFileName>(

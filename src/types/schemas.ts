@@ -76,7 +76,12 @@ export type CaseRarity =
   | 'Anniversary Edition UR'
   | 'UR'
   | 'SSR'
-  | 'SR';
+  | 'SR'
+  | 'R';
+
+export type CaseElement = 'Fire' | 'Thunder' | 'Wind' | 'Water' | 'Earth';
+
+export type VibrationArmTier = 'none' | 'prototype' | 'exclusive' | 'custom';
 
 export type CaseRole =
   | 'DPS Chủ lực'
@@ -94,6 +99,7 @@ export interface CharacterEntry {
   faction: GlobalFaction;
   role: CaseRole;
   rarity: CaseRarity;
+  element?: CaseElement;
   stars: number;
   level: number;
   augment_tier: number;
@@ -101,10 +107,66 @@ export interface CharacterEntry {
   vibration_arm_name: string;
   vibration_arm_owned: boolean;
   vibration_arm_stars: number;
+  vibration_arm_tier?: VibrationArmTier;
+  vibration_arm_modified?: boolean;
+  affinity_level?: number;
+  costume_owned?: boolean;
+  mr_soul_level?: number;
   gear_summary: string;
   skill_tags: string[];
   skill_notes: string;
   is_sample: boolean;
+}
+
+export interface CatalogExclusiveArm {
+  name: string;
+  rarity: string;
+  skill_name: string;
+  skill_effect: string;
+  prototype_name?: string;
+}
+
+export interface CatalogCaseEntry {
+  id: string;
+  slug: string;
+  name: string;
+  rarity: CaseRarity;
+  element?: CaseElement;
+  faction: GlobalFaction;
+  role: CaseRole;
+  class_en: string;
+  combat_tag: string;
+  tier?: string;
+  collab_tag?: string;
+  exclusive_arm: CatalogExclusiveArm;
+  bond_partners: string[];
+  leisure_group_ids: string[];
+  costumes: string[];
+}
+
+export interface LeisureOrgGroup {
+  id: string;
+  name: string;
+  faction: GlobalFaction;
+  description: string;
+  member_ids: string[];
+  member_names: string[];
+}
+
+export interface CatalogData {
+  schema_version: string;
+  last_updated: string;
+  source_url: string;
+  total_cases: number;
+  rarity_counts: {
+    MR: number;
+    UR: number;
+    SSR: number;
+    SR: number;
+    R: number;
+  };
+  cases: CatalogCaseEntry[];
+  leisure_groups: LeisureOrgGroup[];
 }
 
 export interface CpSubsystemEntry {
