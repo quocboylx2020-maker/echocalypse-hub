@@ -1,8 +1,14 @@
-import type { ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { useHubData } from '../hooks/useHubData';
-import { NAV_ITEMS, type TabKey } from './navItems';
+import { NAV_ITEMS, type NavItemConfig, type TabKey } from './navItems';
 import styles from './AppShell.module.css';
+
+const GROUPS: Array<NavItemConfig['group']> = [
+  'Chiến thuật',
+  'Kinh tế & Tin',
+  'Hệ thống',
+];
 
 export function AppShell({
   activeTab,
@@ -23,9 +29,24 @@ export function AppShell({
 
   const iconUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}icons/icon-192.png`;
 
+  const unredeemedCodesCount = useMemo(() => {
+    if (!data) return 0;
+    return data.news.items.filter(
+      (n) =>
+        n.category === 'Gift Code' &&
+        n.gift_code &&
+        n.server_scope === 'Global' &&
+        n.verified_status !== 'expired' &&
+        !data.account.redeemed_codes.includes(n.gift_code)
+    ).length;
+  }, [data]);
+
+  const currentNav =
+    NAV_ITEMS.find((x) => x.key === activeTab) || NAV_ITEMS[0];
+
   const handleResetToWeb = async () => {
     const confirmed = window.confirm(
-      'Đồng bộ lại theo dữ liệu gốc trên web (public/data/*.json)? Hệ thống sẽ tự lưu 1 bản sao lưu an toàn vào trình duyệt trước khi làm mới.'
+      'Đồng bộ lại theo dữ liệu gốc trên web (public/data/*.json)? Hệ thống sẽ tự lưu 1 bản sao lưu an toàn trước khi làm mới.'
     );
     if (!confirmed) return;
     await syncBackToRemoteWeb();
@@ -33,43 +54,76 @@ export function AppShell({
 
   return (
     <div className={styles.layout}>
-      {/* Desktop Left Sidebar — Rasparta Awakener Terminal */}
+      {/* Desktop Left Sidebar */}
       <aside className={styles.sidebar} aria-label="Điều hướng chính">
         <div className={styles.brandBox}>
           <img
             src={iconUrl}
-            alt="Scarlet Covenant Echo Crystal"
+            alt="EchoHub"
             className={styles.brandIcon}
           />
           <div>
             <div className={styles.brandTitle}>EchoHub</div>
-            <div className={styles.brandSub}>Scarlet Covenant · Global</div>
+            <div className={styles.brandSub}>Echocalypse Global</div>
           </div>
         </div>
 
+        <nav className={styles.sideNav}>
+          {GROUPS.map((grp) => {
+            const items = NAV_ITEMS.filter((i) => i.group === grp);
+            return (
+              <div key={grp} className={styles.navGroup}>
+                <div className={styles.navGroupLabel}>{grp}</div>
+                {items.map((item) => {
+                  const Icon = item.icon;
+                  const active = activeTab === item.key;
+                  const showCodeCount =
+                    item.key === 'news' && unredeemedCodesCount > 0;
+                  return (
+                    <button
+                      key={item.key}
+                      id={`nav-desktop-${item.key}`}
+                      type="button"
+                      aria-current={active ? 'page' : undefined}
+                      className={`${styles.sideNavBtn} ${active ? styles.sideNavActive : ''}`}
+                      onClick={() => onSelectTab(item.key)}
+                    >
+                      <span className={styles.sideNavLeft}>
+                        <Icon
+                          size={16}
+                          color={active ? '#ff8c90' : undefined}
+                        />
+                        <span>{item.label}</span>
+                      </span>
+                      {showCodeCount && (
+                        <span className={styles.navCountBadge}>
+                          {unredeemedCodesCount}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            );
+          })}
+        </nav>
+
         {data && (
-          <div className={styles.accountMini}>
-            <div className={styles.miniHeader}>Hồ sơ Awakener</div>
+          <div className={styles.accountCard}>
             <div className={styles.miniRow}>
-              <span>Máy chủ</span>
-              <strong className={styles.globalTag}>
-                {data.account.server_region} ({data.account.platform_list.join(' · ')})
-              </strong>
-            </div>
-            <div className={styles.miniRow}>
-              <span>Cấp / Lực chiến</span>
+              <span>Awakener</span>
               <strong className="mono-num">
                 Lv.{data.account.player_level ?? '?'} ·{' '}
                 {data.account.current_cp
-                  ? `${(data.account.current_cp / 1_000_000).toFixed(2)}M`
+                  ? `${(data.account.current_cp / 1_000_000).toFixed(2)}M CP`
                   : 'Chưa nhập'}
               </strong>
             </div>
             <div className={styles.miniRow}>
-              <span>Hạn mức còn</span>
+              <span>Ngân sách còn</span>
               <strong
                 className="mono-num"
-                style={{ color: 'var(--accent-emerald)' }}
+                style={{ color: 'var(--accent-emerald-bright)' }}
               >
                 {Math.max(
                   0,
@@ -80,7 +134,7 @@ export function AppShell({
               </strong>
             </div>
             <div className={styles.miniRow}>
-              <span>Joint Bills tồn</span>
+              <span>Joint Bills</span>
               <strong
                 className="mono-num"
                 style={{ color: 'var(--accent-gold-bright)' }}
@@ -91,29 +145,6 @@ export function AppShell({
           </div>
         )}
 
-        <nav className={styles.sideNav}>
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const active = activeTab === item.key;
-            return (
-              <button
-                key={item.key}
-                id={`nav-desktop-${item.key}`}
-                type="button"
-                aria-current={active ? 'page' : undefined}
-                className={`${styles.sideNavBtn} ${active ? styles.sideNavActive : ''}`}
-                onClick={() => onSelectTab(item.key)}
-              >
-                <Icon
-                  size={17}
-                  color={active ? 'var(--accent-gold-bright)' : undefined}
-                />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-        </nav>
-
         <div className={styles.sidebarFooter}>
           <div className={styles.syncIndicator}>
             <span
@@ -121,7 +152,7 @@ export function AppShell({
             />
             <span>
               {isUsingLocalData
-                ? `Đang dùng bản cục bộ (${overriddenFiles.length} file)`
+                ? `Bản cục bộ (${overriddenFiles.length} file)`
                 : 'Khớp dữ liệu gốc trên Web'}
             </span>
           </div>
@@ -130,11 +161,11 @@ export function AppShell({
               type="button"
               id="btn-sidebar-reset-remote"
               className="btn btn-sm btn-ghost"
-              style={{ width: '100%', marginTop: '8px' }}
+              style={{ width: '100%', marginTop: '6px' }}
               onClick={() => void handleResetToWeb()}
             >
-              <RefreshCw size={13} />
-              Đồng bộ lại bản Web
+              <RefreshCw size={12} />
+              Khôi phục bản Web
             </button>
           )}
         </div>
@@ -142,7 +173,34 @@ export function AppShell({
 
       {/* Main Content Area */}
       <div className={styles.mainWrapper}>
-        {/* Mobile Sticky Top Header */}
+        {/* Desktop Sticky Top Bar */}
+        <header className={styles.desktopTopbar}>
+          <div className={styles.topbarBreadcrumb}>
+            <span className={styles.topbarRoot}>{currentNav.group}</span>
+            <span className={styles.topbarSep}>/</span>
+            <span className={styles.topbarCurrent}>{currentNav.label}</span>
+          </div>
+
+          <div className={styles.topbarRight}>
+            {data && (
+              <>
+                <span className={styles.topbarChip}>
+                  <span
+                    className={styles.dot}
+                    style={{ background: 'var(--accent-emerald)' }}
+                  />
+                  Server {data.account.server_region} ·{' '}
+                  {data.account.platform_list.join(' / ')}
+                </span>
+                <span className={`${styles.topbarChip} mono-num`}>
+                  Tỷ giá: {data.account.exchange_rate_usd_vnd.toLocaleString('vi-VN')} ₫/$
+                </span>
+              </>
+            )}
+          </div>
+        </header>
+
+        {/* Mobile Compact Sticky Header */}
         <header className={styles.mobileHeader}>
           <div className={styles.mobileBrand}>
             <img
@@ -151,11 +209,11 @@ export function AppShell({
               className={styles.mobileBrandIcon}
             />
             <div>
-              <div className={styles.mobileTitle}>EchoHub · Scarlet</div>
+              <div className={styles.mobileTitle}>{currentNav.label}</div>
               <div className={styles.mobileMeta}>
                 {data?.account.current_cp
-                  ? `LV.${data.account.player_level ?? '?'} · CP ${data.account.current_cp.toLocaleString('vi-VN')}`
-                  : 'GLOBAL · ANDROID & STEAM'}
+                  ? `Lv.${data.account.player_level ?? '?'} · ${(data.account.current_cp / 1_000_000).toFixed(2)}M CP`
+                  : 'Global · Android & Steam'}
               </div>
             </div>
           </div>
@@ -166,19 +224,19 @@ export function AppShell({
           </span>
         </header>
 
-        {/* Storage Quota / Private Mode Warning */}
+        {/* Storage Quota Warning */}
         {storageWarning && (
           <div
             className={styles.localBanner}
             style={{
-              background: 'rgba(204, 41, 54, 0.16)',
-              borderColor: 'rgba(204, 41, 54, 0.35)',
+              background: 'rgba(229, 72, 77, 0.14)',
+              borderColor: 'rgba(229, 72, 77, 0.3)',
             }}
             role="alert"
           >
             <div className={styles.localBannerText}>
               <AlertTriangle
-                size={14}
+                size={13}
                 style={{ verticalAlign: 'text-bottom', marginRight: '6px' }}
               />
               {storageWarning}
@@ -186,14 +244,12 @@ export function AppShell({
           </div>
         )}
 
-        {/* Local Override Banner */}
+        {/* Slim Local Override Bar */}
         {isUsingLocalData && (
           <div className={styles.localBanner} role="status">
             <div className={styles.localBannerText}>
-              <strong>Đang dùng bản cục bộ:</strong> Bạn đã chỉnh sửa hoặc nhập{' '}
-              <code>{overriddenFiles.join(', ')}</code> trên trình duyệt này.
-              Khi vừa push dữ liệu mới lên GitHub Pages, bấm nút bên phải để nạp
-              lại bản gốc trên web.
+              <strong>Đang dùng bản cục bộ</strong> (
+              <code>{overriddenFiles.join(', ')}</code>)
             </div>
             <button
               type="button"
@@ -201,8 +257,8 @@ export function AppShell({
               className="btn btn-sm btn-amber"
               onClick={() => void handleResetToWeb()}
             >
-              <RefreshCw size={14} />
-              Đồng bộ lại theo dữ liệu gốc trên web
+              <RefreshCw size={12} />
+              Đồng bộ lại bản Web
             </button>
           </div>
         )}
@@ -215,6 +271,7 @@ export function AppShell({
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const active = activeTab === item.key;
+          const showDot = item.key === 'news' && unredeemedCodesCount > 0;
           return (
             <button
               key={item.key}
@@ -224,10 +281,10 @@ export function AppShell({
               className={`${styles.bottomNavBtn} ${active ? styles.bottomNavActive : ''}`}
               onClick={() => onSelectTab(item.key)}
             >
-              <Icon
-                size={18}
-                color={active ? 'var(--accent-gold-bright)' : undefined}
-              />
+              <div className={styles.bottomNavIconWrap}>
+                <Icon size={17} />
+                {showDot && <span className={styles.mobileDotBadge} />}
+              </div>
               <span>{item.shortLabel}</span>
             </button>
           );

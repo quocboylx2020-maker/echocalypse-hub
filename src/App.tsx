@@ -5,7 +5,10 @@ import { NAV_ITEMS, type TabKey } from './components/navItems';
 import { HubDataProvider } from './hooks/HubDataProvider';
 import { useHubData } from './hooks/useHubData';
 import { DashboardPage } from './pages/DashboardPage';
-import { RosterAuditPage } from './pages/RosterAuditPage';
+import {
+  RosterAuditPage,
+  type RosterSubView,
+} from './pages/RosterAuditPage';
 import { TeamBuilderPage } from './pages/TeamBuilderPage';
 import { TopUpOptimizerPage } from './pages/TopUpOptimizerPage';
 import { NewsCodesPage } from './pages/NewsCodesPage';
@@ -20,6 +23,7 @@ function parseHashToTab(): TabKey {
 function HubWorkspace() {
   const { loading, error } = useHubData();
   const [activeTab, setActiveTab] = useState<TabKey>(() => parseHashToTab());
+  const [rosterSubView, setRosterSubView] = useState<RosterSubView>('cases');
 
   useEffect(() => {
     const onHashChange = () => {
@@ -35,6 +39,11 @@ function HubWorkspace() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenVideoAudit = () => {
+    setRosterSubView('video');
+    handleSelectTab('roster');
+  };
+
   return (
     <AppShell activeTab={activeTab} onSelectTab={handleSelectTab}>
       {loading && (
@@ -42,7 +51,7 @@ function HubWorkspace() {
           className="surface-card"
           style={{ textAlign: 'center', padding: '42px' }}
         >
-          Đang tải dữ liệu hệ sinh thái Echocalypse Global...
+          Đang tải dữ liệu Echocalypse Global...
         </div>
       )}
 
@@ -59,10 +68,16 @@ function HubWorkspace() {
       {!loading && !error && (
         <>
           {activeTab === 'dashboard' && (
-            <DashboardPage onNavigate={handleSelectTab} />
+            <DashboardPage
+              onNavigate={handleSelectTab}
+              onOpenVideoAudit={handleOpenVideoAudit}
+            />
           )}
           {activeTab === 'roster' && (
-            <RosterAuditPage onNavigate={handleSelectTab} />
+            <RosterAuditPage
+              activeSubView={rosterSubView}
+              onChangeSubView={setRosterSubView}
+            />
           )}
           {activeTab === 'teams' && <TeamBuilderPage />}
           {activeTab === 'topup' && <TopUpOptimizerPage />}

@@ -2,16 +2,22 @@ import { useMemo, useState } from 'react';
 import {
   AlertOctagon,
   Edit2,
+  Layers,
   Plus,
   RotateCcw,
-  ShieldCheck,
   Trash2,
   TrendingUp,
+  Users,
   Video,
 } from 'lucide-react';
 import { useHubData } from '../hooks/useHubData';
 import { analyzeCpBottlenecks } from '../utils/cpScoring';
-import { FactionBadge, RarityBadge, StarBar } from '../components/GameBadges';
+import {
+  CaseAvatar,
+  FactionBadge,
+  StarBar,
+} from '../components/GameBadges';
+import { Modal } from '../components/Modal';
 import { SampleDataTag, VerifiedBadge } from '../components/StatusBadge';
 import { VideoAuditStudio } from '../components/VideoAuditStudio';
 import type {
@@ -21,8 +27,9 @@ import type {
   GlobalFaction,
   OwnershipStatus,
 } from '../types/schemas';
-import type { TabKey } from '../components/navItems';
 import styles from './PageCommon.module.css';
+
+export type RosterSubView = 'cases' | 'subsystems' | 'video';
 
 const FACTIONS: GlobalFaction[] = [
   'Bifrost Industries',
@@ -50,18 +57,10 @@ const ROLES: CaseRole[] = [
 ];
 
 const OWNERSHIP_LABELS: Record<OwnershipStatus, string> = {
-  in_use: 'Đang dùng',
+  in_use: 'Ra trận',
   benched: 'Dự bị',
   unowned: 'Chưa có',
 };
-
-function getDossierClass(rarity: CaseRarity): string {
-  if (rarity === 'MR / Witch') return styles.dossierMR;
-  if (rarity === 'Anniversary Edition UR' || rarity === 'UR')
-    return styles.dossierUR;
-  if (rarity === 'SSR') return styles.dossierSSR;
-  return styles.dossierSR;
-}
 
 function createEmptyCharacter(): CharacterEntry {
   return {
@@ -77,7 +76,7 @@ function createEmptyCharacter(): CharacterEntry {
     vibration_arm_name: '',
     vibration_arm_owned: false,
     vibration_arm_stars: 0,
-    gear_summary: 'Bộ trang bị SSR +40',
+    gear_summary: 'Bộ SSR +40',
     skill_tags: ['Active Skill', 'Pneuma Skill'],
     skill_notes: '',
     is_sample: false,
@@ -85,11 +84,17 @@ function createEmptyCharacter(): CharacterEntry {
 }
 
 export function RosterAuditPage({
-  onNavigate,
+  activeSubView,
+  onChangeSubView,
 }: {
-  onNavigate: (tab: TabKey) => void;
+  activeSubView?: RosterSubView;
+  onChangeSubView?: (view: RosterSubView) => void;
 }) {
   const { data, updateFile } = useHubData();
+  const [internalSubView, setInternalSubView] =
+    useState<RosterSubView>('cases');
+  const subView = activeSubView ?? internalSubView;
+  const setSubView = onChangeSubView ?? setInternalSubView;
   const [search, setSearch] = useState('');
   const [factionFilter, setFactionFilter] = useState<string>('ALL');
   const [roleFilter, setRoleFilter] = useState<string>('ALL');
@@ -131,9 +136,15 @@ export function RosterAuditPage({
     ownerFilter,
   ]);
 
-  if (!data || !account || !roster) return null;
+  const avgCompletion = useMemo(() => {
+    if (!roster || roster.subsystems.length === 0) return 0;
+    return Math.round(
+      roster.subsystems.reduce((sum, s) => sum + s.completion_percent, 0) /
+        roster.subsystems.length
+    );
+  }, [roster]);
 
-  const armoryBg = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}images/armory-banner.jpg`;
+  if (!data || !account || !roster) return null;
 
   const handleSaveCharacter = () => {
     if (!editingChar || !editingChar.name.trim()) return;
@@ -193,74 +204,490 @@ export function RosterAuditPage({
     }));
   };
 
-  const scrollToVideoStudio = () => {
-    document
-      .getElementById('video-audit-studio')
-      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   return (
     <div className={styles.pageStack}>
-      {/* Armory & Case Containment Hero Header */}
-      <section
-        className={styles.heroBanner}
-        style={{ backgroundImage: `url(${armoryBg})` }}
-      >
-        <div className={styles.heroInner}>
-          <div>
-            <div className={styles.heroEyebrow}>
-              CASE CONTAINMENT ARMORY · 9 HỆ THỐNG CP BẢN GLOBAL
-            </div>
-            <h1 className={styles.heroTitle}>
-              Kho Case, Kiểm toán CP & Quét Video Tài khoản
-            </h1>
-            <p className={styles.heroSubtitle}>
-              Quản lý hồ sơ Case (MR/UR/SSR), đánh giá 9 hạng mục tăng lực chiến chuẩn Global và tải video quay acc vào Trạm Kiểm toán để phân tích ưu/nhược điểm.
-            </p>
-          </div>
-          <div className={styles.heroActions}>
-            <button
-              type="button"
-              id="btn-jump-video-studio"
-              className="btn btn-amber"
-              onClick={scrollToVideoStudio}
-            >
-              <Video size={15} />
-              Trạm Kiểm toán Video
-            </button>
-            <button
-              type="button"
-              id="btn-add-new-character"
-              className="btn btn-primary"
-              onClick={() => setEditingChar(createEmptyCharacter())}
-            >
-              <Plus size={16} />
-              Thêm Case Mới
-            </button>
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm"
-              onClick={() => onNavigate('sync')}
-            >
-              Đồng bộ JSON
-            </button>
-          </div>
+      {/* Compact Header + Segmented View Switcher */}
+      <div className={styles.pageHeader}>
+        <div>
+          <h1 className={styles.pageTitle}>Kho tướng & Kiểm toán Lực chiến</h1>
+          <p className={styles.pageSubtitle}>
+            Quản lý dàn Case Global, chấm điểm 9 hệ thống tăng CP và quét video tài khoản.
+          </p>
         </div>
-      </section>
 
-      {/* Embedded Video Audit Studio (Upload, Inspect, Extract PNGs, parse-video Prompt & JSON Paste) */}
-      <VideoAuditStudio />
+        <button
+          type="button"
+          id="btn-add-new-character"
+          className="btn btn-primary"
+          onClick={() => setEditingChar(createEmptyCharacter())}
+        >
+          <Plus size={15} />
+          Thêm Case
+        </button>
+      </div>
 
-      {/* Modal / Card Editor for Adding or Editing Character */}
-      {editingChar && (
-        <section className="surface-card">
-          <div className={styles.sectionHeader}>
-            <h2 className={styles.sectionTitle}>
-              {editingChar.name
-                ? `Chỉnh sửa Case: ${editingChar.name}`
-                : 'Thêm Case Mới'}
-            </h2>
+      {/* Prydwen / Fribbels Segmented Sub-Tabs */}
+      <div className={styles.rowTop}>
+        <div className={styles.segmentedBar} role="tablist">
+          <button
+            type="button"
+            id="tab-roster-cases"
+            role="tab"
+            aria-selected={subView === 'cases'}
+            className={`${styles.segmentBtn} ${subView === 'cases' ? styles.segmentBtnActive : ''}`}
+            onClick={() => setSubView('cases')}
+          >
+            <Users size={14} />
+            Dàn Tướng
+            <span className={styles.segmentCount}>
+              {roster.characters.length}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            id="tab-roster-subsystems"
+            role="tab"
+            aria-selected={subView === 'subsystems'}
+            className={`${styles.segmentBtn} ${subView === 'subsystems' ? styles.segmentBtnActive : ''}`}
+            onClick={() => setSubView('subsystems')}
+          >
+            <Layers size={14} />
+            Kiểm toán & 9 Hệ CP
+            <span className={styles.segmentCount}>{avgCompletion}%</span>
+          </button>
+
+          <button
+            type="button"
+            id="tab-roster-video"
+            role="tab"
+            aria-selected={subView === 'video'}
+            className={`${styles.segmentBtn} ${subView === 'video' ? styles.segmentBtnActive : ''}`}
+            onClick={() => setSubView('video')}
+          >
+            <Video size={14} />
+            Quét Video AI
+          </button>
+        </div>
+      </div>
+
+      {/* SUB-VIEW 1: Visual Character Portrait Card Grid */}
+      {subView === 'cases' && (
+        <>
+          <div className={styles.filterBar} style={{ marginBottom: 0 }}>
+            <input
+              id="input-filter-char-search"
+              type="text"
+              className="input-field"
+              placeholder="Tìm tên Case, kỹ năng..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+            <select
+              className="select-field"
+              value={ownerFilter}
+              onChange={(e) => setOwnerFilter(e.target.value)}
+            >
+              <option value="ALL">Mọi trạng thái</option>
+              <option value="in_use">Đang ra trận</option>
+              <option value="benched">Dự bị trong kho</option>
+              <option value="unowned">Chưa sở hữu</option>
+            </select>
+            <select
+              className="select-field"
+              value={rarityFilter}
+              onChange={(e) => setRarityFilter(e.target.value)}
+            >
+              <option value="ALL">Mọi độ hiếm</option>
+              {RARITIES.map((r) => (
+                <option key={r} value={r}>
+                  {r}
+                </option>
+              ))}
+            </select>
+            <select
+              className="select-field"
+              value={factionFilter}
+              onChange={(e) => setFactionFilter(e.target.value)}
+            >
+              <option value="ALL">Tất cả Phe</option>
+              {FACTIONS.map((f) => (
+                <option key={f} value={f}>
+                  {f}
+                </option>
+              ))}
+            </select>
+            <select
+              className="select-field"
+              value={roleFilter}
+              onChange={(e) => setRoleFilter(e.target.value)}
+            >
+              <option value="ALL">Tất cả Vai trò</option>
+              {ROLES.map((r) => (
+                <option key={r} value={r}>
+                  {r}
+                </option>
+              ))}
+            </select>
           </div>
+
+          {filteredCharacters.length === 0 ? (
+            <div
+              className="surface-card"
+              style={{ textAlign: 'center', padding: '28px' }}
+            >
+              <p
+                style={{
+                  fontSize: '0.84rem',
+                  color: 'var(--text-secondary)',
+                  marginBottom: '10px',
+                }}
+              >
+                Không có Case nào khớp với bộ lọc.
+              </p>
+              <button
+                type="button"
+                className="btn btn-sm btn-ghost"
+                onClick={handleResetFilters}
+              >
+                <RotateCcw size={13} />
+                Đặt lại bộ lọc
+              </button>
+            </div>
+          ) : (
+            <div className={styles.caseGrid}>
+              {filteredCharacters.map((ch) => (
+                <article key={ch.id} className={styles.caseCard}>
+                  <div className={styles.caseCardHeader}>
+                    <CaseAvatar
+                      name={ch.name}
+                      rarity={ch.rarity}
+                      faction={ch.faction}
+                      role={ch.role}
+                      unowned={ch.ownership_status === 'unowned'}
+                      size="lg"
+                    />
+                    <div className={styles.caseCardInfo}>
+                      <div className={styles.rowTop}>
+                        <div className={styles.caseNameRow}>
+                          <span className={styles.caseName}>{ch.name}</span>
+                          <SampleDataTag isSample={ch.is_sample} />
+                        </div>
+                        <span
+                          className={`${styles.pill} ${
+                            ch.ownership_status === 'in_use'
+                              ? styles.pillEmerald
+                              : ch.ownership_status === 'benched'
+                                ? styles.pillSky
+                                : styles.pillCrimson
+                          }`}
+                        >
+                          {OWNERSHIP_LABELS[ch.ownership_status]}
+                        </span>
+                      </div>
+                      <div
+                        className={styles.tagRow}
+                        style={{ marginTop: '4px' }}
+                      >
+                        <StarBar stars={ch.stars} />
+                        <span
+                          style={{
+                            fontSize: '0.73rem',
+                            color: 'var(--text-muted)',
+                          }}
+                        >
+                          · {ch.role}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className={styles.caseStatsStrip}>
+                    <div className={styles.caseStatCell}>
+                      <span className={styles.caseStatLabel}>Cấp / Đột biến</span>
+                      <span className={`${styles.caseStatVal} mono-num`}>
+                        Lv.{ch.level} · +{ch.augment_tier}
+                      </span>
+                    </div>
+                    <div className={styles.caseStatCell}>
+                      <span className={styles.caseStatLabel}>Vibration Arm</span>
+                      <span
+                        className={styles.caseStatVal}
+                        style={{
+                          color: ch.vibration_arm_owned
+                            ? 'var(--accent-emerald-bright)'
+                            : '#ff9498',
+                        }}
+                      >
+                        {ch.vibration_arm_owned
+                          ? `${ch.vibration_arm_stars}★ Đã mở`
+                          : 'Chưa mở'}
+                      </span>
+                    </div>
+                    <div className={styles.caseStatCell}>
+                      <span className={styles.caseStatLabel}>Phe</span>
+                      <FactionBadge faction={ch.faction} />
+                    </div>
+                  </div>
+
+                  <div
+                    style={{
+                      fontSize: '0.77rem',
+                      color: 'var(--text-secondary)',
+                      flex: 1,
+                    }}
+                  >
+                    <strong style={{ color: 'var(--text-primary)' }}>
+                      Gear:
+                    </strong>{' '}
+                    {ch.gear_summary}
+                    {ch.skill_notes && (
+                      <div
+                        style={{
+                          marginTop: '3px',
+                          color: 'var(--text-muted)',
+                          fontSize: '0.75rem',
+                        }}
+                      >
+                        {ch.skill_notes}
+                      </div>
+                    )}
+                  </div>
+
+                  <div
+                    className={styles.rowTop}
+                    style={{
+                      paddingTop: '8px',
+                      borderTop: '1px solid var(--border-subtle)',
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontSize: '0.72rem',
+                        color: 'var(--text-muted)',
+                      }}
+                    >
+                      {ch.vibration_arm_name || 'Chưa gắn tên trấn'}
+                    </span>
+                    <div className={styles.tagRow}>
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-ghost"
+                        onClick={() => setEditingChar(ch)}
+                        aria-label={`Sửa ${ch.name}`}
+                      >
+                        <Edit2 size={12} />
+                        Sửa
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-ghost"
+                        onClick={() => handleDeleteCharacter(ch)}
+                        aria-label={`Xóa ${ch.name}`}
+                      >
+                        <Trash2 size={12} />
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </>
+      )}
+
+      {/* SUB-VIEW 2: Ranked CP Priorities & 9 Subsystems Matrix */}
+      {subView === 'subsystems' && (
+        <div className={styles.twoCol}>
+          <section className="surface-card">
+            <div className={styles.sectionHeader}>
+              <h2 className={styles.sectionTitle}>
+                <TrendingUp size={16} color="var(--accent-crimson)" />
+                Bảng Xếp hạng Ưu tiên Nâng cấp
+              </h2>
+            </div>
+
+            <div className={styles.dividedList}>
+              {priorities.map((rec, index) => (
+                <div key={rec.id} className={styles.listRow}>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div className={styles.rowTop} style={{ marginBottom: '3px' }}>
+                      <strong style={{ fontSize: '0.85rem' }}>
+                        {rec.is_warning ? (
+                          <>
+                            <AlertOctagon
+                              size={14}
+                              style={{
+                                verticalAlign: 'text-bottom',
+                                marginRight: '5px',
+                                color: 'var(--accent-amber)',
+                              }}
+                            />
+                            {rec.title}
+                          </>
+                        ) : (
+                          `#${index + 1}. ${rec.title}`
+                        )}
+                      </strong>
+                      <span
+                        className={`${styles.pill} ${
+                          rec.is_warning
+                            ? styles.pillAmber
+                            : rec.priority_score >= 85
+                              ? styles.pillCrimson
+                              : styles.pillSky
+                        } mono-num`}
+                      >
+                        {rec.urgency_label} · {rec.priority_score}đ
+                      </span>
+                    </div>
+                    <p
+                      style={{
+                        fontSize: '0.79rem',
+                        color: 'var(--text-secondary)',
+                      }}
+                    >
+                      {rec.reason}
+                    </p>
+                    <div
+                      style={{
+                        fontSize: '0.77rem',
+                        color: rec.is_warning
+                          ? 'var(--accent-gold-bright)'
+                          : 'var(--accent-emerald-bright)',
+                        marginTop: '3px',
+                      }}
+                    >
+                      → {rec.action_step}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="surface-card">
+            <div className={styles.sectionHeader}>
+              <h2 className={styles.sectionTitle}>
+                9 Hệ thống Tăng CP Bản Global
+              </h2>
+              <span className={`${styles.pill} mono-num`}>
+                TB: {avgCompletion}%
+              </span>
+            </div>
+
+            <div className={styles.dividedList}>
+              {roster.subsystems.map((sub) => (
+                <div key={sub.id} className={styles.listRow}>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div className={styles.rowTop} style={{ marginBottom: '4px' }}>
+                      <strong style={{ fontSize: '0.84rem' }}>
+                        {sub.vn_label}
+                      </strong>
+                      <div className={styles.tagRow}>
+                        <span className={`${styles.pill} ${styles.pillAmber} mono-num`}>
+                          Trọng số {sub.cp_efficiency_weight}/10
+                        </span>
+                        <VerifiedBadge status={sub.verified_status} />
+                      </div>
+                    </div>
+
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '10px',
+                        margin: '6px 0',
+                      }}
+                    >
+                      <input
+                        type="range"
+                        min={0}
+                        max={100}
+                        aria-label={`Tiến độ ${sub.vn_label}`}
+                        value={sub.completion_percent}
+                        onChange={(e) =>
+                          handleSubsystemPercent(sub.id, Number(e.target.value))
+                        }
+                        style={{ flex: 1 }}
+                      />
+                      <span
+                        className="mono-num"
+                        style={{
+                          fontSize: '0.79rem',
+                          fontWeight: 700,
+                          width: '36px',
+                          textAlign: 'right',
+                        }}
+                      >
+                        {sub.completion_percent}%
+                      </span>
+                    </div>
+
+                    <input
+                      type="text"
+                      className="input-field"
+                      style={{ height: '30px', fontSize: '0.78rem' }}
+                      value={sub.current_tier}
+                      onChange={(e) =>
+                        handleSubsystemPercent(
+                          sub.id,
+                          sub.completion_percent,
+                          e.target.value
+                        )
+                      }
+                    />
+
+                    {sub.spending_roi_warning && (
+                      <div
+                        className={styles.warningBox}
+                        style={{ marginTop: '6px', fontSize: '0.76rem' }}
+                      >
+                        {sub.spending_roi_warning}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+      )}
+
+      {/* SUB-VIEW 3: Dedicated Video Audit Studio */}
+      {subView === 'video' && <VideoAuditStudio />}
+
+      {/* Modal: Add / Edit Character */}
+      <Modal
+        open={Boolean(editingChar)}
+        title={
+          editingChar?.name
+            ? `Chỉnh sửa Case: ${editingChar.name}`
+            : 'Thêm Case Mới'
+        }
+        onClose={() => setEditingChar(null)}
+        wide
+        footer={
+          <>
+            <button
+              type="button"
+              className="btn btn-ghost"
+              onClick={() => setEditingChar(null)}
+            >
+              Hủy
+            </button>
+            <button
+              type="button"
+              id="btn-save-character"
+              className="btn btn-primary"
+              onClick={handleSaveCharacter}
+            >
+              Lưu Case
+            </button>
+          </>
+        }
+      >
+        {editingChar && (
           <div className={styles.formGrid}>
             <label className={styles.fieldLabel}>
               <span>Tên Case *</span>
@@ -268,7 +695,7 @@ export function RosterAuditPage({
                 id="input-char-name"
                 type="text"
                 className="input-field"
-                placeholder="VD: Anna, Morai, Kiki..."
+                placeholder="VD: Anna, Nüba, Morai..."
                 value={editingChar.name}
                 onChange={(e) =>
                   setEditingChar({ ...editingChar, name: e.target.value })
@@ -365,7 +792,10 @@ export function RosterAuditPage({
                 onChange={(e) =>
                   setEditingChar({
                     ...editingChar,
-                    stars: Math.max(0, Math.min(7, Number(e.target.value) || 0)),
+                    stars: Math.max(
+                      0,
+                      Math.min(7, Number(e.target.value) || 0)
+                    ),
                   })
                 }
               />
@@ -405,7 +835,7 @@ export function RosterAuditPage({
             </label>
 
             <label className={styles.fieldLabel}>
-              <span>Vibration Arm (Vũ khí riêng)</span>
+              <span>Vibration Arm (Trấn phái)</span>
               <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                 <input
                   type="checkbox"
@@ -469,7 +899,7 @@ export function RosterAuditPage({
             </label>
 
             <label className={styles.fieldLabel}>
-              <span>Ghi chú Kỹ năng / Điểm mạnh</span>
+              <span>Ghi chú Kỹ năng</span>
               <input
                 type="text"
                 className="input-field"
@@ -483,353 +913,8 @@ export function RosterAuditPage({
               />
             </label>
           </div>
-
-          <div
-            style={{
-              display: 'flex',
-              gap: '10px',
-              marginTop: '14px',
-              justifyContent: 'flex-end',
-            }}
-          >
-            <button
-              type="button"
-              className="btn btn-ghost"
-              onClick={() => setEditingChar(null)}
-            >
-              Hủy
-            </button>
-            <button
-              type="button"
-              id="btn-save-character"
-              className="btn btn-primary"
-              onClick={handleSaveCharacter}
-            >
-              Lưu Nhân vật
-            </button>
-          </div>
-        </section>
-      )}
-
-      {/* Priority Upgrade Table + Character Roster CRUD */}
-      <div className={styles.twoCol}>
-        {/* Character Roster CRUD */}
-        <section className="surface-card">
-          <div className={styles.sectionHeader}>
-            <h2 className={styles.sectionTitle}>
-              <ShieldCheck size={18} color="var(--accent-amber)" />
-              Danh sách Nhân vật ({filteredCharacters.length}/
-              {roster.characters.length})
-            </h2>
-          </div>
-
-          <div className={styles.filterBar}>
-            <input
-              id="input-filter-char-search"
-              type="text"
-              className="input-field"
-              placeholder="Tìm tên tướng, ghi chú..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-            <select
-              className="select-field"
-              value={factionFilter}
-              onChange={(e) => setFactionFilter(e.target.value)}
-            >
-              <option value="ALL">Tất cả Phe</option>
-              {FACTIONS.map((f) => (
-                <option key={f} value={f}>
-                  {f}
-                </option>
-              ))}
-            </select>
-            <select
-              className="select-field"
-              value={roleFilter}
-              onChange={(e) => setRoleFilter(e.target.value)}
-            >
-              <option value="ALL">Tất cả Vai trò</option>
-              {ROLES.map((r) => (
-                <option key={r} value={r}>
-                  {r}
-                </option>
-              ))}
-            </select>
-            <select
-              className="select-field"
-              value={rarityFilter}
-              onChange={(e) => setRarityFilter(e.target.value)}
-            >
-              <option value="ALL">Mọi Độ hiếm</option>
-              {RARITIES.map((r) => (
-                <option key={r} value={r}>
-                  {r}
-                </option>
-              ))}
-            </select>
-            <select
-              className="select-field"
-              value={ownerFilter}
-              onChange={(e) => setOwnerFilter(e.target.value)}
-            >
-              <option value="ALL">Mọi Trạng thái</option>
-              <option value="in_use">Đang dùng</option>
-              <option value="benched">Dự bị</option>
-              <option value="unowned">Chưa có</option>
-            </select>
-          </div>
-
-          <div className={styles.itemList}>
-            {filteredCharacters.length === 0 ? (
-              <div className={styles.rowCard} style={{ alignItems: 'center', padding: '20px' }}>
-                <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
-                  Không có Case nào khớp với bộ lọc hiện tại.
-                </p>
-                <button
-                  type="button"
-                  className="btn btn-sm btn-ghost"
-                  onClick={handleResetFilters}
-                >
-                  <RotateCcw size={13} />
-                  Đặt lại bộ lọc
-                </button>
-              </div>
-            ) : (
-              filteredCharacters.map((ch) => (
-                <div
-                  key={ch.id}
-                  className={`${styles.rowCard} ${getDossierClass(ch.rarity)}`}
-                >
-                  <div className={styles.rowTop}>
-                    <div className={styles.tagRow}>
-                      <strong
-                        style={{
-                          fontSize: '1.02rem',
-                          fontFamily: 'var(--font-display)',
-                        }}
-                      >
-                        {ch.name}
-                      </strong>
-                      <RarityBadge rarity={ch.rarity} />
-                      <StarBar stars={ch.stars} />
-                      <span
-                        className={`${styles.pill} ${
-                          ch.ownership_status === 'in_use'
-                            ? styles.pillEmerald
-                            : ch.ownership_status === 'benched'
-                              ? styles.pillSky
-                              : styles.pillCrimson
-                        }`}
-                      >
-                        {OWNERSHIP_LABELS[ch.ownership_status]}
-                      </span>
-                      <SampleDataTag isSample={ch.is_sample} />
-                    </div>
-
-                    <div className={styles.tagRow}>
-                      <button
-                        type="button"
-                        className="btn btn-sm btn-ghost"
-                        onClick={() => setEditingChar(ch)}
-                        aria-label={`Sửa ${ch.name}`}
-                      >
-                        <Edit2 size={13} />
-                        Sửa
-                      </button>
-                      <button
-                        type="button"
-                        className="btn btn-sm btn-ghost"
-                        onClick={() => handleDeleteCharacter(ch)}
-                        aria-label={`Xóa ${ch.name}`}
-                      >
-                        <Trash2 size={13} />
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className={styles.tagRow}>
-                    <FactionBadge faction={ch.faction} />
-                    <span className={styles.pill}>{ch.role}</span>
-                    <span className={`${styles.pill} mono-num`}>
-                      Lv.{ch.level} · Aug +{ch.augment_tier}
-                    </span>
-                    <span
-                      className={`${styles.pill} ${
-                        ch.vibration_arm_owned
-                          ? styles.pillEmerald
-                          : styles.pillCrimson
-                      }`}
-                    >
-                      Vibration Arm:{' '}
-                      {ch.vibration_arm_owned
-                        ? `${ch.vibration_arm_name || 'Đã mở'} (${ch.vibration_arm_stars}★)`
-                        : 'Chưa mở'}
-                    </span>
-                  </div>
-
-                  <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-                    Gear: {ch.gear_summary}
-                  </div>
-                  {ch.skill_notes && (
-                    <div style={{ fontSize: '0.81rem', color: 'var(--text-muted)' }}>
-                      {ch.skill_notes}
-                    </div>
-                  )}
-                </div>
-              ))
-            )}
-          </div>
-        </section>
-
-        {/* Ranked Priority Upgrade Table */}
-        <section className="surface-card">
-          <div className={styles.sectionHeader}>
-            <h2 className={styles.sectionTitle}>
-              <TrendingUp size={18} color="var(--accent-crimson)" />
-              Thứ tự Ưu tiên Nâng cấp (Tối ưu CP / Tài nguyên)
-            </h2>
-          </div>
-
-          <div className={styles.itemList}>
-            {priorities.map((rec, index) => (
-              <div
-                key={rec.id}
-                className={styles.rowCard}
-                style={
-                  rec.is_warning
-                    ? {
-                        borderColor: 'rgba(226, 164, 59, 0.35)',
-                        background: 'rgba(226, 164, 59, 0.06)',
-                      }
-                    : undefined
-                }
-              >
-                <div className={styles.rowTop}>
-                  <strong>
-                    {rec.is_warning ? (
-                      <>
-                        <AlertOctagon
-                          size={15}
-                          style={{
-                            verticalAlign: 'text-bottom',
-                            marginRight: '6px',
-                            color: 'var(--accent-amber)',
-                          }}
-                        />
-                        {rec.title}
-                      </>
-                    ) : (
-                      `#${index + 1}. ${rec.title}`
-                    )}
-                  </strong>
-                  <span
-                    className={`${styles.pill} ${
-                      rec.is_warning
-                        ? styles.pillAmber
-                        : rec.priority_score >= 85
-                          ? styles.pillCrimson
-                          : styles.pillSky
-                    } mono-num`}
-                  >
-                    {rec.urgency_label} ({rec.priority_score}đ)
-                  </span>
-                </div>
-                <p style={{ fontSize: '0.83rem', color: 'var(--text-secondary)' }}>
-                  {rec.reason}
-                </p>
-                <div style={{ fontSize: '0.81rem', color: 'var(--accent-emerald)' }}>
-                  → {rec.action_step}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      </div>
-
-      {/* 9 Verified Global CP Subsystems Tracker */}
-      <section className="surface-card">
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>
-            9 Hạng mục Hệ thống Tăng Lực chiến Bản Global
-          </h2>
-          <span className={styles.pill}>
-            Kéo thanh % để cập nhật tiến độ thực tế của tài khoản
-          </span>
-        </div>
-
-        <div className={styles.twoCol}>
-          {roster.subsystems.map((sub) => (
-            <div key={sub.id} className={styles.rowCard}>
-              <div className={styles.rowTop}>
-                <strong>{sub.vn_label}</strong>
-                <VerifiedBadge status={sub.verified_status} />
-              </div>
-
-              <div className={styles.tagRow}>
-                <span className={styles.pill}>Global: {sub.global_term}</span>
-                <span className={`${styles.pill} ${styles.pillAmber} mono-num`}>
-                  Hiệu suất CP: {sub.cp_efficiency_weight}/10
-                </span>
-              </div>
-
-              <div className={styles.progressTrack}>
-                <div
-                  className={styles.progressFill}
-                  style={{ width: `${sub.completion_percent}%` }}
-                />
-              </div>
-
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '10px',
-                }}
-              >
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  aria-label={`Tiến độ ${sub.vn_label}`}
-                  value={sub.completion_percent}
-                  onChange={(e) =>
-                    handleSubsystemPercent(sub.id, Number(e.target.value))
-                  }
-                  style={{ flex: 1 }}
-                />
-                <span className="mono-num" style={{ fontSize: '0.83rem' }}>
-                  {sub.completion_percent}%
-                </span>
-              </div>
-
-              <input
-                type="text"
-                className="input-field"
-                style={{ minHeight: '34px', fontSize: '0.82rem' }}
-                value={sub.current_tier}
-                onChange={(e) =>
-                  handleSubsystemPercent(
-                    sub.id,
-                    sub.completion_percent,
-                    e.target.value
-                  )
-                }
-              />
-
-              {sub.spending_roi_warning ? (
-                <div className={styles.warningBox}>
-                  {sub.spending_roi_warning}
-                </div>
-              ) : (
-                <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                  {sub.bottleneck_note}
-                </p>
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
+        )}
+      </Modal>
     </div>
   );
 }

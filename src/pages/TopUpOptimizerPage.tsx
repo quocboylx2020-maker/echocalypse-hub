@@ -22,11 +22,13 @@ import { VerifiedBadge } from '../components/StatusBadge';
 import type { RoiTier } from '../types/schemas';
 import styles from './PageCommon.module.css';
 
+type CatalogTab = 'packs' | 'channels';
+
 const ROI_LABELS: Record<RoiTier, { text: string; cls: string }> = {
-  must_buy: { text: 'Nên mua (#1 ROI)', cls: 'pillEmerald' },
-  good_value: { text: 'Đáng tiền', cls: 'pillSky' },
-  situational: { text: 'Tùy tình huống', cls: 'pillAmber' },
-  trap_skip: { text: 'Kém hiệu quả / Bỏ qua', cls: 'pillCrimson' },
+  must_buy: { text: 'Ưu tiên #1', cls: 'pillEmerald' },
+  good_value: { text: 'Đáng mua', cls: 'pillSky' },
+  situational: { text: 'Tình huống', cls: 'pillAmber' },
+  trap_skip: { text: 'Bẫy ROI · Bỏ qua', cls: 'pillCrimson' },
 };
 
 export function TopUpOptimizerPage() {
@@ -38,6 +40,7 @@ export function TopUpOptimizerPage() {
   const [goal, setGoal] = useState<SpendGoal>('long_term');
   const [includeUnverifiedInGame, setIncludeUnverifiedInGame] =
     useState<boolean>(true);
+  const [catalogTab, setCatalogTab] = useState<CatalogTab>('packs');
 
   const [spendName, setSpendName] = useState('');
   const [spendChannel, setSpendChannel] = useState('GTarcade Web Joint Bills');
@@ -157,43 +160,36 @@ export function TopUpOptimizerPage() {
 
   return (
     <div className={styles.pageStack}>
+      {/* Compact Header + Quick Preset Bar */}
       <div className={styles.pageHeader}>
         <div>
-          <h1 className={styles.pageTitle}>
-            Máy tính Gói nạp & Tối ưu Ngân sách (Global)
-          </h1>
+          <h1 className={styles.pageTitle}>Tối ưu Gói nạp & Kỷ luật Ngân sách</h1>
           <p className={styles.pageSubtitle}>
-            So sánh Mobile Android, Steam Wallet và GTarcade Web (+10% Joint Bills); gợi ý giỏ mua đúng mảnh ghép đội hình còn thiếu và kiểm soát FOMO.
+            So sánh GTarcade Web (+10% Joint Bills), Steam và Google Play; gợi ý giỏ mua khớp nút thắt CP.
           </p>
+        </div>
+
+        <div className={styles.segmentedBar} aria-label="Mốc ngân sách nhanh">
+          {[0, 130000, 250000, 500000, 1000000].map((preset) => (
+            <button
+              key={preset}
+              type="button"
+              className={`${styles.segmentBtn} mono-num ${budgetInput === preset ? styles.segmentBtnActive : ''}`}
+              onClick={() => setBudgetInput(preset)}
+            >
+              {preset === 0
+                ? '0 ₫'
+                : `${(preset / 1000).toLocaleString('vi-VN')}k`}
+            </button>
+          ))}
         </div>
       </div>
 
-      {/* Filter Bar */}
-      <section className="surface-card">
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>
-            <Calculator size={18} color="var(--accent-amber)" />
-            Bộ lọc Ngân sách & Mục tiêu Nạp
-          </h2>
-          <div className={styles.tabPills}>
-            {[0, 130000, 250000, 500000, 1000000].map((preset) => (
-              <button
-                key={preset}
-                type="button"
-                className={`${styles.tabPillBtn} ${budgetInput === preset ? styles.tabPillActive : ''}`}
-                onClick={() => setBudgetInput(preset)}
-              >
-                {preset === 0
-                  ? '0 ₫ (F2P)'
-                  : `${(preset / 1000).toLocaleString('vi-VN')}k`}
-              </button>
-            ))}
-          </div>
-        </div>
-
+      {/* Budget Simulator Controls */}
+      <section className="surface-card" style={{ padding: '15px 16px' }}>
         <div className={styles.formGrid}>
           <label className={styles.fieldLabel}>
-            <span>Ngân sách dự kiến đợt này (VNĐ)</span>
+            <span>Ngân sách đợt này (VNĐ)</span>
             <input
               id="input-topup-budget"
               type="number"
@@ -215,9 +211,9 @@ export function TopUpOptimizerPage() {
               value={timeframe}
               onChange={(e) => setTimeframe(e.target.value as SpendTimeframe)}
             >
-              <option value="month">Theo Tháng (Ưu tiên Thẻ tháng & bền vững)</option>
-              <option value="banner">Theo Đợt Banner UR/MR (BOGO / Raven Pact)</option>
-              <option value="week">Ngắn hạn trong Tuần</option>
+              <option value="month">Theo tháng (Thẻ tháng)</option>
+              <option value="banner">Theo đợt Banner UR/MR</option>
+              <option value="week">Ngắn hạn trong tuần</option>
             </select>
           </label>
 
@@ -229,15 +225,15 @@ export function TopUpOptimizerPage() {
               value={goal}
               onChange={(e) => setGoal(e.target.value as SpendGoal)}
             >
-              <option value="long_term">Tích Iridimorphite dài hạn (ROI cao nhất)</option>
+              <option value="long_term">Tích Iridimorphite dài hạn</option>
               <option value="pulls">Đủ lượt quay Banner / Trấn</option>
-              <option value="gear_cp">Đẩy Vibration Arm / Chimera / Artifact</option>
-              <option value="star_up">Nâng sao đột phá UR/MR chủ lực</option>
+              <option value="gear_cp">Đẩy Vibration Arm / Chimera</option>
+              <option value="star_up">Nâng sao đột phá chủ lực</option>
             </select>
           </label>
 
           <label className={styles.fieldLabel}>
-            <span>Tỷ giá quy đổi 1 USD (VNĐ)</span>
+            <span>Tỷ giá 1 USD (VNĐ)</span>
             <input
               id="input-fx-rate"
               type="number"
@@ -259,21 +255,19 @@ export function TopUpOptimizerPage() {
         </div>
 
         <div
+          className={styles.rowTop}
           style={{
-            marginTop: '12px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '12px',
-            flexWrap: 'wrap',
+            marginTop: '11px',
+            paddingTop: '10px',
+            borderTop: '1px solid var(--border-subtle)',
           }}
         >
           <label
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '8px',
-              fontSize: '0.82rem',
+              gap: '7px',
+              fontSize: '0.79rem',
               color: 'var(--text-secondary)',
               cursor: 'pointer',
             }}
@@ -284,91 +278,92 @@ export function TopUpOptimizerPage() {
               checked={includeUnverifiedInGame}
               onChange={(e) => setIncludeUnverifiedInGame(e.target.checked)}
             />
-            Bao gồm gói In-Game ước tính (Monthly Card / Raven Pact / BOGO — cần ảnh xác minh)
+            Tính cả gói In-Game ước tính (cần chụp ảnh shop xác minh)
           </label>
-          <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-            Joint Bills hiện có: <strong className="mono-num">{account.owned_joint_bills} JB</strong>
-          </span>
-        </div>
 
-        <p style={{ marginTop: '8px', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-          {packs.fx_reference_note}
-        </p>
+          <div className={styles.tagRow}>
+            <span className={`${styles.pill} ${styles.pillAmber} mono-num`}>
+              Số dư: {account.owned_joint_bills} JB
+            </span>
+            <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+              <Calculator size={12} style={{ verticalAlign: 'text-bottom', marginRight: '3px' }} />
+              {packs.fx_reference_note}
+            </span>
+          </div>
+        </div>
       </section>
 
-      {/* Side-by-Side: Optimal Buy Basket vs Hold/Wait Scenario */}
+      {/* Anti-FOMO Side-by-Side Comparison: Buy vs Hold */}
       <div className={styles.twoCol}>
         <section className="surface-card">
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>
-              <Sparkles size={18} color="var(--accent-emerald)" />
-              Kịch bản A: Giỏ Gói Mua Tối Ưu Trong Hạn Mức
+              <Sparkles size={16} color="var(--accent-emerald)" />
+              Kịch bản A · Đề xuất Giỏ Mua
             </h2>
+            <span
+              className={`${styles.pill} ${
+                plan.verdict === 'hold_budget' ? styles.pillAmber : styles.pillEmerald
+              } mono-num`}
+            >
+              Tổng chi: ~{plan.total_paid_vnd.toLocaleString('vi-VN')} ₫
+            </span>
           </div>
 
-          <div
-            className={styles.rowCard}
-            style={{
-              borderColor:
-                plan.verdict === 'hold_budget'
-                  ? 'rgba(226, 164, 59, 0.4)'
-                  : 'rgba(46, 184, 122, 0.4)',
-              marginBottom: '12px',
-            }}
-          >
-            <strong>{plan.verdict_headline}</strong>
-            <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
+          <div className={styles.infoBox} style={{ marginBottom: '12px' }}>
+            <div style={{ fontWeight: 700, color: 'var(--text-primary)', marginBottom: '3px' }}>
+              {plan.verdict_headline}
+            </div>
+            <div style={{ color: 'var(--text-secondary)', marginBottom: '6px' }}>
               {plan.verdict_explanation}
-            </p>
-            <div
-              style={{
-                fontSize: '0.82rem',
-                color: 'var(--accent-amber)',
-                fontWeight: 500,
-              }}
-            >
-              Quy trình thanh toán chuẩn: {plan.joint_bills_execution_plan}
+            </div>
+            <div style={{ fontWeight: 600 }}>
+              Thanh toán tối ưu: {plan.joint_bills_execution_plan}
             </div>
           </div>
 
           {plan.has_unverified_in_basket && (
             <div className={styles.warningBox} style={{ marginBottom: '12px' }}>
               <AlertTriangle
-                size={14}
-                style={{ verticalAlign: 'text-bottom', marginRight: '6px' }}
+                size={13}
+                style={{ verticalAlign: 'text-bottom', marginRight: '5px' }}
               />
-              Giỏ đề xuất đang chứa gói In-Game gắn nhãn <strong>Chưa xác minh</strong>. Hãy chụp màn hình cửa hàng trong game gửi lệnh <code>parse-img</code> trước khi bấm mua để xác nhận đúng vật phẩm & giá!
+              Có gói In-Game <strong>Chưa xác minh</strong>. Chụp ảnh cửa hàng gửi lệnh{' '}
+              <code>parse-img</code> trước khi thanh toán.
             </div>
           )}
 
-          <div className={styles.itemList}>
+          <div className={styles.dividedList}>
             {plan.free_claims.map((fp) => (
-              <div key={fp.id} className={styles.rowCard}>
-                <div className={styles.rowTop}>
-                  <strong>[0 ₫ Bắt buộc lấy] {fp.name}</strong>
+              <div key={fp.id} className={styles.listRow} style={{ flexDirection: 'column', gap: '4px' }}>
+                <div className={styles.rowTop} style={{ width: '100%' }}>
+                  <strong style={{ fontSize: '0.84rem' }}>{fp.name}</strong>
                   <span className={`${styles.pill} ${styles.pillEmerald}`}>
-                    MIỄN PHÍ
+                    0 ₫ · Nhận ngay
                   </span>
                 </div>
-                <div style={{ fontSize: '0.81rem', color: 'var(--text-secondary)' }}>
+                <div style={{ fontSize: '0.77rem', color: 'var(--text-secondary)' }}>
                   {fp.items_received.join(' · ')}
                 </div>
               </div>
             ))}
 
             {plan.recommended_paid_basket.map((item) => (
-              <div key={item.id} className={styles.rowCard}>
-                <div className={styles.rowTop}>
-                  <strong>{item.name}</strong>
+              <div key={item.id} className={styles.listRow} style={{ flexDirection: 'column', gap: '6px' }}>
+                <div className={styles.rowTop} style={{ width: '100%' }}>
+                  <div className={styles.tagRow}>
+                    <strong style={{ fontSize: '0.86rem' }}>{item.name}</strong>
+                    <VerifiedBadge status={item.verified_status} />
+                  </div>
+
                   <div className={styles.tagRow}>
                     <span className={`${styles.pill} ${styles.pillAmber} mono-num`}>
-                      ~{item.dynamic_vnd.toLocaleString('vi-VN')} ₫ ($
-                      {item.price_original})
+                      ~{item.dynamic_vnd.toLocaleString('vi-VN')} ₫ (${item.price_original})
                     </span>
                     <button
                       type="button"
                       className="btn btn-sm btn-ghost"
-                      title="Ghi nhanh gói này vào sổ chi tiêu tháng"
+                      title="Ghi vào sổ chi tiêu tháng"
                       onClick={() =>
                         addSpendingRecord(
                           item.name,
@@ -379,29 +374,24 @@ export function TopUpOptimizerPage() {
                         )
                       }
                     >
-                      <PlusCircle size={13} />
+                      <PlusCircle size={12} />
                       Ghi chi
                     </button>
                   </div>
                 </div>
-                <div className={styles.tagRow}>
-                  <VerifiedBadge status={item.verified_status} />
-                  {item.joint_bills_cost ? (
-                    <span className={`${styles.pill} mono-num`}>
-                      Trừ {item.joint_bills_cost} Joint Bills
-                    </span>
-                  ) : null}
-                </div>
-                <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
+
+                <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+                  {item.joint_bills_cost ? `Trừ ${item.joint_bills_cost} JB · ` : ''}
                   {item.advisor_note}
                 </div>
+
                 {item.matched_bottlenecks.length > 0 && (
-                  <div style={{ fontSize: '0.8rem', color: 'var(--accent-emerald)' }}>
+                  <div style={{ fontSize: '0.76rem', color: 'var(--accent-emerald-bright)' }}>
                     <CheckCircle
-                      size={13}
-                      style={{ verticalAlign: 'text-bottom', marginRight: '5px' }}
+                      size={12}
+                      style={{ verticalAlign: 'text-bottom', marginRight: '4px' }}
                     />
-                    Gỡ trực tiếp nút thắt: {item.matched_bottlenecks.join('; ')}
+                    Gỡ nút thắt: {item.matched_bottlenecks.join('; ')}
                   </div>
                 )}
               </div>
@@ -409,35 +399,40 @@ export function TopUpOptimizerPage() {
           </div>
         </section>
 
-        <section className="surface-card">
-          <div className={styles.sectionHeader}>
-            <h2 className={styles.sectionTitle}>
-              <ShieldOff size={18} color="var(--accent-sky)" />
-              Kịch bản B: {plan.hold_scenario_comparison.title}
-            </h2>
-          </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <section className="surface-card">
+            <div className={styles.sectionHeader}>
+              <h2 className={styles.sectionTitle}>
+                <ShieldOff size={16} color="var(--accent-sky)" />
+                Kịch bản B · Giữ Ngân Sách (0 ₫)
+              </h2>
+            </div>
 
-          <div className={styles.itemList}>
-            {plan.hold_scenario_comparison.benefits.map((b, i) => (
-              <div key={i} className={styles.rowCard}>
-                <p style={{ fontSize: '0.85rem' }}>{b}</p>
-              </div>
-            ))}
+            <div className={styles.dividedList} style={{ marginBottom: '10px' }}>
+              {plan.hold_scenario_comparison.benefits.map((b, i) => (
+                <div key={i} className={styles.listRow}>
+                  <span style={{ fontSize: '0.81rem', color: 'var(--text-secondary)' }}>
+                    {b}
+                  </span>
+                </div>
+              ))}
+            </div>
+
             <div className={styles.warningBox}>
-              <strong>Khi nào nên chọn Giữ Ngân Sách?</strong>{' '}
+              <strong>Nên dừng nạp khi:</strong>{' '}
               {plan.hold_scenario_comparison.when_to_choose_hold}
             </div>
-          </div>
+          </section>
 
-          {/* Monthly Spending Discipline Tracker */}
-          <div style={{ marginTop: '20px' }}>
+          {/* Monthly Spending Discipline Card */}
+          <section className="surface-card">
             <div className={styles.sectionHeader}>
               <h3 className={styles.sectionTitle}>
-                <Wallet size={17} color="var(--accent-amber)" />
-                Kiểm soát Chi tiêu Tháng ({monthRatio}%)
+                <Wallet size={16} color="var(--accent-amber)" />
+                Kỷ luật Chi tiêu Tháng ({monthRatio}%)
               </h3>
               <div className={styles.tagRow}>
-                <span className="mono-num" style={{ fontSize: '0.83rem' }}>
+                <span className="mono-num" style={{ fontSize: '0.8rem', fontWeight: 600 }}>
                   {account.spent_vnd_current_month.toLocaleString('vi-VN')} /{' '}
                   {account.budget_vnd_monthly.toLocaleString('vi-VN')} ₫
                 </span>
@@ -468,11 +463,11 @@ export function TopUpOptimizerPage() {
               />
             </div>
 
-            <div className={styles.formGrid} style={{ marginBottom: '10px' }}>
+            <div className={styles.formGrid} style={{ marginBottom: '8px' }}>
               <input
                 type="text"
                 className="input-field"
-                placeholder="Tên gói vừa nạp..."
+                placeholder="Tên gói vừa mua..."
                 value={spendName}
                 onChange={(e) => setSpendName(e.target.value)}
               />
@@ -493,156 +488,239 @@ export function TopUpOptimizerPage() {
                 <option value="Google Play Android">Google Play Android</option>
               </select>
             </div>
+
             <button
               type="button"
               id="btn-log-spending"
               className="btn btn-sm btn-primary"
               onClick={handleLogPurchase}
             >
-              <PlusCircle size={14} />
-              Ghi nhận giao dịch vào tháng này
+              <PlusCircle size={13} />
+              Ghi giao dịch
             </button>
 
             {packs.spending_history.length > 0 && (
-              <div className={styles.itemList} style={{ marginTop: '12px' }}>
+              <div className={styles.dividedList} style={{ marginTop: '12px' }}>
                 {packs.spending_history.map((tx) => (
-                  <div key={tx.id} className={styles.rowCard}>
-                    <div className={styles.rowTop}>
-                      <span>
-                        <strong>{tx.pack_name}</strong> ({tx.channel} · {tx.date})
-                      </span>
-                      <div className={styles.tagRow}>
-                        <strong className="mono-num">
-                          {tx.amount_vnd.toLocaleString('vi-VN')} ₫
-                        </strong>
-                        <button
-                          type="button"
-                          className="btn btn-sm btn-ghost"
-                          aria-label={`Xóa giao dịch ${tx.pack_name}`}
-                          onClick={() =>
-                            handleDeletePurchase(tx.id, tx.amount_vnd)
-                          }
-                        >
-                          <Trash2 size={13} />
-                        </button>
+                  <div key={tx.id} className={styles.listRow}>
+                    <div>
+                      <div style={{ fontSize: '0.82rem', fontWeight: 600 }}>
+                        {tx.pack_name}
                       </div>
+                      <div style={{ fontSize: '0.73rem', color: 'var(--text-muted)' }}>
+                        {tx.channel} · {tx.date}
+                      </div>
+                    </div>
+                    <div className={styles.tagRow}>
+                      <strong className="mono-num" style={{ fontSize: '0.82rem' }}>
+                        {tx.amount_vnd.toLocaleString('vi-VN')} ₫
+                      </strong>
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-ghost"
+                        aria-label={`Xóa giao dịch ${tx.pack_name}`}
+                        onClick={() =>
+                          handleDeletePurchase(tx.id, tx.amount_vnd)
+                        }
+                      >
+                        <Trash2 size={12} />
+                      </button>
                     </div>
                   </div>
                 ))}
               </div>
             )}
-          </div>
-        </section>
+          </section>
+        </div>
       </div>
 
-      {/* 4 Channels Comparison */}
-      <section className="surface-card">
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>
-            Bảng So sánh Kênh Nạp Bản Global (Web Official vs Steam vs Android)
-          </h2>
+      {/* Reference Data Tables: Pack ROI Ranking & 4 Global Channels */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        <div className={styles.rowTop}>
+          <div className={styles.segmentedBar} role="tablist" aria-label="Bảng dữ liệu gói nạp">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={catalogTab === 'packs'}
+              className={`${styles.segmentBtn} ${catalogTab === 'packs' ? styles.segmentBtnActive : ''}`}
+              onClick={() => setCatalogTab('packs')}
+            >
+              Bảng Xếp hạng ROI Gói nạp
+              <span className={styles.segmentCount}>{plan.all_ranked_packs.length}</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={catalogTab === 'channels'}
+              className={`${styles.segmentBtn} ${catalogTab === 'channels' ? styles.segmentBtnActive : ''}`}
+              onClick={() => setCatalogTab('channels')}
+            >
+              So sánh 4 Kênh Nạp Global
+              <span className={styles.segmentCount}>{packs.channels.length}</span>
+            </button>
+          </div>
         </div>
 
-        <div className={styles.twoCol}>
-          {packs.channels.map((ch) => (
-            <div key={ch.id} className={styles.rowCard}>
-              <div className={styles.rowTop}>
-                <strong>{ch.name}</strong>
-                <div className={styles.tagRow}>
-                  {ch.bonus_percent > 0 && (
-                    <span className={`${styles.pill} ${styles.pillEmerald} mono-num`}>
-                      +{ch.bonus_percent}% Bonus
-                    </span>
-                  )}
-                  <VerifiedBadge status={ch.verified_status} />
-                </div>
-              </div>
-              <div style={{ fontSize: '0.82rem', color: 'var(--accent-amber)' }}>
-                {ch.cumulative_rule_note}
-              </div>
-              <div style={{ fontSize: '0.81rem', color: 'var(--text-secondary)' }}>
-                Lưu ý phí / tỷ giá: {ch.fee_fx_warning}
-              </div>
-              <div className={styles.rowTop}>
-                <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                  Ưu điểm: {ch.pros}
-                </span>
-                <a
-                  href={ch.source_url}
-                  target="_blank"
-                  rel="noreferrer"
-                  style={{
-                    fontSize: '0.78rem',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                  }}
-                >
-                  Nguồn <ExternalLink size={12} />
-                </a>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Complete Ranked Pack Catalog (including Trap Warning Badges) */}
-      <section className="surface-card">
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>
-            Bảng Xếp hạng Toàn bộ Gói nạp & Nhãn Cảnh báo ROI
-          </h2>
-        </div>
-
-        <div className={styles.itemList}>
-          {plan.all_ranked_packs.map((p) => {
-            const tierMeta = ROI_LABELS[p.roi_tier];
-            return (
-              <div
-                key={p.id}
-                className={styles.rowCard}
-                style={
-                  p.roi_tier === 'trap_skip'
-                    ? {
-                        borderColor: 'rgba(217, 56, 58, 0.38)',
-                        background: 'rgba(217, 56, 58, 0.06)',
+        {catalogTab === 'packs' ? (
+          <div className={styles.tableWrap}>
+            <table className={styles.dataTable}>
+              <thead>
+                <tr>
+                  <th>Gói nạp & Vật phẩm</th>
+                  <th>Phân loại</th>
+                  <th>Giá quy đổi</th>
+                  <th>Hiệu suất ROI</th>
+                  <th>Đánh giá</th>
+                  <th>Xác minh</th>
+                </tr>
+              </thead>
+              <tbody>
+                {plan.all_ranked_packs.map((p) => {
+                  const tierMeta = ROI_LABELS[p.roi_tier];
+                  const barPct = Math.min(
+                    100,
+                    Math.round((Math.min(p.value_ratio_score, 600) / 600) * 100)
+                  );
+                  return (
+                    <tr
+                      key={p.id}
+                      style={
+                        p.roi_tier === 'trap_skip'
+                          ? { background: 'rgba(229, 72, 77, 0.05)' }
+                          : undefined
                       }
-                    : undefined
-                }
-              >
-                <div className={styles.rowTop}>
-                  <div className={styles.tagRow}>
-                    <strong>{p.name}</strong>
-                    <span className={styles.pill}>{p.category}</span>
-                    <span className={`${styles.pill} ${styles[tierMeta.cls]}`}>
-                      {p.roi_tier === 'trap_skip' && (
-                        <AlertTriangle size={12} />
+                    >
+                      <td style={{ minWidth: '240px', maxWidth: '380px' }}>
+                        <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
+                          {p.name}
+                        </div>
+                        <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
+                          {p.items_received.join(' · ')}
+                        </div>
+                        <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+                          {p.advisor_note}
+                        </div>
+                      </td>
+                      <td style={{ whiteSpace: 'nowrap' }}>
+                        <span className={styles.pill}>{p.category}</span>
+                      </td>
+                      <td className="mono-num" style={{ whiteSpace: 'nowrap', fontWeight: 600, color: 'var(--accent-gold-bright)' }}>
+                        {p.dynamic_vnd === 0
+                          ? p.currency === 'GT_POINTS'
+                            ? '0 ₫ (GT Pts)'
+                            : '0 ₫ (Free)'
+                          : `~${p.dynamic_vnd.toLocaleString('vi-VN')} ₫`}
+                        {p.price_original > 0 && p.currency === 'USD' && (
+                          <div style={{ fontSize: '0.71rem', color: 'var(--text-muted)', fontWeight: 400 }}>
+                            ${p.price_original}
+                            {p.joint_bills_cost ? ` · ${p.joint_bills_cost} JB` : ''}
+                          </div>
+                        )}
+                      </td>
+                      <td style={{ minWidth: '115px' }}>
+                        <div className="mono-num" style={{ fontSize: '0.76rem', fontWeight: 700, marginBottom: '4px' }}>
+                          {p.value_ratio_score >= 900 ? 'FREE' : `${p.value_ratio_score}%`}
+                          {p.equivalent_pulls_estimate > 0 && (
+                            <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>
+                              {' '}· ~{p.equivalent_pulls_estimate} vé
+                            </span>
+                          )}
+                        </div>
+                        <div className={styles.progressTrack}>
+                          <div
+                            className={styles.progressFill}
+                            style={{
+                              width: `${barPct}%`,
+                              background:
+                                p.roi_tier === 'trap_skip'
+                                  ? 'var(--accent-crimson)'
+                                  : p.roi_tier === 'must_buy'
+                                    ? 'var(--accent-emerald)'
+                                    : 'var(--accent-amber)',
+                            }}
+                          />
+                        </div>
+                      </td>
+                      <td style={{ whiteSpace: 'nowrap' }}>
+                        <span className={`${styles.pill} ${styles[tierMeta.cls]}`}>
+                          {p.roi_tier === 'trap_skip' && <AlertTriangle size={11} />}
+                          {tierMeta.text}
+                        </span>
+                      </td>
+                      <td style={{ whiteSpace: 'nowrap' }}>
+                        <VerifiedBadge status={p.verified_status} />
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <div className={styles.tableWrap}>
+            <table className={styles.dataTable}>
+              <thead>
+                <tr>
+                  <th>Kênh thanh toán</th>
+                  <th>Thưởng nạp</th>
+                  <th>Quy tắc Tích nạp & Phí</th>
+                  <th>Xác minh</th>
+                  <th>Nguồn</th>
+                </tr>
+              </thead>
+              <tbody>
+                {packs.channels.map((ch) => (
+                  <tr key={ch.id}>
+                    <td style={{ minWidth: '180px' }}>
+                      <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
+                        {ch.name}
+                      </div>
+                      <div style={{ fontSize: '0.73rem', color: 'var(--text-muted)' }}>
+                        {ch.pros}
+                      </div>
+                    </td>
+                    <td style={{ whiteSpace: 'nowrap' }}>
+                      {ch.bonus_percent > 0 ? (
+                        <span className={`${styles.pill} ${styles.pillEmerald} mono-num`}>
+                          +{ch.bonus_percent}% Bonus
+                        </span>
+                      ) : (
+                        <span className={styles.pill}>0% (Chuẩn)</span>
                       )}
-                      {tierMeta.text}
-                    </span>
-                    <VerifiedBadge status={p.verified_status} />
-                  </div>
-
-                  <strong className="mono-num" style={{ color: 'var(--accent-amber)' }}>
-                    {p.dynamic_vnd === 0
-                      ? p.currency === 'GT_POINTS'
-                        ? '0 ₫ (Đổi GT Points)'
-                        : '0 ₫ (Miễn phí)'
-                      : `~${p.dynamic_vnd.toLocaleString('vi-VN')} ₫ ($${p.price_original})`}
-                  </strong>
-                </div>
-
-                <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-                  Vật phẩm: {p.items_received.join(' · ')}
-                </div>
-                <div style={{ fontSize: '0.81rem', color: 'var(--text-muted)' }}>
-                  Nhận định: {p.advisor_note}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+                    </td>
+                    <td style={{ minWidth: '250px' }}>
+                      <div style={{ fontSize: '0.78rem', color: 'var(--accent-gold-bright)' }}>
+                        {ch.cumulative_rule_note}
+                      </div>
+                      <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
+                        {ch.fee_fx_warning}
+                      </div>
+                    </td>
+                    <td style={{ whiteSpace: 'nowrap' }}>
+                      <VerifiedBadge status={ch.verified_status} />
+                    </td>
+                    <td style={{ whiteSpace: 'nowrap' }}>
+                      <a
+                        href={ch.source_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        style={{
+                          fontSize: '0.77rem',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '4px',
+                        }}
+                      >
+                        Mở <ExternalLink size={12} />
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

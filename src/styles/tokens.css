@@ -1,65 +1,70 @@
 :root {
-  /* Echocalypse: The Scarlet Covenant — Obsidian Steel, Forged Gold & Echo Crimson */
-  --bg-canvas: #090a0e;
-  --bg-sidebar: #0d0f15;
-  --bg-surface: #13161f;
-  --bg-surface-elevated: #1b202d;
-  --bg-surface-subtle: #0f121a;
-  --bg-input: #0b0d13;
+  /* Modern Gacha Companion Dark Palette (Prydwen / Paimon.moe / Linear inspired) */
+  --bg-canvas: #0b0d13;
+  --bg-sidebar: #0e1118;
+  --bg-topbar: rgba(14, 17, 24, 0.86);
+  --bg-surface: #131722;
+  --bg-surface-elevated: #191f2d;
+  --bg-surface-subtle: #0f131c;
+  --bg-hover: rgba(255, 255, 255, 0.04);
+  --bg-input: #0d1017;
 
-  /* Brushed Steel & Burnished Gold Hairlines (Clean, non-neon) */
-  --border-subtle: rgba(255, 255, 255, 0.075);
-  --border-strong: rgba(255, 255, 255, 0.14);
-  --border-gold: rgba(220, 164, 70, 0.24);
-  --border-crimson: rgba(204, 41, 54, 0.34);
+  /* Crisp Architectural Hairlines */
+  --border-subtle: rgba(255, 255, 255, 0.065);
+  --border-default: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.16);
 
-  /* High-Contrast Tactical Typography */
-  --text-primary: #f2f0ec;
-  --text-secondary: #a8afbd;
-  --text-muted: #70798c;
+  /* High-Legibility Neutral Text Hierarchy */
+  --text-primary: #f3f5f9;
+  --text-secondary: #9ba4b8;
+  --text-muted: #656f85;
 
-  /* Scarlet Covenant Core Accents (No purple/violet) */
-  --accent-crimson: #cc2936;
-  --accent-crimson-hover: #df3644;
-  --accent-crimson-deep: #8c1923;
-  --accent-crimson-soft: rgba(204, 41, 54, 0.16);
+  /* Refined Echocalypse Scarlet & Gold Accents (Zero Purple) */
+  --accent-crimson: #e5484d;
+  --accent-crimson-hover: #f0555a;
+  --accent-crimson-soft: rgba(229, 72, 77, 0.13);
 
-  --accent-amber: #dca446;
-  --accent-gold-bright: #f2c977;
-  --accent-amber-soft: rgba(220, 164, 70, 0.15);
+  --accent-amber: #e5a93b;
+  --accent-gold-bright: #f5c469;
+  --accent-amber-soft: rgba(229, 169, 59, 0.13);
 
-  --accent-emerald: #2ea877;
-  --accent-emerald-soft: rgba(46, 168, 119, 0.15);
+  --accent-emerald: #30a46c;
+  --accent-emerald-bright: #4cc38a;
+  --accent-emerald-soft: rgba(48, 164, 108, 0.14);
 
-  --accent-sky: #4a96cf;
-  --accent-sky-soft: rgba(74, 150, 207, 0.15);
+  --accent-sky: #3b9eff;
+  --accent-sky-soft: rgba(59, 158, 255, 0.13);
 
-  --danger-soft: rgba(204, 41, 54, 0.16);
+  --danger-soft: rgba(229, 72, 77, 0.11);
 
-  /* Authentic Echocalypse Rarity Tiers */
-  --rarity-mr: #e2434e;
-  --rarity-ur: #e8b552;
-  --rarity-ssr: #d9823b;
-  --rarity-sr: #5c94c8;
+  /* Authentic Rarity Colors */
+  --rarity-mr: #f0555a;
+  --rarity-ur: #f2be5c;
+  --rarity-ssr: #e58e45;
+  --rarity-sr: #5b9ee8;
 
-  /* Authentic 4 Global Faction Accents */
-  --faction-bifrost: #5fa0d8;
-  --faction-augustine: #e0b054;
-  --faction-nebu: #3bb085;
-  --faction-eastrise: #df545c;
+  /* 4 Global Faction Accents */
+  --faction-bifrost: #5b9ee8;
+  --faction-augustine: #ebbc5e;
+  --faction-nebu: #3ec489;
+  --faction-eastrise: #ee6068;
 
-  /* Typography */
-  --font-display: 'Chakra Petch', 'Be Vietnam Pro', -apple-system, sans-serif;
+  /* Cohesive Vietnamese-First Typography */
+  --font-display: 'Plus Jakarta Sans', 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Tactical Radii & Depth */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 10px;
-  --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  /* Clean Modern Radii & Subtle Elevation */
+  --radius-xs: 5px;
+  --radius-sm: 7px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.09);
 
   /* Layout Dimensions */
-  --sidebar-width: 274px;
-  --bottom-nav-height: 66px;
+  --sidebar-width: 244px;
+  --topbar-height: 54px;
+  --bottom-nav-height: 60px;
 }

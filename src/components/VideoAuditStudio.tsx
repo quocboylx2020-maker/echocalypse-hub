@@ -8,7 +8,6 @@ import {
   Sparkles,
   Trash2,
   Upload,
-  Video,
 } from 'lucide-react';
 import { useHubData } from '../hooks/useHubData';
 import { copyToClipboard } from '../utils/clipboard';
@@ -32,7 +31,7 @@ const SCREEN_TAGS = [
   '3. Kho Cases (MR/UR/SSR) & Carry',
   '4. Vibration Arms / Chimera / Elemenos',
   '5. Affinity / Syndicate / Neolith',
-  '6. Túi đồ & Shop / Banner / Gói nạp',
+  '6. Túi đồ & Shop / Banner',
 ];
 
 function formatTime(sec: number): string {
@@ -92,7 +91,7 @@ export function VideoAuditStudio() {
     if (!file.type.startsWith('video/')) {
       setImportFeedback({
         ok: false,
-        text: 'Vui lòng chọn đúng tệp video quay màn hình (.mp4, .mov, .webm).',
+        text: 'Vui lòng chọn tệp video (.mp4, .mov, .webm).',
       });
       return;
     }
@@ -158,7 +157,10 @@ export function VideoAuditStudio() {
     try {
       vid.pause();
       for (let i = 0; i < ratios.length; i += 1) {
-        const target = Math.min(vid.duration - 0.1, Math.max(0, vid.duration * ratios[i]));
+        const target = Math.min(
+          vid.duration - 0.1,
+          Math.max(0, vid.duration * ratios[i])
+        );
         await new Promise<void>((resolve) => {
           const onSeeked = () => {
             vid.removeEventListener('seeked', onSeeked);
@@ -211,298 +213,283 @@ export function VideoAuditStudio() {
         ok: true,
         text:
           res.kind === 'bundle'
-            ? 'Đã nạp trọn bộ 6 file JSON từ kết quả kiểm toán Video thành công (bản cũ đã tự sao lưu)!'
-            : `Đã nạp kết quả cập nhật ${res.targetFile}.json thành công (bản cũ đã tự sao lưu)!`,
+            ? 'Đã nạp trọn bộ 6 file JSON từ kết quả kiểm toán Video!'
+            : `Đã cập nhật ${res.targetFile}.json thành công!`,
       });
       setAuditJsonInput('');
     } else {
       setImportFeedback({
         ok: false,
-        text: `Lỗi kiểm tra Schema: ${res.errors.join(' | ')}`,
+        text: `Lỗi Schema: ${res.errors.join(' | ')}`,
       });
     }
   };
 
   const sizeOk = (videoMeta?.sizeMb ?? 0) <= 100;
-  const resOk = (videoMeta?.height ?? 0) >= 720 || (videoMeta?.width ?? 0) >= 720;
-  const durationOk =
-    (videoMeta?.durationSec ?? 0) >= 15 && (videoMeta?.durationSec ?? 0) <= 120;
+  const resOk =
+    (videoMeta?.height ?? 0) >= 720 || (videoMeta?.width ?? 0) >= 720;
 
   return (
-    <section id="video-audit-studio" className={styles.studioCard}>
-      <div className={styles.headerRow}>
-        <div>
-          <h2 className={styles.studioTitle}>
-            <Video
-              size={19}
-              color="var(--accent-crimson)"
-              style={{ flexShrink: 0 }}
-            />
-            <span>
-              Trạm Kiểm toán Video Toàn bộ Tài khoản (<code>parse-video</code>)
-            </span>
+    <div id="video-audit-studio" className={styles.studioWrap}>
+      {/* Step 1: Compact Recording Checklist */}
+      <section className="surface-card">
+        <div className={commonStyles.sectionHeader}>
+          <h2 className={commonStyles.sectionTitle}>
+            1. Các màn hình nên lướt trong Video (45–90s · dừng 2s/trang · &lt; 100 MB)
           </h2>
-          <p className={styles.studioSub}>
-            Tải video quay sơ lược 1 vòng con acc (45–90s) vào đây để kiểm tra độ nét & dung lượng, trích nhanh khung hình PNG mốc nét nhất ngay trên trình duyệt, tạo prompt <code>parse-video</code> 1 chạm gửi Antigravity phân tích <strong>Ưu điểm · Nhược điểm · Mỏ CP thiếu · Cách khắc phục</strong> và dán JSON kết quả cập nhật ngược lại Web App.
-          </p>
+          <span className={`${commonStyles.pill} ${commonStyles.pillEmerald}`}>
+            Xử lý cục bộ trên máy
+          </span>
         </div>
-        <span className={`${commonStyles.pill} ${commonStyles.pillAmber}`}>
-          Xử lý 100% cục bộ · Không tải video lên máy chủ ngoài
-        </span>
-      </div>
 
-      {/* Step 1: 5-Segment Recording Checklist */}
-      <div>
-        <div
-          style={{
-            fontSize: '0.77rem',
-            fontFamily: 'var(--font-mono)',
-            textTransform: 'uppercase',
-            letterSpacing: '0.06em',
-            color: 'var(--accent-gold-bright)',
-            marginBottom: '8px',
-          }}
-        >
-          Bước 1 — Kịch bản quay 1 video chuẩn (dừng 2–3 giây mỗi màn hình, 720p–1080p, &lt; 100 MB)
-        </div>
-        <div className={styles.checklistGrid}>
+        <div className={styles.checkPillsGrid}>
           {data.roster.screenshot_capture_guide.map((guide) => (
-            <label key={guide.id} className={styles.checkItem}>
+            <label
+              key={guide.id}
+              className={`${styles.checkChip} ${guide.captured ? styles.checkChipDone : ''}`}
+              title={guide.purpose}
+            >
               <input
                 type="checkbox"
                 checked={guide.captured}
                 onChange={() => handleToggleGuide(guide.id)}
-                style={{ marginTop: '3px', width: '16px', height: '16px' }}
               />
-              <div>
-                <strong
-                  style={{
-                    textDecoration: guide.captured ? 'line-through' : 'none',
-                  }}
-                >
-                  {guide.screen_name}
-                </strong>
-                <span>{guide.purpose}</span>
-              </div>
+              <span
+                style={{
+                  textDecoration: guide.captured ? 'line-through' : 'none',
+                  color: 'var(--text-primary)',
+                  fontWeight: 500,
+                }}
+              >
+                {guide.screen_name}
+              </span>
             </label>
           ))}
         </div>
-      </div>
+      </section>
 
-      {/* Step 2: Dropzone + Video Player + Keyframe Extractor */}
-      <div className={styles.videoGrid}>
-        <div className={styles.playerBox}>
-          <input
-            ref={fileInputRef}
-            id="input-video-audit-file"
-            type="file"
-            accept="video/*"
-            style={{ display: 'none' }}
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              if (f) loadVideoFile(f);
-              e.target.value = '';
-            }}
-          />
-
-          {!videoUrl ? (
-            <div
-              className={`${styles.dropzone} ${isDragging ? styles.dropzoneActive : ''}`}
-              onDragOver={(e) => {
-                e.preventDefault();
-                setIsDragging(true);
-              }}
-              onDragLeave={() => setIsDragging(false)}
-              onDrop={(e) => {
-                e.preventDefault();
-                setIsDragging(false);
-                const f = e.dataTransfer.files?.[0];
+      {/* Step 2: Video Inspector & PNG Frame Extractor */}
+      <section className="surface-card">
+        <div className={styles.videoGrid}>
+          <div className={styles.playerBox}>
+            <input
+              ref={fileInputRef}
+              id="input-video-audit-file"
+              type="file"
+              accept="video/*"
+              style={{ display: 'none' }}
+              onChange={(e) => {
+                const f = e.target.files?.[0];
                 if (f) loadVideoFile(f);
+                e.target.value = '';
               }}
-            >
-              <Film size={28} color="var(--accent-gold-bright)" />
-              <strong>Chọn hoặc kéo thả video quay màn hình Echocalypse (.mp4 / .mov)</strong>
-              <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', maxWidth: '420px' }}>
-                Trình duyệt sẽ tự đo dung lượng, thời lượng, độ phân giải và cho phép bạn chụp nhanh khung hình PNG sắc nét ngay tại chỗ.
-              </p>
-              <button
-                type="button"
-                id="btn-select-audit-video"
-                className="btn btn-primary"
-                onClick={() => fileInputRef.current?.click()}
+            />
+
+            {!videoUrl ? (
+              <div
+                className={`${styles.dropzone} ${isDragging ? styles.dropzoneActive : ''}`}
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  setIsDragging(true);
+                }}
+                onDragLeave={() => setIsDragging(false)}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  setIsDragging(false);
+                  const f = e.dataTransfer.files?.[0];
+                  if (f) loadVideoFile(f);
+                }}
               >
-                <Upload size={15} />
-                Chọn Video Tài khoản
-              </button>
-            </div>
-          ) : (
-            <>
-              <video
-                ref={videoRef}
-                src={videoUrl}
-                controls
-                playsInline
-                className={styles.videoElement}
-                onLoadedMetadata={handleVideoLoadedMetadata}
-              />
-
-              {videoMeta && (
-                <div className={styles.metaRow}>
-                  <span className={`${commonStyles.pill} mono-num`}>
-                    {videoMeta.fileName}
-                  </span>
-                  {videoMeta.sizeMb !== undefined && (
-                    <span
-                      className={`${commonStyles.pill} ${sizeOk ? commonStyles.pillEmerald : commonStyles.pillCrimson} mono-num`}
-                    >
-                      {videoMeta.sizeMb.toFixed(1)} MB{' '}
-                      {sizeOk ? '✓ Chuẩn gửi Antigravity' : '⚠ > 100 MB (nên dùng ảnh trích)'}
-                    </span>
-                  )}
-                  {videoMeta.durationSec !== undefined && (
-                    <span
-                      className={`${commonStyles.pill} ${durationOk ? commonStyles.pillEmerald : commonStyles.pillAmber} mono-num`}
-                    >
-                      {formatTime(videoMeta.durationSec)}
-                    </span>
-                  )}
-                  {videoMeta.width && videoMeta.height ? (
-                    <span
-                      className={`${commonStyles.pill} ${resOk ? commonStyles.pillEmerald : commonStyles.pillAmber} mono-num`}
-                    >
-                      {videoMeta.width}×{videoMeta.height}
-                    </span>
-                  ) : null}
-                </div>
-              )}
-
-              <div className={styles.actionRow}>
+                <Film size={24} color="var(--accent-gold-bright)" />
+                <strong style={{ fontSize: '0.88rem' }}>
+                  Chọn hoặc kéo thả video quay tài khoản (.mp4 / .mov)
+                </strong>
+                <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
+                  Kiểm tra dung lượng/độ nét & trích ảnh PNG sắc nét ngay trên trình duyệt
+                </span>
                 <button
                   type="button"
-                  id="btn-capture-video-frame"
-                  className="btn btn-sm btn-primary"
-                  onClick={handleCaptureCurrent}
-                >
-                  <Camera size={14} />
-                  Chụp khung hình hiện tại
-                </button>
-                <button
-                  type="button"
-                  id="btn-auto-extract-frames"
-                  className="btn btn-sm btn-amber"
-                  disabled={extracting}
-                  onClick={() => void handleAutoExtractSix()}
-                >
-                  <Sparkles size={14} />
-                  {extracting ? 'Đang trích khung hình...' : 'Tự động trích 6 mốc ảnh'}
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-sm btn-ghost"
+                  id="btn-select-audit-video"
+                  className="btn btn-primary"
+                  style={{ marginTop: '4px' }}
                   onClick={() => fileInputRef.current?.click()}
                 >
-                  Đổi video khác
+                  <Upload size={14} />
+                  Chọn Video
                 </button>
               </div>
-            </>
-          )}
-        </div>
+            ) : (
+              <>
+                <video
+                  ref={videoRef}
+                  src={videoUrl}
+                  controls
+                  playsInline
+                  className={styles.videoElement}
+                  onLoadedMetadata={handleVideoLoadedMetadata}
+                />
 
-        {/* Right Side: Captured Keyframes Preview or Guidance */}
-        <div className={styles.subPanel}>
-          <div className={commonStyles.rowTop}>
-            <strong style={{ fontSize: '0.88rem' }}>
-              Khung hình trích xuất từ Video ({frames.length})
-            </strong>
-            {frames.length > 0 && (
-              <button
-                type="button"
-                className="btn btn-sm btn-ghost"
-                onClick={() => setFrames([])}
-              >
-                Xóa hết
-              </button>
+                {videoMeta && (
+                  <div className={commonStyles.tagRow}>
+                    <span className={`${commonStyles.pill} mono-num`}>
+                      {videoMeta.fileName}
+                    </span>
+                    {videoMeta.sizeMb !== undefined && (
+                      <span
+                        className={`${commonStyles.pill} ${sizeOk ? commonStyles.pillEmerald : commonStyles.pillCrimson} mono-num`}
+                      >
+                        {videoMeta.sizeMb.toFixed(1)} MB {sizeOk ? '✓' : '>100MB'}
+                      </span>
+                    )}
+                    {videoMeta.durationSec !== undefined && (
+                      <span className={`${commonStyles.pill} mono-num`}>
+                        {formatTime(videoMeta.durationSec)}
+                      </span>
+                    )}
+                    {videoMeta.width && videoMeta.height ? (
+                      <span
+                        className={`${commonStyles.pill} ${resOk ? commonStyles.pillEmerald : commonStyles.pillAmber} mono-num`}
+                      >
+                        {videoMeta.width}×{videoMeta.height}
+                      </span>
+                    ) : null}
+                  </div>
+                )}
+
+                <div className={commonStyles.tagRow}>
+                  <button
+                    type="button"
+                    id="btn-capture-video-frame"
+                    className="btn btn-sm btn-primary"
+                    onClick={handleCaptureCurrent}
+                  >
+                    <Camera size={13} />
+                    Chụp khung hiện tại
+                  </button>
+                  <button
+                    type="button"
+                    id="btn-auto-extract-frames"
+                    className="btn btn-sm btn-amber"
+                    disabled={extracting}
+                    onClick={() => void handleAutoExtractSix()}
+                  >
+                    <Sparkles size={13} />
+                    {extracting ? 'Đang trích...' : 'Trích 6 mốc PNG'}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-ghost"
+                    onClick={() => fileInputRef.current?.click()}
+                  >
+                    Đổi video
+                  </button>
+                </div>
+              </>
             )}
           </div>
 
-          {frames.length === 0 ? (
-            <p style={{ fontSize: '0.81rem', color: 'var(--text-secondary)' }}>
-              <strong>Mẹo thực chiến:</strong> Nếu video dưới <strong>100 MB</strong>, bạn gửi thẳng file video kèm Prompt <code>parse-video</code> bên dưới vào Antigravity. Nếu video nặng hơn 100 MB hoặc có trang lướt nhanh, bấm <strong>Tự động trích 6 mốc ảnh</strong> (hoặc tua đến từng màn hình rồi bấm <strong>Chụp khung hình hiện tại</strong>) để tải các tấm PNG sắc nét gửi kèm!
-            </p>
-          ) : (
-            <div className={styles.framesGrid}>
-              {frames.map((frame, idx) => (
-                <div key={frame.id} className={styles.frameCard}>
-                  <img
-                    src={frame.dataUrl}
-                    alt={`Khung hình ${idx + 1}`}
-                    className={styles.frameImg}
-                  />
-                  <div className={styles.frameBody}>
-                    <div className={styles.frameTop}>
-                      <span className="mono-num" style={{ color: 'var(--accent-gold-bright)' }}>
-                        #{idx + 1} · {formatTime(frame.timeSec)}
-                      </span>
-                      <div style={{ display: 'flex', gap: '4px' }}>
-                        <button
-                          type="button"
-                          className="btn btn-sm btn-ghost"
-                          style={{ minHeight: '26px', padding: '2px 6px' }}
-                          title="Tải ảnh PNG này"
-                          onClick={() => handleDownloadFrame(frame, idx)}
-                        >
-                          <Download size={12} />
-                        </button>
-                        <button
-                          type="button"
-                          className="btn btn-sm btn-ghost"
-                          style={{ minHeight: '26px', padding: '2px 6px' }}
-                          title="Xóa khung hình"
-                          onClick={() =>
-                            setFrames((prev) =>
-                              prev.filter((f) => f.id !== frame.id)
-                            )
-                          }
-                        >
-                          <Trash2 size={12} />
-                        </button>
-                      </div>
-                    </div>
-                    <select
-                      className="select-field"
-                      style={{ minHeight: '30px', fontSize: '0.73rem', padding: '3px 6px' }}
-                      value={frame.screenTag}
-                      onChange={(e) =>
-                        setFrames((prev) =>
-                          prev.map((f) =>
-                            f.id === frame.id
-                              ? { ...f, screenTag: e.target.value }
-                              : f
-                          )
-                        )
-                      }
-                    >
-                      {SCREEN_TAGS.map((t) => (
-                        <option key={t} value={t}>
-                          {t}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-              ))}
+          <div>
+            <div className={commonStyles.sectionHeader}>
+              <span style={{ fontSize: '0.84rem', fontWeight: 600 }}>
+                Ảnh khung hình đã trích ({frames.length})
+              </span>
+              {frames.length > 0 && (
+                <button
+                  type="button"
+                  className="btn btn-sm btn-ghost"
+                  onClick={() => setFrames([])}
+                >
+                  Xóa hết
+                </button>
+              )}
             </div>
-          )}
-        </div>
-      </div>
 
-      {/* Step 3 & Step 4: Copy parse-video Prompt + Paste Analyzed JSON back */}
-      <div className={styles.workflowGrid}>
-        <div className={styles.subPanel}>
-          <div className={commonStyles.rowTop}>
-            <strong style={{ fontSize: '0.88rem' }}>
-              Bước 2 — Copy Prompt <code>parse-video</code> gửi kèm Video vào Antigravity
-            </strong>
+            {frames.length === 0 ? (
+              <div className={commonStyles.rowCard}>
+                <p style={{ fontSize: '0.79rem', color: 'var(--text-secondary)' }}>
+                  Nếu video <strong>≤ 100 MB</strong>, gửi thẳng file video kèm Prompt bên dưới vào Antigravity. Nếu video nặng hơn hoặc lướt nhanh, bấm <strong>Trích 6 mốc PNG</strong> để lấy ảnh nét gửi kèm.
+                </p>
+              </div>
+            ) : (
+              <div className={styles.framesGrid}>
+                {frames.map((frame, idx) => (
+                  <div key={frame.id} className={styles.frameCard}>
+                    <img
+                      src={frame.dataUrl}
+                      alt={`Frame ${idx + 1}`}
+                      className={styles.frameImg}
+                    />
+                    <div className={styles.frameBody}>
+                      <div className={styles.frameTop}>
+                        <span
+                          className="mono-num"
+                          style={{ color: 'var(--accent-gold-bright)' }}
+                        >
+                          #{idx + 1} · {formatTime(frame.timeSec)}
+                        </span>
+                        <div style={{ display: 'flex', gap: '2px' }}>
+                          <button
+                            type="button"
+                            className="btn btn-sm btn-ghost"
+                            style={{ height: '24px', padding: '0 5px' }}
+                            onClick={() => handleDownloadFrame(frame, idx)}
+                          >
+                            <Download size={12} />
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-sm btn-ghost"
+                            style={{ height: '24px', padding: '0 5px' }}
+                            onClick={() =>
+                              setFrames((prev) =>
+                                prev.filter((f) => f.id !== frame.id)
+                              )
+                            }
+                          >
+                            <Trash2 size={12} />
+                          </button>
+                        </div>
+                      </div>
+                      <select
+                        className="select-field"
+                        style={{
+                          height: '28px',
+                          fontSize: '0.72rem',
+                          padding: '0 6px',
+                        }}
+                        value={frame.screenTag}
+                        onChange={(e) =>
+                          setFrames((prev) =>
+                            prev.map((f) =>
+                              f.id === frame.id
+                                ? { ...f, screenTag: e.target.value }
+                                : f
+                            )
+                          )
+                        }
+                      >
+                        {SCREEN_TAGS.map((t) => (
+                          <option key={t} value={t}>
+                            {t}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Step 3: Prompt & JSON Import */}
+      <div className={commonStyles.twoCol}>
+        <section className="surface-card">
+          <div className={commonStyles.sectionHeader}>
+            <h3 className={commonStyles.sectionTitle}>
+              2. Copy Prompt <code>parse-video</code>
+            </h3>
             <button
               type="button"
               id="btn-copy-parse-video-prompt"
@@ -511,11 +498,11 @@ export function VideoAuditStudio() {
             >
               {copiedPrompt ? (
                 <>
-                  <Check size={14} /> Đã copy!
+                  <Check size={13} /> Đã copy
                 </>
               ) : (
                 <>
-                  <Copy size={14} /> Copy Prompt Video
+                  <Copy size={13} /> Copy Prompt
                 </>
               )}
             </button>
@@ -526,26 +513,26 @@ export function VideoAuditStudio() {
             readOnly
             value={promptText}
           />
-        </div>
+        </section>
 
-        <div className={styles.subPanel}>
-          <div className={commonStyles.rowTop}>
-            <strong style={{ fontSize: '0.88rem' }}>
-              Bước 3 — Dán JSON kết quả sau khi Antigravity phân tích Video
-            </strong>
+        <section className="surface-card">
+          <div className={commonStyles.sectionHeader}>
+            <h3 className={commonStyles.sectionTitle}>
+              3. Dán JSON kết quả vào App
+            </h3>
             <button
               type="button"
               id="btn-import-video-audit-json"
               className="btn btn-sm btn-amber"
               onClick={handleImportAuditResult}
             >
-              Kiểm tra Schema & Nạp ngay
+              Nạp dữ liệu
             </button>
           </div>
           <textarea
             id="textarea-video-audit-json-result"
             className="textarea-field"
-            placeholder="Sau khi xác nhận OK, dán khối JSON (lẻ từng file hoặc trọn gói bundle, hỗ trợ cả khung ```json ... ```) mà Antigravity trả về vào đây..."
+            placeholder="Dán khối JSON kết quả từ Antigravity vào đây..."
             value={auditJsonInput}
             onChange={(e) => setAuditJsonInput(e.target.value)}
           />
@@ -556,13 +543,13 @@ export function VideoAuditStudio() {
                   ? commonStyles.rowCard
                   : commonStyles.warningBox
               }
-              style={{ fontSize: '0.81rem' }}
+              style={{ marginTop: '8px', fontSize: '0.79rem' }}
             >
               {importFeedback.text}
             </div>
           )}
-        </div>
+        </section>
       </div>
-    </section>
+    </div>
   );
 }

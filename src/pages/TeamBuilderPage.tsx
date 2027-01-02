@@ -2,20 +2,39 @@ import { useMemo, useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
-  HelpCircle,
+  Edit3,
   Layers,
   ShieldAlert,
+  Sparkles,
   Swords,
 } from 'lucide-react';
 import { useHubData } from '../hooks/useHubData';
-import { RarityBadge, StarBar } from '../components/GameBadges';
-import type { CaseRarity, LineupSlot, TeamModeKey } from '../types/schemas';
+import { CaseAvatar, StarBar } from '../components/GameBadges';
+import { Modal } from '../components/Modal';
+import type {
+  CaseRarity,
+  CaseRole,
+  GlobalFaction,
+  LineupSlot,
+  TeamModeKey,
+} from '../types/schemas';
 import styles from './PageCommon.module.css';
+
+type LineupViewFilter = 'both' | 'current_lineup' | 'target_lineup';
+
+interface RosterMeta {
+  status: 'in_use' | 'benched' | 'unowned';
+  stars: number;
+  rarity: CaseRarity;
+  faction: GlobalFaction;
+  role: CaseRole;
+}
 
 export function TeamBuilderPage() {
   const { data, updateFile } = useHubData();
   const [selectedMode, setSelectedMode] = useState<TeamModeKey>('pve');
-  const [editingLineupType, setEditingLineupType] = useState<
+  const [viewFilter, setViewFilter] = useState<LineupViewFilter>('both');
+  const [editingModalLineup, setEditingModalLineup] = useState<
     'current_lineup' | 'target_lineup' | null
   >(null);
 
@@ -28,16 +47,15 @@ export function TeamBuilderPage() {
   }, [teams, selectedMode]);
 
   const rosterLookup = useMemo(() => {
-    const map = new Map<
-      string,
-      { status: 'in_use' | 'benched' | 'unowned'; stars: number; rarity: CaseRarity }
-    >();
+    const map = new Map<string, RosterMeta>();
     if (!roster) return map;
     for (const c of roster.characters) {
       map.set(c.name.trim().toLowerCase(), {
         status: c.ownership_status,
         stars: c.stars,
         rarity: c.rarity,
+        faction: c.faction,
+        role: c.role,
       });
     }
     return map;
@@ -92,19 +110,19 @@ export function TeamBuilderPage() {
     }));
   };
 
-  const renderSlotBadge = (charName: string, recStars: number) => {
+  const renderSlotStatusPill = (charName: string, recStars: number) => {
     const match = rosterLookup.get(charName.trim().toLowerCase());
     if (!match || match.status === 'unowned') {
       return (
         <span className={`${styles.pill} ${styles.pillCrimson}`}>
-          Còn thiếu (Tích Banner)
+          Chưa có · Mục tiêu {recStars}★
         </span>
       );
     }
     if (match.status === 'benched') {
       return (
         <span className={`${styles.pill} ${styles.pillSky} mono-num`}>
-          Kho ({match.stars}★ Dự bị)
+          Dự bị ({match.stars}★)
         </span>
       );
     }
@@ -113,157 +131,133 @@ export function TeamBuilderPage() {
       <span
         className={`${styles.pill} ${meetsStars ? styles.pillEmerald : styles.pillAmber} mono-num`}
       >
-        {match.stars}★ {meetsStars ? '✓ Đạt mốc' : `/ Mục tiêu ${recStars}★`}
+        {meetsStars ? `${match.stars}★ Đạt chuẩn` : `${match.stars}★ → ${recStars}★`}
       </span>
     );
   };
 
-  const renderSlotCard = (
-    lineupKey: 'current_lineup' | 'target_lineup',
-    isEditing: boolean,
-    s: LineupSlot,
-    isFront: boolean
-  ) => {
+  const renderSlotTile = (s: LineupSlot, isFront: boolean) => {
     const match = rosterLookup.get(s.character_name.trim().toLowerCase());
+    const unowned = !match || match.status === 'unowned';
+
     return (
       <div
         key={s.slot}
         className={`${styles.slotBox} ${isFront ? styles.slotFront : styles.slotBack}`}
       >
         <div className={styles.rowTop}>
-          <div className={styles.tagRow}>
-            <span
-              className={styles.orderDiamond}
-              title={`Thứ tự ra chiêu #${s.action_order}`}
-            >
-              {s.action_order}
-            </span>
-            <span className={`${styles.pill} mono-num`}>Ô #{s.slot}</span>
-            {match && <RarityBadge rarity={match.rarity} />}
-          </div>
-          {renderSlotBadge(s.character_name, s.recommended_stars)}
+          <span className={styles.pill} style={{ fontSize: '0.67rem' }}>
+            Ô #{s.slot}
+          </span>
+          <span
+            className={styles.orderBadge}
+            title={`Ra chiêu lượt ${s.action_order}`}
+          >
+            Lượt {s.action_order}
+          </span>
         </div>
-        {isEditing ? (
-          <>
-            <input
-              type="text"
-              className="input-field"
-              list="roster-case-names"
-              aria-label={`Tên Case ô ${s.slot}`}
-              value={s.character_name}
-              onChange={(e) =>
-                handleUpdateSlot(lineupKey, s.slot, {
-                  character_name: e.target.value,
-                })
-              }
-            />
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
-              <input
-                type="number"
-                min={1}
-                max={6}
-                className="input-field mono-num"
-                title="Thứ tự ra chiêu (1–6)"
-                aria-label={`Thứ tự ra chiêu ô ${s.slot}`}
-                value={s.action_order}
-                onChange={(e) =>
-                  handleUpdateSlot(lineupKey, s.slot, {
-                    action_order: Math.max(
-                      1,
-                      Math.min(6, Number(e.target.value) || 1)
-                    ),
-                  })
-                }
-              />
-              <input
-                type="number"
-                min={0}
-                max={7}
-                className="input-field mono-num"
-                title="Số sao mục tiêu (0–7★)"
-                aria-label={`Sao mục tiêu ô ${s.slot}`}
-                value={s.recommended_stars}
-                onChange={(e) =>
-                  handleUpdateSlot(lineupKey, s.slot, {
-                    recommended_stars: Math.max(
-                      0,
-                      Math.min(7, Number(e.target.value) || 0)
-                    ),
-                  })
-                }
-              />
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '9px', minWidth: 0 }}>
+          <CaseAvatar
+            name={s.character_name}
+            rarity={match?.rarity ?? 'UR'}
+            faction={match?.faction ?? 'Special / Other'}
+            role={match?.role}
+            unowned={unowned}
+            size="sm"
+          />
+          <div style={{ minWidth: 0, flex: 1 }}>
+            <div
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontWeight: 700,
+                fontSize: '0.88rem',
+                color: unowned ? 'var(--text-secondary)' : 'var(--text-primary)',
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+              }}
+              title={s.character_name}
+            >
+              {s.character_name}
             </div>
-            <input
-              type="text"
-              className="input-field"
-              aria-label={`Nhiệm vụ ô ${s.slot}`}
-              value={s.slot_duty}
-              onChange={(e) =>
-                handleUpdateSlot(lineupKey, s.slot, {
-                  slot_duty: e.target.value,
-                })
-              }
-            />
-          </>
-        ) : (
-          <>
-            <div className={styles.rowTop}>
-              <strong style={{ fontSize: '0.98rem', fontFamily: 'var(--font-display)' }}>
-                {s.character_name}
-              </strong>
-              <StarBar stars={match ? match.stars : 0} />
-            </div>
-            <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
-              {s.slot_duty}
-            </p>
-          </>
-        )}
+            <StarBar stars={match ? match.stars : 0} />
+          </div>
+        </div>
+
+        <div>{renderSlotStatusPill(s.character_name, s.recommended_stars)}</div>
+
+        <p
+          style={{
+            fontSize: '0.74rem',
+            color: 'var(--text-secondary)',
+            lineHeight: 1.38,
+          }}
+        >
+          {s.slot_duty}
+        </p>
       </div>
     );
   };
 
-  const renderFormationCard = (
+  const renderFormationBoard = (
     title: string,
+    subtitleTag: string,
     lineupKey: 'current_lineup' | 'target_lineup',
     slots: LineupSlot[]
   ) => {
-    const isEditing = editingLineupType === lineupKey;
     const frontRow = slots.filter((s) => s.slot <= 3);
     const backRow = slots.filter((s) => s.slot >= 4);
 
     return (
       <section className="surface-card">
         <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>{title}</h2>
+          <div className={styles.tagRow}>
+            <h2 className={styles.sectionTitle}>{title}</h2>
+            <span
+              className={`${styles.pill} ${
+                lineupKey === 'target_lineup' ? styles.pillAmber : styles.pillSky
+              }`}
+            >
+              {subtitleTag}
+            </span>
+          </div>
           <button
             type="button"
+            id={`btn-edit-${lineupKey}`}
             className="btn btn-sm btn-ghost"
-            onClick={() =>
-              setEditingLineupType(isEditing ? null : lineupKey)
-            }
+            onClick={() => setEditingModalLineup(lineupKey)}
           >
-            {isEditing ? 'Xong' : 'Chỉnh vị trí'}
+            <Edit3 size={13} />
+            Chỉnh vị trí
           </button>
         </div>
 
         <div className={styles.battlefieldHeader}>
-          <span>Hàng Trước — Tiền Tuyến (Slot 1 · 2 · 3)</span>
-          <span>♦ = Lượt ra chiêu</span>
+          <span>Tiền tuyến · Hàng trước (Ô 1–3)</span>
+          <span>Đỡ đòn & Mở giao tranh</span>
         </div>
-        <div className={styles.formationGrid} style={{ marginBottom: '14px' }}>
-          {frontRow.map((s) => renderSlotCard(lineupKey, isEditing, s, true))}
+        <div className={styles.formationGrid} style={{ marginBottom: '12px' }}>
+          {frontRow.map((s) => renderSlotTile(s, true))}
         </div>
 
         <div className={styles.battlefieldHeader}>
-          <span>Hàng Sau — Carry & Hồi Nộ (Slot 4 · 5 · 6)</span>
-          <span>Tuyến Bảo Vệ</span>
+          <span>Hậu tuyến · Hàng sau (Ô 4–6)</span>
+          <span>Chủ lực & Hồi nộ</span>
         </div>
         <div className={styles.formationGrid}>
-          {backRow.map((s) => renderSlotCard(lineupKey, isEditing, s, false))}
+          {backRow.map((s) => renderSlotTile(s, false))}
         </div>
       </section>
     );
   };
+
+  const modalSlots =
+    editingModalLineup === 'current_lineup'
+      ? activePlan.current_lineup
+      : editingModalLineup === 'target_lineup'
+        ? activePlan.target_lineup
+        : [];
 
   return (
     <div className={styles.pageStack}>
@@ -273,25 +267,50 @@ export function TeamBuilderPage() {
         ))}
       </datalist>
 
+      {/* Header + Mode Segmented Control */}
       <div className={styles.pageHeader}>
         <div>
-          <h1 className={styles.pageTitle}>
-            Xây dựng & So sánh Đội hình theo Chế độ
-          </h1>
+          <h1 className={styles.pageTitle}>Đội hình Chiến thuật 6 Vị trí</h1>
           <p className={styles.pageSubtitle}>
-            Đối chiếu trực tiếp với kho nhân vật (<code>roster.json</code>), sắp xếp Hàng trước / Hàng sau, thứ tự hành động và lộ trình nâng cấp lên đội hình mục tiêu.
+            Đối chiếu trực tiếp kho tướng, thứ tự ra chiêu và lộ trình nâng cấp từng chế độ Global.
           </p>
+        </div>
+
+        <div className={styles.segmentedBar} role="tablist" aria-label="Hiển thị đội hình">
+          <button
+            type="button"
+            className={`${styles.segmentBtn} ${viewFilter === 'both' ? styles.segmentBtnActive : ''}`}
+            onClick={() => setViewFilter('both')}
+          >
+            So sánh đôi
+          </button>
+          <button
+            type="button"
+            className={`${styles.segmentBtn} ${viewFilter === 'current_lineup' ? styles.segmentBtnActive : ''}`}
+            onClick={() => setViewFilter('current_lineup')}
+          >
+            Đội hiện tại
+          </button>
+          <button
+            type="button"
+            className={`${styles.segmentBtn} ${viewFilter === 'target_lineup' ? styles.segmentBtnActive : ''}`}
+            onClick={() => setViewFilter('target_lineup')}
+          >
+            Đội mục tiêu
+          </button>
         </div>
       </div>
 
-      {/* Mode Switcher */}
-      <div className={styles.tabPills}>
+      {/* Mode Selector Bar */}
+      <div className={styles.segmentedBar} role="tablist" aria-label="Chế độ chơi">
         {teams.modes.map((m) => (
           <button
             key={m.mode}
             id={`btn-team-mode-${m.mode}`}
             type="button"
-            className={`${styles.tabPillBtn} ${activePlan.mode === m.mode ? styles.tabPillActive : ''}`}
+            role="tab"
+            aria-selected={activePlan.mode === m.mode}
+            className={`${styles.segmentBtn} ${activePlan.mode === m.mode ? styles.segmentBtnActive : ''}`}
             onClick={() => setSelectedMode(m.mode)}
           >
             {m.mode_label}
@@ -299,94 +318,106 @@ export function TeamBuilderPage() {
         ))}
       </div>
 
-      {/* Mode Overview Banner + Readiness Summary */}
-      <section className="surface-card">
+      {/* Compact Mode Readiness Strip */}
+      <section className="surface-card" style={{ padding: '14px 16px' }}>
         <div className={styles.rowTop}>
-          <h2 className={styles.sectionTitle}>
-            <Swords size={18} color="var(--accent-crimson)" />
-            {activePlan.mode_label}
-          </h2>
+          <div className={styles.tagRow}>
+            <Swords size={16} color="var(--accent-crimson)" />
+            <strong style={{ fontSize: '0.92rem' }}>{activePlan.mode_label}</strong>
+            <span className={`${styles.pill} ${styles.pillEmerald} mono-num`}>
+              Sở hữu {targetReadiness.owned}/{targetReadiness.total}
+            </span>
+            <span className={`${styles.pill} ${styles.pillSky} mono-num`}>
+              Đạt sao {targetReadiness.starReady}/{targetReadiness.total}
+            </span>
+            {targetReadiness.missingNames.length > 0 && (
+              <span className={`${styles.pill} ${styles.pillCrimson}`}>
+                Thiếu: {targetReadiness.missingNames.join(', ')}
+              </span>
+            )}
+          </div>
+
           <div className={styles.tagRow}>
             {activePlan.active_relics.map((rel) => (
               <span key={rel} className={`${styles.pill} ${styles.pillAmber}`}>
+                <Sparkles size={11} />
                 {rel}
               </span>
             ))}
           </div>
         </div>
+
         <p
           style={{
-            marginTop: '8px',
-            fontSize: '0.88rem',
+            marginTop: '6px',
+            fontSize: '0.81rem',
             color: 'var(--text-secondary)',
           }}
         >
           {activePlan.description}
         </p>
-
-        <div className={styles.tagRow} style={{ marginTop: '12px' }}>
-          <span className={`${styles.pill} ${styles.pillEmerald} mono-num`}>
-            Sở hữu đội mục tiêu: {targetReadiness.owned}/{targetReadiness.total} tướng
-          </span>
-          <span className={`${styles.pill} ${styles.pillSky} mono-num`}>
-            Đạt mốc sao mục tiêu: {targetReadiness.starReady}/{targetReadiness.total}
-          </span>
-          {targetReadiness.missingNames.length > 0 ? (
-            <span className={`${styles.pill} ${styles.pillCrimson}`}>
-              Còn thiếu: {targetReadiness.missingNames.join(', ')}
-            </span>
-          ) : (
-            <span className={`${styles.pill} ${styles.pillEmerald}`}>
-              Đủ khung 6/6 tướng mục tiêu ✓
-            </span>
-          )}
-        </div>
       </section>
 
-      {/* Current vs Target Lineup Comparison */}
-      <div className={styles.twoCol}>
-        {renderFormationCard(
-          'Đội hình Hiện tại (Current Lineup)',
+      {/* Formation Grids */}
+      {viewFilter === 'both' ? (
+        <div className={styles.twoCol}>
+          {renderFormationBoard(
+            'Đội hình Hiện tại',
+            'Đang vận hành',
+            'current_lineup',
+            activePlan.current_lineup
+          )}
+          {renderFormationBoard(
+            'Đội hình Mục tiêu',
+            'Chuẩn Meta Global',
+            'target_lineup',
+            activePlan.target_lineup
+          )}
+        </div>
+      ) : viewFilter === 'current_lineup' ? (
+        renderFormationBoard(
+          'Đội hình Hiện tại',
+          'Đang vận hành',
           'current_lineup',
           activePlan.current_lineup
-        )}
-        {renderFormationCard(
-          'Đội hình Nâng cấp Mục tiêu (Target Lineup)',
+        )
+      ) : (
+        renderFormationBoard(
+          'Đội hình Mục tiêu',
+          'Chuẩn Meta Global',
           'target_lineup',
           activePlan.target_lineup
-        )}
-      </div>
+        )
+      )}
 
-      {/* Synergy, Weaknesses, Substitutions & Upgrade Steps */}
+      {/* Synergy & Substitutions */}
       <div className={styles.twoCol}>
         <section className="surface-card">
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>
-              <Layers size={18} color="var(--accent-emerald)" />
-              Cơ chế Phối hợp & Lộ trình Thay tướng
+              <Layers size={16} color="var(--accent-emerald)" />
+              Chuỗi Phối hợp & Thứ tự Nâng cấp
             </h2>
           </div>
-          <p
-            style={{
-              fontSize: '0.86rem',
-              color: 'var(--text-secondary)',
-              marginBottom: '14px',
-            }}
-          >
-            {activePlan.synergy_mechanics}
-          </p>
 
-          <div className={styles.itemList}>
+          <div className={styles.infoBox} style={{ marginBottom: '12px' }}>
+            {activePlan.synergy_mechanics}
+          </div>
+
+          <div className={styles.dividedList}>
             {activePlan.upgrade_steps.map((step, idx) => (
-              <div key={idx} className={styles.rowCard}>
-                <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
+              <div key={idx} className={styles.listRow}>
+                <div style={{ display: 'flex', gap: '9px', alignItems: 'flex-start' }}>
                   <CheckCircle2
-                    size={16}
+                    size={15}
                     color="var(--accent-emerald)"
                     style={{ flexShrink: 0, marginTop: '2px' }}
                   />
-                  <span style={{ fontSize: '0.85rem' }}>{step}</span>
+                  <span style={{ fontSize: '0.82rem', color: 'var(--text-primary)' }}>
+                    {step}
+                  </span>
                 </div>
+                <span className={`${styles.pill} mono-num`}>B{idx + 1}</span>
               </div>
             ))}
           </div>
@@ -395,34 +426,31 @@ export function TeamBuilderPage() {
         <section className="surface-card">
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>
-              <ShieldAlert size={18} color="var(--accent-amber)" />
-              Điểm yếu & Phương án Thay thế Khi Thiếu Tướng
+              <ShieldAlert size={16} color="var(--accent-amber)" />
+              Điểm yếu & Phương án Thay tướng
             </h2>
           </div>
 
-          <div className={styles.itemList}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '12px' }}>
             {activePlan.weaknesses.map((w, i) => (
               <div key={i} className={styles.warningBox}>
                 {w}
               </div>
             ))}
+          </div>
 
+          <div className={styles.dividedList}>
             {activePlan.substitutions.map((sub, idx) => (
-              <div key={idx} className={styles.rowCard}>
-                <div className={styles.rowTop}>
-                  <strong>
-                    <HelpCircle
-                      size={14}
-                      style={{ verticalAlign: 'text-bottom', marginRight: '5px' }}
-                    />
-                    Thiếu {sub.missing_character}
+              <div key={idx} className={styles.listRow} style={{ flexDirection: 'column', gap: '5px' }}>
+                <div className={styles.rowTop} style={{ width: '100%' }}>
+                  <strong style={{ fontSize: '0.84rem' }}>
+                    Khi thiếu {sub.missing_character}
                   </strong>
                   <span className={`${styles.pill} ${styles.pillSky}`}>
-                    <ArrowRight size={12} /> Thay bằng:{' '}
-                    {sub.substitute_options.join(' / ')}
+                    <ArrowRight size={11} /> {sub.substitute_options.join(' / ')}
                   </span>
                 </div>
-                <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
+                <p style={{ fontSize: '0.79rem', color: 'var(--text-secondary)' }}>
                   {sub.tradeoff_note}
                 </p>
               </div>
@@ -430,6 +458,121 @@ export function TeamBuilderPage() {
           </div>
         </section>
       </div>
+
+      {/* Clean Modal Editor for 6 Formation Slots */}
+      <Modal
+        open={editingModalLineup !== null}
+        title={
+          editingModalLineup === 'current_lineup'
+            ? `Chỉnh Đội hình Hiện tại — ${activePlan.mode_label}`
+            : `Chỉnh Đội hình Mục tiêu — ${activePlan.mode_label}`
+        }
+        wide
+        onClose={() => setEditingModalLineup(null)}
+        footer={
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => setEditingModalLineup(null)}
+          >
+            Hoàn tất
+          </button>
+        }
+      >
+        {editingModalLineup && (
+          <div className={styles.dividedList}>
+            {modalSlots.map((s) => (
+              <div
+                key={s.slot}
+                className={styles.listRow}
+                style={{ flexDirection: 'column', gap: '8px' }}
+              >
+                <div className={styles.rowTop} style={{ width: '100%' }}>
+                  <span className={`${styles.pill} ${s.slot <= 3 ? styles.pillCrimson : styles.pillAmber}`}>
+                    Ô #{s.slot} · {s.slot <= 3 ? 'Hàng trước' : 'Hàng sau'}
+                  </span>
+                  <span className="mono-num" style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                    Gợi ý tự động từ kho tướng
+                  </span>
+                </div>
+
+                <div className={styles.formGrid} style={{ width: '100%' }}>
+                  <label className={styles.fieldLabel}>
+                    <span>Tên tướng (Case)</span>
+                    <input
+                      type="text"
+                      className="input-field"
+                      list="roster-case-names"
+                      aria-label={`Tên Case ô ${s.slot}`}
+                      value={s.character_name}
+                      onChange={(e) =>
+                        handleUpdateSlot(editingModalLineup, s.slot, {
+                          character_name: e.target.value,
+                        })
+                      }
+                    />
+                  </label>
+
+                  <label className={styles.fieldLabel}>
+                    <span>Lượt ra chiêu (1–6)</span>
+                    <input
+                      type="number"
+                      min={1}
+                      max={6}
+                      className="input-field mono-num"
+                      aria-label={`Thứ tự ra chiêu ô ${s.slot}`}
+                      value={s.action_order}
+                      onChange={(e) =>
+                        handleUpdateSlot(editingModalLineup, s.slot, {
+                          action_order: Math.max(
+                            1,
+                            Math.min(6, Number(e.target.value) || 1)
+                          ),
+                        })
+                      }
+                    />
+                  </label>
+
+                  <label className={styles.fieldLabel}>
+                    <span>Mốc sao mục tiêu (0–7★)</span>
+                    <input
+                      type="number"
+                      min={0}
+                      max={7}
+                      className="input-field mono-num"
+                      aria-label={`Sao mục tiêu ô ${s.slot}`}
+                      value={s.recommended_stars}
+                      onChange={(e) =>
+                        handleUpdateSlot(editingModalLineup, s.slot, {
+                          recommended_stars: Math.max(
+                            0,
+                            Math.min(7, Number(e.target.value) || 0)
+                          ),
+                        })
+                      }
+                    />
+                  </label>
+
+                  <label className={styles.fieldLabel}>
+                    <span>Nhiệm vụ trong đội</span>
+                    <input
+                      type="text"
+                      className="input-field"
+                      aria-label={`Nhiệm vụ ô ${s.slot}`}
+                      value={s.slot_duty}
+                      onChange={(e) =>
+                        handleUpdateSlot(editingModalLineup, s.slot, {
+                          slot_duty: e.target.value,
+                        })
+                      }
+                    />
+                  </label>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </Modal>
     </div>
   );
 }

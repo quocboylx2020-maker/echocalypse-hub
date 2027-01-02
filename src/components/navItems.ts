@@ -17,6 +17,7 @@ export type TabKey =
 
 export interface NavItemConfig {
   key: TabKey;
+  group: 'Chiến thuật' | 'Kinh tế & Tin' | 'Hệ thống';
   label: string;
   shortLabel: string;
   icon: typeof LayoutDashboard;
@@ -25,37 +26,43 @@ export interface NavItemConfig {
 export const NAV_ITEMS: NavItemConfig[] = [
   {
     key: 'dashboard',
+    group: 'Chiến thuật',
     label: 'Tổng quan',
     shortLabel: 'Tổng quan',
     icon: LayoutDashboard,
   },
   {
     key: 'roster',
-    label: 'Kho tướng & CP Audit',
-    shortLabel: 'CP Audit',
+    group: 'Chiến thuật',
+    label: 'Kho tướng & CP',
+    shortLabel: 'Tướng & CP',
     icon: ShieldAlert,
   },
   {
     key: 'teams',
-    label: 'Xây dựng Đội hình',
+    group: 'Chiến thuật',
+    label: 'Đội hình 6 ô',
     shortLabel: 'Đội hình',
     icon: Swords,
   },
   {
     key: 'topup',
-    label: 'Tối ưu Gói nạp',
+    group: 'Kinh tế & Tin',
+    label: 'Gói nạp & ROI',
     shortLabel: 'Gói nạp',
     icon: Calculator,
   },
   {
     key: 'news',
-    label: 'Bản tin & Gift Code',
+    group: 'Kinh tế & Tin',
+    label: 'Tin tức & Code',
     shortLabel: 'Tin & Code',
     icon: Newspaper,
   },
   {
     key: 'sync',
-    label: 'Đồng bộ & Antigravity',
+    group: 'Hệ thống',
+    label: 'Đồng bộ & AI',
     shortLabel: 'Đồng bộ',
     icon: DatabaseBackup,
   },

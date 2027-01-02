@@ -4,6 +4,7 @@ import {
   CalendarCog,
   Check,
   Copy,
+  Database,
   Download,
   History,
   Plus,
@@ -23,14 +24,24 @@ import { DATA_FILES } from '../utils/schemaValidator';
 import type { DataFileName, MetaNoteItem } from '../types/schemas';
 import styles from './PageCommon.module.css';
 
-const FILE_LABELS: Record<DataFileName, string> = {
-  account: 'account.json (Hồ sơ & Lịch định kỳ)',
-  roster: 'roster.json (Kho tướng & 9 hệ CP)',
-  teams: 'teams.json (Đội hình 4 chế độ)',
-  packs: 'packs.json (Gói nạp & Chi tiêu)',
-  news: 'news.json (Bản tin & Gift Code)',
-  meta_notes: 'meta_notes.json (Ghi chú Meta)',
+const FILE_DESCRIPTIONS: Record<DataFileName, string> = {
+  account: 'Hồ sơ cấp độ, CP, ngân sách & lịch chạy định kỳ',
+  roster: 'Danh sách tướng (Case) & 9 hệ thống tăng CP',
+  teams: 'Đội hình 6 vị trí cho 4 chế độ chơi',
+  packs: 'Bảng gói nạp, kênh thanh toán & lịch sử chi tiêu',
+  news: 'Bản tin sự kiện, banner & Gift Code Global',
+  meta_notes: 'Sổ tay nguyên tắc meta & ghi chú tài khoản',
 };
+
+const PROMPT_COMMANDS: ReadonlyArray<readonly [QuickPromptTask, string]> = [
+  ['audit', 'audit · Kiểm toán CP'],
+  ['team', 'team · Đội hình'],
+  ['pack', 'pack · Gói nạp'],
+  ['news', 'news · Quét tin'],
+  ['code', 'code · Gift Code'],
+  ['parse-img', 'parse-img · Đọc ảnh'],
+  ['parse-video', 'parse-video · Quét video'],
+];
 
 export function SyncAntigravityPage() {
   const {
@@ -93,14 +104,14 @@ export function SyncAntigravityPage() {
         ok: true,
         text:
           res.kind === 'bundle'
-            ? 'Đã xác thực schema & nhập trọn bộ 6 file JSON thành công (bản cũ đã được sao lưu tự động)!'
-            : `Đã xác thực schema & cập nhật ${res.targetFile}.json thành công (bản cũ đã được sao lưu tự động)!`,
+            ? 'Đã kiểm tra Schema & nhập trọn gói 6 file JSON (đã sao lưu bản cũ).'
+            : `Đã kiểm tra Schema & cập nhật ${res.targetFile}.json (đã sao lưu bản cũ).`,
       });
       setImportText('');
     } else {
       setImportMessage({
         ok: false,
-        text: `Không vượt qua kiểm tra Schema: ${res.errors.join(' | ')}`,
+        text: `Lỗi Schema: ${res.errors.join(' | ')}`,
       });
     }
   };
@@ -139,59 +150,85 @@ export function SyncAntigravityPage() {
 
   return (
     <div className={styles.pageStack}>
+      {/* Compact Header */}
       <div className={styles.pageHeader}>
         <div>
-          <h1 className={styles.pageTitle}>
-            Đồng bộ, Sao lưu & Kết nối Custom Skill Antigravity
-          </h1>
+          <h1 className={styles.pageTitle}>Đồng bộ Dữ liệu & Kết nối AI Advisor</h1>
           <p className={styles.pageSubtitle}>
-            Tạo Prompt nhanh cho 7 lệnh <code>echocalypse-advisor</code> (gồm cả <code>parse-video</code> kiểm toán toàn acc), xuất/nhập file JSON có kiểm tra Schema và cấu hình lịch chạy định kỳ (<code>account.json</code>).
+            Quản lý 6 file JSON cục bộ/GitHub Pages, kiểm tra Schema an toàn và tạo lệnh nhanh cho Skill{' '}
+            <code>echocalypse-advisor</code>.
           </p>
+        </div>
+
+        <div className={styles.tagRow}>
+          <button
+            type="button"
+            id="btn-sync-github-pages"
+            className="btn btn-sm btn-ghost"
+            onClick={() => {
+              if (
+                window.confirm(
+                  'Nạp lại toàn bộ dữ liệu gốc từ GitHub Pages (public/data/*.json)? Bản cục bộ hiện tại sẽ được sao lưu dự phòng trước.'
+                )
+              ) {
+                void syncBackToRemoteWeb();
+              }
+            }}
+          >
+            <RefreshCw size={13} />
+            Đồng bộ từ Web
+          </button>
+          <button
+            type="button"
+            id="btn-export-full-bundle"
+            className="btn btn-sm btn-primary"
+            onClick={exportBundle}
+          >
+            <Download size={14} />
+            Xuất trọn gói Backup
+          </button>
         </div>
       </div>
 
-      {/* Quick Prompt Builder for Antigravity */}
+      {/* Section 1: Antigravity Quick Prompt Console */}
       <section className="surface-card">
         <div className={styles.sectionHeader}>
           <h2 className={styles.sectionTitle}>
-            <Terminal size={18} color="var(--accent-crimson)" />
-            Trình Tạo Prompt Nhanh Gửi Antigravity (Tiết kiệm Token)
+            <Terminal size={16} color="var(--accent-crimson)" />
+            Bảng Lệnh Nhanh <code>echocalypse-advisor</code> (Tiết kiệm Token)
           </h2>
           <button
             type="button"
             id="btn-copy-quick-prompt"
-            className="btn btn-primary"
+            className="btn btn-sm btn-primary"
             onClick={() => void handleCopyPrompt()}
           >
             {copiedPrompt ? (
               <>
-                <Check size={15} /> Đã copy Prompt!
+                <Check size={13} /> Đã copy!
               </>
             ) : (
               <>
-                <Copy size={15} /> Copy Prompt 1 Chạm
+                <Copy size={13} /> Copy Prompt
               </>
             )}
           </button>
         </div>
 
-        <div className={styles.tabPills} style={{ marginBottom: '12px' }}>
-          {(
-            [
-              ['audit', '1. audit (Kiểm toán CP)'],
-              ['team', '2. team (Tối ưu Đội hình)'],
-              ['pack', '3. pack (Tư vấn Gói nạp)'],
-              ['news', '4. news (Quét Tin Global)'],
-              ['code', '5. code (Lọc Gift Code)'],
-              ['parse-img', '6. parse-img (Đọc Ảnh Game)'],
-              ['parse-video', '7. parse-video (Quét Video Acc)'],
-            ] as const
-          ).map(([key, label]) => (
+        <div
+          className={styles.segmentedBar}
+          role="tablist"
+          aria-label="Chọn lệnh AI"
+          style={{ marginBottom: '12px' }}
+        >
+          {PROMPT_COMMANDS.map(([key, label]) => (
             <button
               key={key}
               id={`btn-prompt-task-${key}`}
               type="button"
-              className={`${styles.tabPillBtn} ${promptTask === key ? styles.tabPillActive : ''}`}
+              role="tab"
+              aria-selected={promptTask === key}
+              className={`${styles.segmentBtn} ${promptTask === key ? styles.segmentBtnActive : ''}`}
               onClick={() => setPromptTask(key)}
             >
               {label}
@@ -200,9 +237,9 @@ export function SyncAntigravityPage() {
         </div>
 
         {promptTask === 'pack' && (
-          <div className={styles.formGrid} style={{ marginBottom: '10px' }}>
+          <div className={styles.formGrid} style={{ marginBottom: '10px', maxWidth: '280px' }}>
             <label className={styles.fieldLabel}>
-              <span>Ngân sách muốn hỏi (VNĐ)</span>
+              <span>Ngân sách dự kiến (VNĐ)</span>
               <input
                 type="number"
                 step={25000}
@@ -216,9 +253,9 @@ export function SyncAntigravityPage() {
         )}
 
         {promptTask === 'news' && (
-          <div className={styles.formGrid} style={{ marginBottom: '10px' }}>
+          <div className={styles.formGrid} style={{ marginBottom: '10px', maxWidth: '240px' }}>
             <label className={styles.fieldLabel}>
-              <span>Số ngày quét tin gần nhất</span>
+              <span>Số ngày quét gần nhất</span>
               <input
                 type="number"
                 min={1}
@@ -232,9 +269,9 @@ export function SyncAntigravityPage() {
         )}
 
         {promptTask === 'team' && (
-          <div className={styles.formGrid} style={{ marginBottom: '10px' }}>
+          <div className={styles.formGrid} style={{ marginBottom: '10px', maxWidth: '260px' }}>
             <label className={styles.fieldLabel}>
-              <span>Chế độ đội hình cần hỏi</span>
+              <span>Chế độ đội hình</span>
               <select
                 className="select-field"
                 value={promptTeamMode}
@@ -252,97 +289,111 @@ export function SyncAntigravityPage() {
         <textarea
           id="textarea-generated-prompt"
           className="textarea-field"
+          style={{ minHeight: '90px', fontFamily: 'var(--font-mono)', fontSize: '0.77rem' }}
           readOnly
           value={generatedPrompt}
         />
       </section>
 
-      {/* Export & Safe Validated Import */}
+      {/* Section 2: 6-File Data Table + Validated JSON Importer */}
       <div className={styles.twoCol}>
-        <section className="surface-card">
-          <div className={styles.sectionHeader}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <div className={styles.rowTop}>
             <h2 className={styles.sectionTitle}>
-              <Download size={18} color="var(--accent-emerald)" />
-              Xuất Dữ liệu (Export Lẻ hoặc Gộp)
+              <Database size={16} color="var(--accent-emerald)" />
+              6 Tệp Dữ liệu Hệ thống
             </h2>
+            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+              {isUsingLocalData
+                ? `${overriddenFiles.length} file ghi đè cục bộ`
+                : '100% đồng bộ bản Web'}
+            </span>
           </div>
 
-          <button
-            type="button"
-            id="btn-export-full-bundle"
-            className="btn btn-primary"
-            style={{ width: '100%', marginBottom: '14px' }}
-            onClick={exportBundle}
-          >
-            <Download size={16} />
-            Xuất trọn gói echocalypse_backup_YYYYMMDD.json
-          </button>
-
-          <div className={styles.itemList}>
-            {DATA_FILES.map((file) => {
-              const isLocal = overriddenFiles.includes(file);
-              return (
-                <div key={file} className={styles.rowCard}>
-                  <div className={styles.rowTop}>
-                    <span style={{ fontSize: '0.86rem' }}>
-                      {FILE_LABELS[file]}
-                      {isLocal && (
-                        <span
-                          className={`${styles.pill} ${styles.pillAmber}`}
-                          style={{ marginLeft: '6px' }}
-                        >
-                          Đã sửa cục bộ
-                        </span>
-                      )}
-                    </span>
-                    <div className={styles.tagRow}>
-                      {isLocal && (
-                        <button
-                          type="button"
-                          id={`btn-reset-single-${file}`}
-                          className="btn btn-sm btn-ghost"
-                          title={`Đặt lại riêng ${file}.json về bản gốc trên Web`}
-                          onClick={() => {
-                            if (
-                              window.confirm(
-                                `Đặt lại riêng ${file}.json về bản gốc trên Web? Bản cục bộ của các file khác vẫn được giữ nguyên.`
-                              )
-                            ) {
-                              void resetSingleFileToRemote(file);
-                            }
-                          }}
-                        >
-                          <RotateCcw size={12} />
-                          Về bản Web
-                        </button>
-                      )}
-                      <button
-                        type="button"
-                        id={`btn-export-${file}`}
-                        className="btn btn-sm"
-                        onClick={() => exportFile(file)}
-                      >
-                        Tải {file}.json
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+          <div className={styles.tableWrap}>
+            <table className={styles.dataTable}>
+              <thead>
+                <tr>
+                  <th>Tệp JSON</th>
+                  <th>Trạng thái</th>
+                  <th style={{ textAlign: 'right' }}>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                {DATA_FILES.map((file) => {
+                  const isLocal = overriddenFiles.includes(file);
+                  return (
+                    <tr key={file}>
+                      <td>
+                        <div className="mono-num" style={{ fontWeight: 700, color: 'var(--text-primary)' }}>
+                          {file}.json
+                        </div>
+                        <div style={{ fontSize: '0.73rem', color: 'var(--text-muted)' }}>
+                          {FILE_DESCRIPTIONS[file]}
+                        </div>
+                      </td>
+                      <td style={{ whiteSpace: 'nowrap' }}>
+                        {isLocal ? (
+                          <span className={`${styles.pill} ${styles.pillAmber}`}>
+                            Cục bộ
+                          </span>
+                        ) : (
+                          <span className={`${styles.pill} ${styles.pillEmerald}`}>
+                            Bản Web
+                          </span>
+                        )}
+                      </td>
+                      <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                        <div className={styles.tagRow} style={{ justifyContent: 'flex-end' }}>
+                          {isLocal && (
+                            <button
+                              type="button"
+                              id={`btn-reset-single-${file}`}
+                              className="btn btn-sm btn-ghost"
+                              title={`Khôi phục ${file}.json về bản Web`}
+                              onClick={() => {
+                                if (
+                                  window.confirm(
+                                    `Đặt lại riêng ${file}.json về bản gốc trên Web?`
+                                  )
+                                ) {
+                                  void resetSingleFileToRemote(file);
+                                }
+                              }}
+                            >
+                              <RotateCcw size={12} />
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            id={`btn-export-${file}`}
+                            className="btn btn-sm"
+                            onClick={() => exportFile(file)}
+                          >
+                            <Download size={12} />
+                            Tải
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
-        </section>
+        </div>
 
         <section className="surface-card">
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>
-              <Upload size={18} color="var(--accent-amber)" />
-              Nhập Dữ liệu (Import Có Kiểm tra Schema)
+              <Upload size={16} color="var(--accent-amber)" />
+              Nhập JSON & Kiểm tra Schema
             </h2>
           </div>
 
           <div className={styles.formGrid} style={{ marginBottom: '10px' }}>
             <label className={styles.fieldLabel}>
-              <span>Loại dữ liệu nhập</span>
+              <span>Đích nhập dữ liệu</span>
               <select
                 id="select-import-target"
                 className="select-field"
@@ -351,7 +402,7 @@ export function SyncAntigravityPage() {
                   setImportTarget(e.target.value as DataFileName | 'auto')
                 }
               >
-                <option value="auto">Tự động nhận diện (File lẻ hoặc Bản gộp)</option>
+                <option value="auto">Tự nhận diện (File lẻ / Trọn gói)</option>
                 {DATA_FILES.map((f) => (
                   <option key={f} value={f}>
                     {f}.json
@@ -361,7 +412,7 @@ export function SyncAntigravityPage() {
             </label>
 
             <div className={styles.fieldLabel}>
-              <span>Chọn file .json từ máy</span>
+              <span>Tải từ thiết bị</span>
               <input
                 ref={fileInputRef}
                 type="file"
@@ -375,7 +426,7 @@ export function SyncAntigravityPage() {
                 className="btn"
                 onClick={() => fileInputRef.current?.click()}
               >
-                <Upload size={15} /> Chọn file JSON...
+                <Upload size={14} /> Chọn file .json
               </button>
             </div>
           </div>
@@ -383,28 +434,21 @@ export function SyncAntigravityPage() {
           <textarea
             id="textarea-import-json"
             className="textarea-field"
-            placeholder="Hoặc dán trực tiếp nội dung JSON (hỗ trợ cả khối ```json ... ```) vào đây để kiểm tra Schema & Nhập..."
+            placeholder="Dán trực tiếp JSON hoặc khối ```json ... ``` vào đây..."
             value={importText}
             onChange={(e) => setImportText(e.target.value)}
           />
 
           {importMessage && (
             <div
-              className={importMessage.ok ? styles.rowCard : styles.warningBox}
+              className={importMessage.ok ? styles.infoBox : styles.warningBox}
               style={{ marginTop: '10px' }}
             >
               {importMessage.text}
             </div>
           )}
 
-          <div
-            style={{
-              display: 'flex',
-              gap: '8px',
-              marginTop: '12px',
-              flexWrap: 'wrap',
-            }}
-          >
+          <div className={styles.rowTop} style={{ marginTop: '12px' }}>
             <button
               type="button"
               id="btn-submit-import-json"
@@ -414,101 +458,60 @@ export function SyncAntigravityPage() {
               Kiểm tra Schema & Nhập
             </button>
 
-            <button
-              type="button"
-              id="btn-sync-github-pages"
-              className="btn btn-amber"
-              onClick={() => {
-                if (
-                  window.confirm(
-                    'Nạp lại toàn bộ dữ liệu gốc từ GitHub Pages (public/data/*.json)? Bản cục bộ hiện tại sẽ được sao lưu dự phòng trước.'
-                  )
-                ) {
-                  void syncBackToRemoteWeb();
-                }
-              }}
-            >
-              <RefreshCw size={14} />
-              Đồng bộ lại theo dữ liệu GitHub Pages
-            </button>
-          </div>
-
-          {safetySnapshot && (
-            <div className={styles.rowCard} style={{ marginTop: '14px' }}>
-              <div className={styles.rowTop}>
-                <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                  <History
-                    size={13}
-                    style={{ verticalAlign: 'text-bottom', marginRight: '5px' }}
-                  />
-                  Bản sao lưu tự động gần nhất:{' '}
-                  <code>
-                    {safetySnapshot.saved_at.slice(0, 19).replace('T', ' ')}
-                  </code>{' '}
-                  ({safetySnapshot.reason})
-                </span>
-                <button
-                  type="button"
-                  id="btn-restore-safety-backup"
-                  className="btn btn-sm btn-ghost"
-                  onClick={() => {
-                    restoreLastSafetySnapshot();
-                    setImportMessage({
-                      ok: true,
-                      text: 'Đã khôi phục lại trạng thái từ bản sao lưu an toàn!',
-                    });
-                  }}
-                >
-                  Hoàn tác bản sao lưu
-                </button>
-              </div>
-            </div>
-          )}
-
-          <div
-            style={{
-              marginTop: '10px',
-              fontSize: '0.78rem',
-              color: 'var(--text-muted)',
-            }}
-          >
-            Trạng thái hiện tại:{' '}
-            {isUsingLocalData
-              ? `Đang có ${overriddenFiles.length} file ghi đè trong localStorage (${overriddenFiles.join(', ')}).`
-              : 'Đang đọc trực tiếp dữ liệu gốc từ public/data/*.json.'}
+            {safetySnapshot && (
+              <button
+                type="button"
+                id="btn-restore-safety-backup"
+                className="btn btn-sm btn-ghost"
+                title={`Sao lưu lúc ${safetySnapshot.saved_at.slice(0, 19).replace('T', ' ')}`}
+                onClick={() => {
+                  restoreLastSafetySnapshot();
+                  setImportMessage({
+                    ok: true,
+                    text: 'Đã khôi phục lại trạng thái từ bản sao lưu an toàn!',
+                  });
+                }}
+              >
+                <History size={13} />
+                Hoàn tác sao lưu ({safetySnapshot.saved_at.slice(11, 16)})
+              </button>
+            )}
           </div>
         </section>
       </div>
 
-      {/* Periodic Schedule Config (public/data/account.json) + Meta Notes */}
+      {/* Section 3: Cron Schedule Config + Personal Meta Notes */}
       <div className={styles.twoCol}>
         <section className="surface-card">
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>
-              <CalendarCog
-                size={18}
-                color="var(--accent-sky)"
-                style={{ flexShrink: 0 }}
-              />
-              <span>
-                Cấu hình Lịch Chạy Định Kỳ (<code>account.json</code>)
-              </span>
+              <CalendarCog size={16} color="var(--accent-sky)" />
+              Lịch Quét Định Kỳ (<code>account.json</code>)
             </h2>
+            <span
+              className={`${styles.pill} ${
+                data.account.schedule_config.enabled
+                  ? styles.pillEmerald
+                  : styles.pillAmber
+              }`}
+            >
+              {data.account.schedule_config.enabled ? 'Đang bật' : 'Tạm dừng'}
+            </span>
           </div>
+
           <p
             style={{
-              fontSize: '0.83rem',
+              fontSize: '0.79rem',
               color: 'var(--text-secondary)',
               marginBottom: '12px',
             }}
           >
-            Scheduled Trigger trong Antigravity sẽ đọc mục{' '}
-            <code>schedule_config</code> này mỗi khi chạy định kỳ để tự động quét bản tin Global & lọc Gift Code chưa nhập.
+            Trigger định kỳ đọc cấu hình này để tự động quét tin Global, lọc Gift Code chưa nhập và kiểm tra hạn mức tháng.
           </p>
 
           <div className={styles.formGrid}>
             <label className={styles.fieldLabel}>
-              <span>Trạng thái chạy tự động</span>
+              <span>Trạng thái Trigger</span>
               <select
                 className="select-field"
                 value={data.account.schedule_config.enabled ? 'on' : 'off'}
@@ -546,7 +549,7 @@ export function SyncAntigravityPage() {
             </label>
 
             <label className={styles.fieldLabel}>
-              <span>Khung ngày quét tin</span>
+              <span>Số ngày quét lùi</span>
               <input
                 type="number"
                 min={1}
@@ -573,22 +576,20 @@ export function SyncAntigravityPage() {
         <section className="surface-card">
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>
-              <BookOpen
-                size={18}
-                color="var(--accent-amber)"
-                style={{ flexShrink: 0 }}
-              />
-              <span>
-                Sổ tay Nguyên tắc Meta & Ghi chú (<code>meta_notes.json</code>)
-              </span>
+              <BookOpen size={16} color="var(--accent-amber)" />
+              Sổ tay Nguyên tắc Meta ({data.meta_notes.principles.length})
             </h2>
           </div>
 
-          <div className={styles.itemList} style={{ marginBottom: '12px' }}>
+          <div className={styles.dividedList} style={{ marginBottom: '12px' }}>
             {data.meta_notes.principles.map((note) => (
-              <div key={note.id} className={styles.rowCard}>
-                <div className={styles.rowTop}>
-                  <strong>{note.title}</strong>
+              <div
+                key={note.id}
+                className={styles.listRow}
+                style={{ flexDirection: 'column', gap: '4px' }}
+              >
+                <div className={styles.rowTop} style={{ width: '100%' }}>
+                  <strong style={{ fontSize: '0.84rem' }}>{note.title}</strong>
                   <div className={styles.tagRow}>
                     <span className={styles.pill}>{note.tag}</span>
                     <button
@@ -597,11 +598,11 @@ export function SyncAntigravityPage() {
                       aria-label={`Xóa ghi chú ${note.title}`}
                       onClick={() => handleDeleteNote(note.id)}
                     >
-                      <Trash2 size={13} />
+                      <Trash2 size={12} />
                     </button>
                   </div>
                 </div>
-                <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
+                <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
                   {note.content}
                 </p>
               </div>
@@ -609,20 +610,22 @@ export function SyncAntigravityPage() {
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <input
-              type="text"
-              className="input-field"
-              placeholder="Tiêu đề ghi chú mới..."
-              value={newNoteTitle}
-              onChange={(e) => setNewNoteTitle(e.target.value)}
-            />
-            <input
-              type="text"
-              className="input-field"
-              placeholder="Nội dung nhận định meta / mục tiêu cá nhân..."
-              value={newNoteContent}
-              onChange={(e) => setNewNoteContent(e.target.value)}
-            />
+            <div className={styles.formGrid}>
+              <input
+                type="text"
+                className="input-field"
+                placeholder="Tiêu đề ghi chú..."
+                value={newNoteTitle}
+                onChange={(e) => setNewNoteTitle(e.target.value)}
+              />
+              <input
+                type="text"
+                className="input-field"
+                placeholder="Nội dung nhận định meta / mục tiêu..."
+                value={newNoteContent}
+                onChange={(e) => setNewNoteContent(e.target.value)}
+              />
+            </div>
             <button
               type="button"
               id="btn-add-meta-note"
@@ -630,7 +633,7 @@ export function SyncAntigravityPage() {
               style={{ alignSelf: 'flex-start' }}
               onClick={handleAddNote}
             >
-              <Plus size={14} /> Lưu ghi chú
+              <Plus size={13} /> Lưu ghi chú
             </button>
           </div>
         </section>
